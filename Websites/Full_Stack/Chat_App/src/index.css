@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+/* Customize the overall scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px; /* for horizontal scrollbar */
+}
+
+/* Style the scrollbar track */
+::-webkit-scrollbar-track {
+  background: transparent; /* Transparent background */
+}
+
+/* Style the scrollbar thumb (the draggable part) */
+::-webkit-scrollbar-thumb {
+  background: transparent;/* Deep blue thumb */
+  border-radius: 10px;
+}
+
+body{
+  background-image: url('/bg.jpg');
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  height: 100vh;
+  color:#fff;
+}
+
+.container{
+  width: 80vw;
+  height: 90vh;
+  backdrop-filter: blur(19px) saturate(180%);
+  background-color: rgba(17,25,40,0.75);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.125);
+  display: flex;
+}
+

@@ -1,0 +1,75 @@
+.chatList{
+    flex: 1;
+    overflow: scroll;
+}
+
+
+.search{
+    display: flex;
+    align-items:center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.searchBar{
+    flex: 1;
+    background-color: rgba(17,25,40,0.75);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    padding: 7px;
+}
+
+input{
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    flex: 1;
+}
+
+.searchBar img{
+    height: 20px;
+    width: 20px;
+}
+
+.add{
+    background-color: rgba(17,25,40,0.75);
+    height: 32px;
+    width: 32px;
+    border-radius: 10px;
+    padding: 9px;
+    cursor: pointer;
+}
+
+.item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #dddddd35;
+
+    img{
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .texts{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        span{
+            font-weight: 500;
+        }
+
+        p{
+            font-size: 14px;
+            font-weight: 200;
+        }
+    }
+}
