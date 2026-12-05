@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>QuickFill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>⚡ QuickFill</h1>
+      <select id="profileSelect"></select>
+    </header>
+
+    <main id="fieldsContainer">
+      <!-- field rows injected here -->
+    </main>
+
+    <div class="add-field-row">
+      <input id="newFieldKey" placeholder="Field name (e.g. email)" />
+      <input id="newFieldValue" placeholder="Value" />
+      <button id="addFieldBtn">+ Add</button>
+    </div>
+
+    <footer>
+      <button id="newProfileBtn" class="secondary">New Profile</button>
+      <button id="deleteProfileBtn" class="secondary danger">Delete</button>
+      <button id="fillBtn" class="primary">Fill This Page</button>
+    </footer>
+
+    <p id="statusMsg"></p>
+  </div>
+
+  <script src="../storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "default_settings": {
+    "output_path": "execution_context.json",
+    "include_environment_variables": false,
+    "include_installed_software": false,
+    "include_running_processes": false,
+    "include_services": false,
+    "max_processes_to_show": 10,
+    "max_services_to_show": 10,
+    "max_installed_software_to_show": 20,
+    "max_files_in_directory": 20,
+    "max_hotfixes_to_show": 10
+  },
+  "security": {
+    "exclude_sensitive_env_vars": [
+      "PASSWORD",
+      "API_KEY",
+      "SECRET",
+      "TOKEN",
+      "CREDENTIAL"
+    ],
+    "mask_sensitive_values": true
+  },
+  "customization": {
+    "company_name": "",
+    "department": "",
+    "environment_type": "development",
+    "custom_fields": {}
+  }
+}

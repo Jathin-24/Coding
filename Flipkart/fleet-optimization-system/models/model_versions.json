@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "timestamp": "2026-01-16T17:29:09.791702",
+  "models": [
+    "random_forest",
+    "xgboost",
+    "catboost",
+    "lstm"
+  ]
+}

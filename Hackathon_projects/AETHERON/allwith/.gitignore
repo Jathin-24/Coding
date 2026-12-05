@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+.metadata
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Android
+.gradle
+local.properties
+*.keystore
+!debug.keystore
+build/
+captures/
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# iOS
+build/
+Pods/
+DerivedData/
+
+# React Native
+.expo/
+.buckd/
+.bundle/
+
+# Local env files
+.env*.local
+.env

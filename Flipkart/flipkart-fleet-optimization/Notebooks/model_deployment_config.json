@@ -1,0 +1,50 @@
+{
+  "best_model": "CatBoost",
+  "model_files": {
+    "Random Forest": "model_random_forest.pkl",
+    "XGBoost": "model_xgboost.pkl",
+    "CatBoost": "model_catboost.cbm",
+    "LSTM": "model_lstm.h5"
+  },
+  "preprocessing": {
+    "scaler": "scaler.pkl",
+    "label_encoders": "label_encoders.pkl",
+    "feature_columns": "feature_columns.pkl"
+  },
+  "performance": [
+    {
+      "model_name": "Random Forest",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": 0.6692672789552936,
+      "false_negative_rate": 1.0
+    },
+    {
+      "model_name": "XGBoost",
+      "precision": 0.16473317865429235,
+      "recall": 0.20760233918128654,
+      "f1_score": 0.18369987063389392,
+      "roc_auc": 0.839386752531879,
+      "false_negative_rate": 0.7923976608187134
+    },
+    {
+      "model_name": "CatBoost",
+      "precision": 0.15706214689265538,
+      "recall": 0.4064327485380117,
+      "f1_score": 0.22656886715566424,
+      "roc_auc": 0.8397888788112717,
+      "false_negative_rate": 0.5935672514619883
+    },
+    {
+      "model_name": "LSTM",
+      "precision": 0.14960629921259844,
+      "recall": 0.3333333333333333,
+      "f1_score": 0.20652173913043478,
+      "roc_auc": 0.8359334564172407,
+      "false_negative_rate": 0.6666666666666666
+    }
+  ],
+  "threshold": 0.7,
+  "created_date": "2026-01-18T09:12:12.360037"
+}

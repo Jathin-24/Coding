@@ -1,0 +1,26 @@
+Go to this website  https://www.sih.gov.in/sih2025PS
+
+this has a table and in the table the problem statements are there
+
+<tr id="ps-2024" role="row"><th style="vertical-align: middle; width: 30px;" class="sorting_asc" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-sort="ascending" aria-label="S.No.: activate to sort column descending">S.No.</th><th style="vertical-align: middle; width: 101px;" class="sorting" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-label="Organization: activate to sort column ascending">Organization</th><th style="vertical-align: middle; width: 210px;" class="sorting" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-label="Problem Statement Title: activate to sort column ascending">Problem Statement Title</th><th style="vertical-align: middle; width: 66px;" class="sorting" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-label="Category: activate to sort column ascending">Category</th><th style="vertical-align: middle; width: 65px;" class="sorting" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-label="PS Number: activate to sort column ascending">PS Number</th><th style="vertical-align: middle; width: 58px;" class="sorting" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-label="Submitted Idea(s) Count: activate to sort column ascending">Submitted Idea(s) Count</th><th style="vertical-align: middle; width: 98px;" class="sorting" tabindex="0" aria-controls="dataTablePS" rowspan="1" colspan="1" aria-label="Theme: activate to sort column ascending">Theme</th></tr>
+
+i want you to go and click on category column  twice 
+
+then set the value of the following as 100
+
+<select name="dataTablePS_length" aria-controls="dataTablePS" class="custom-select custom-select-sm form-control form-control-sm"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select>
+
+Now go and get the details of each and every problem statement 
+
+and in problem statement column for every row we will have a hyper link and when we click on it we will get a pop up and we also need to get the data from the pop and it has the main and most important info of the problem statement 
+
+table id="settings" class="table table-bordered table-hover"> <thead> <tr> <th style="vertical-align: top;">Problem Statement ID</th> <td> <div class="style-2" style="overflow-y: auto; min-height:20px; max-height: 200px; width:100%;"> 25001</div> </td> </tr> <tr> <th style="vertical-align: top;">Problem Statement Title</th> <td> <div class="style-2" style="overflow-y: auto; min-height:20px; max-height: 200px; width:100%;"> Smart Community Health Monitoring and Early Warning System for Water-Borne Diseases in Rural Northeast India</div> </td> </tr> <tr> <th style="vertical-align: top;">Description</th> <td> <!-- <div class="style-2" style="overflow-y: auto; min-height:20px; max-height: 200px; width:100%;">
+
+<tr> <th>Organization</th> <td>Ministry of Development of North Eastern Region </td> </tr> <tr> <th>Department</th> <td> Ministry of Health &amp; Family Welfare/Ministry of Jal Shakti (in collaboration with State Health Departments and PHEDs) <!-- echo $user_info->department; --> </td> </tr> <tr> <th>Category</th> <td>Software</td> </tr> <tr> <th>Theme</th> <td>MedTech / BioTech / HealthTech</td> </tr> <tr> <th>Youtube Link</th> <td> <a href=" " target="_blank"> </a> </td> </tr> <!-- <tr> <th>Dataset Link</th> <td> <br> <a href=""><br></a> <a href="https://www.sih.gov.in/dataset/"><br></a> </td> </tr> --> <tr> <th>Dataset Link</th> <td> </td> </tr> <tr> <th>Contact info</th> <td> <a href=" " target="_blank"> </a> </td> </tr> </thead> </table>
+
+ and after getting the data click on the cross button
+
+<button type="button" class="close PSclose" data-dismiss="modal">×</button>
+
+this is the flow and get the first 100 problem statements
+

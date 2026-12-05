@@ -1,0 +1,1 @@
+timestamp,vehicle_id,reason,risk_probability,original_route,new_route,distance_change_km,time_change_minutes,response_time_seconds

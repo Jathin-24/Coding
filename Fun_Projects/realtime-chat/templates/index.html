@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Realtime Chat Rooms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 0;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .room-selector {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .room-selector option {
+            color: #333;
+        }
+
+        .online-users {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .online-users h4 {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .user-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .user-item {
+            padding: 5px 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.own {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .message.own .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message:not(.own) .message-bubble {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            color: #333;
+        }
+
+        .message-header {
+            font-size: 12px;
+            margin-bottom: 4px;
+            opacity: 0.8;
+        }
+
+        .message.own .message-header {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .message:not(.own) .message-header {
+            color: #657786;
+        }
+
+        .message-content {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .reactions {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .reaction {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 2px 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .reaction:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        .system-message {
+            text-align: center;
+            color: #657786;
+            font-size: 12px;
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e1e8ed;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 20px;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .message-input:focus {
+            border-color: #667eea;
+        }
+
+        .send-button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+        }
+
+        .emoji-picker {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .emoji-picker:hover {
+            transform: scale(1.1);
+        }
+
+        .emoji-popup {
+            position: absolute;
+            bottom: 60px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+        }
+
+        .emoji-button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .emoji-button:hover {
+            background: #f0f0f0;
+        }
+
+        .username-input {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .username-dialog {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .username-dialog h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .username-dialog input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .username-dialog input:focus {
+            border-color: #667eea;
+        }
+
+        .username-dialog button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-actions {
+            display: none;
+            position: absolute;
+            top: -25px;
+            right: 10px;
+            background: white;
+            border-radius: 15px;
+            padding: 5px 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .message:hover .message-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .reaction-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 2px;
+            border-radius: 3px;
+            transition: background-color 0.2s ease;
+        }
+
+        .reaction-btn:hover {
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 10px;
+            }
+            
+            .message-bubble {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="username-input" id="usernameDialog">
+        <div class="username-dialog">
+            <h2>🎉 Welcome to Chat Rooms!</h2>
+            <input type="text" id="usernameField" placeholder="Enter your username..." maxlength="20">
+            <button onclick="setUsername()">Join Chat</button>
+        </div>
+    </div>
+
+    <div class="container" style="display: none;" id="chatContainer">
+        <div class="sidebar">
+            <h3>🏠 Chat Rooms</h3>
+            <select class="room-selector" id="roomSelector" onchange="switchRoom()">
+                <option value="general">💬 General</option>
+                <option value="random">🎲 Random</option>
+                <option value="gaming">🎮 Gaming</option>
+                <option value="music">🎵 Music</option>
+            </select>
+
+            <div class="online-users">
+                <h4>👥 Online Users</h4>
+                <div class="user-list" id="userList">
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <span id="roomName">💬 General Chat</span>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+            </div>
+
+            <div class="input-area">
+                <textarea 
+                    class="message-input" 
+                    id="messageInput" 
+                    placeholder="Type your message here..." 
+                    rows="1"
+                    onkeydown="handleKeyPress(event)"
+                ></textarea>
+                <button class="emoji-picker" onclick="toggleEmojiPicker()">😀</button>
+                <button class="send-button" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="emoji-popup" id="emojiPopup">
+        <div class="emoji-grid" id="emojiGrid">
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let currentRoom = 'general';
+        let username = '';
+        let currentUser = '';
+
+        const commonEmojis = ['😀', '😂', '😊', '😍', '🤔', '😭', '👍', '👎', '❤️', '🔥', '💯', '🎉', '😎', '🤝', '👏', '🙌'];
+        const reactionEmojis = ['👍', '❤️', '😂', '😮', '😢', '😡'];
+
+        // Initialize emoji grid
+        function initializeEmojiGrid() {
+            const emojiGrid = document.getElementById('emojiGrid');
+            commonEmojis.forEach(emoji => {
+                const button = document.createElement('button');
+                button.className = 'emoji-button';
+                button.textContent = emoji;
+                button.onclick = () => insertEmoji(emoji);
+                emojiGrid.appendChild(button);
+            });
+        }
+
+        // Set username and connect
+        function setUsername() {
+            const usernameField = document.getElementById('usernameField');
+            const inputUsername = usernameField.value.trim();
+            
+            if (inputUsername.length === 0) {
+                alert('Please enter a username!');
+                return;
+            }
+            
+            if (inputUsername.length > 20) {
+                alert('Username must be 20 characters or less!');
+                return;
+            }
+
+            username = inputUsername;
+            currentUser = username;
+            document.getElementById('usernameDialog').style.display = 'none';
+            document.getElementById('chatContainer').style.display = 'flex';
+            
+            connectWebSocket();
+        }
+
+        // Connect to WebSocket
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/${currentRoom}?username=${encodeURIComponent(username)}`;
+            
+            ws = new WebSocket(wsUrl);
+            
+            ws.onopen = function(event) {
+                console.log('Connected to chat room:', currentRoom);
+            };
+            
+            ws.onmessage = function(event) {
+                const message = JSON.parse(event.data);
+                handleMessage(message);
+            };
+            
+            ws.onclose = function(event) {
+                console.log('Disconnected from chat');
+                // Try to reconnect after 3 seconds
+                setTimeout(connectWebSocket, 3000);
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+            };
+        }
+
+        // Handle incoming messages
+        function handleMessage(message) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            
+            if (message.type === 'message') {
+                addMessageToChat(message);
+            } else if (message.type === 'user_joined') {
+                addSystemMessage(`${message.username} joined the chat`);
+                updateOnlineUsers(message.online_users);
+            } else if (message.type === 'user_left') {
+                addSystemMessage(`${message.username} left the chat`);
+                updateOnlineUsers(message.online_users);
+            } else if (message.type === 'reaction_update') {
+                updateMessageReactions(message.message_id, message.reactions);
+            }
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Add message to chat
+        function addMessageToChat(message) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${message.username === currentUser ? 'own' : ''}`;
+            messageDiv.dataset.messageId = message.id;
+            
+            const timestamp = new Date(message.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            messageDiv.innerHTML = `
+                <div class="message-bubble">
+                    <div class="message-header">${message.username} • ${timestamp}</div>
+                    <div class="message-content">${escapeHtml(message.content)}</div>
+                    <div class="reactions" id="reactions-${message.id}">
+                        ${message.reactions.map(r => `
+                            <span class="reaction" onclick="toggleReaction('${message.id}', '${r.emoji}')">
+                                ${r.emoji} ${r.count}
+                            </span>
+                        `).join('')}
+                    </div>
+                    <div class="message-actions">
+                        ${reactionEmojis.map(emoji => `
+                            <button class="reaction-btn" onclick="addReaction('${message.id}', '${emoji}')">${emoji}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+        }
+
+        // Add system message
+        function addSystemMessage(text) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'system-message';
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+        }
+
+        // Update online users
+        function updateOnlineUsers(users) {
+            const userList = document.getElementById('userList');
+            userList.innerHTML = users.map(user => `
+                <div class="user-item">${escapeHtml(user)}</div>
+            `).join('');
+        }
+
+        // Send message
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const content = messageInput.value.trim();
+            
+            if (content && ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'message',
+                    content: content
+                }));
+                messageInput.value = '';
+                adjustTextareaHeight();
+            }
+        }
+
+        // Add reaction to message
+        function addReaction(messageId, emoji) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'reaction',
+                    message_id: messageId,
+                    emoji: emoji
+                }));
+            }
+        }
+
+        // Update message reactions
+        function updateMessageReactions(messageId, reactions) {
+            const reactionsDiv = document.getElementById(`reactions-${messageId}`);
+            if (reactionsDiv) {
+                reactionsDiv.innerHTML = reactions.map(r => `
+                    <span class="reaction" onclick="toggleReaction('${messageId}', '${r.emoji}')">
+                        ${r.emoji} ${r.count}
+                    </span>
+                `).join('');
+            }
+        }
+
+        // Switch room
+        function switchRoom() {
+            const roomSelector = document.getElementById('roomSelector');
+            const newRoom = roomSelector.value;
+            
+            if (newRoom !== currentRoom) {
+                if (ws) {
+                    ws.close();
+                }
+                
+                currentRoom = newRoom;
+                document.getElementById('roomName').textContent = `${getRoomIcon(newRoom)} ${newRoom.charAt(0).toUpperCase() + newRoom.slice(1)} Chat`;
+                document.getElementById('messagesContainer').innerHTML = '';
+                
+                connectWebSocket();
+            }
+        }
+
+        // Get room icon
+        function getRoomIcon(room) {
+            const icons = {
+                'general': '💬',
+                'random': '🎲',
+                'gaming': '🎮',
+                'music': '🎵'
+            };
+            return icons[room] || '💬';
+        }
+
+        // Handle key press in message input
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+            adjustTextareaHeight();
+        }
+
+        // Auto-adjust textarea height
+        function adjustTextareaHeight() {
+            const textarea = document.getElementById('messageInput');
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        // Toggle emoji picker
+        function toggleEmojiPicker() {
+            const emojiPopup = document.getElementById('emojiPopup');
+            emojiPopup.style.display = emojiPopup.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Insert emoji into message input
+        function insertEmoji(emoji) {
+            const messageInput = document.getElementById('messageInput');
+            const cursorPos = messageInput.selectionStart;
+            const textBefore = messageInput.value.substring(0, cursorPos);
+            const textAfter = messageInput.value.substring(cursorPos);
+            
+            messageInput.value = textBefore + emoji + textAfter;
+            messageInput.selectionStart = messageInput.selectionEnd = cursorPos + emoji.length;
+            messageInput.focus();
+            
+            document.getElementById('emojiPopup').style.display = 'none';
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Close emoji picker when clicking outside
+        document.addEventListener('click', function(event) {
+            const emojiPopup = document.getElementById('emojiPopup');
+            const emojiButton = document.querySelector('.emoji-picker');
+            
+            if (!emojiPopup.contains(event.target) && event.target !== emojiButton) {
+                emojiPopup.style.display = 'none';
+            }
+        });
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEmojiGrid();
+            
+            // Focus on username input
+            document.getElementById('usernameField').focus();
+            
+            // Handle enter key in username field
+            document.getElementById('usernameField').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    setUsername();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+﻿{
+    "execution_context":  {
+                              "processes":  {
+
+                                            },
+                              "shell":  {
+                                            "powershell":  {
+                                                               "edition":  "Desktop",
+                                                               "build_version":  "10.0.19041.6157",
+                                                               "compatible_versions":  [
+                                                                                           "1.0",
+                                                                                           "2.0",
+                                                                                           "3.0",
+                                                                                           "4.0",
+                                                                                           "5.0",
+                                                                                           "5.1.19041.6157"
+                                                                                       ],
+                                                               "version":  "5.1.19041.6157",
+                                                               "clr_version":  "4.0.30319.42000"
+                                                           },
+                                            "execution_policy":  1,
+                                            "modules_path":  [
+                                                                 "C:\\Users\\user\\OneDrive\\Documents\\WindowsPowerShell\\Modules",
+                                                                 "C:\\Program Files\\WindowsPowerShell\\Modules",
+                                                                 "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules"
+                                                             ],
+                                            "current_location":  "C:\\Users\\user\\Documents\\Coding\\Fun_Projects\\ExecutionContextBuilder"
+                                        },
+                              "system_info":  {
+                                                  "bios":  {
+                                                               "manufacturer":  "Dell Inc.",
+                                                               "version":  "DELL   - 1072009",
+                                                               "release_date":  "\/Date(1570060800000)\/",
+                                                               "serial_number":  "7205QQ2"
+                                                           },
+                                                  "memory":  {
+                                                                 "part_number":  "HMA81GS6AFR8N-UH",
+                                                                 "manufacturer":  "80AD000080AD",
+                                                                 "form_factor":  "SO-DIMM",
+                                                                 "capacity_gb":  8,
+                                                                 "speed_mhz":  2400
+                                                             },
+                                                  "storage":  [
+                                                                  {
+                                                                      "device_id":  "C:",
+                                                                      "free_space_gb":  14.74,
+                                                                      "file_system":  "NTFS",
+                                                                      "used_space_gb":  222.63,
+                                                                      "size_gb":  237.37
+                                                                  },
+                                                                  {
+                                                                      "device_id":  "D:",
+                                                                      "free_space_gb":  44.98,
+                                                                      "file_system":  "FAT32",
+                                                                      "used_space_gb":  74.08,
+                                                                      "size_gb":  119.05
+                                                                  }
+                                                              ],
+                                                  "hardware":  {
+                                                                   "processors":  {
+                                                                                      "logical_processors":  4,
+                                                                                      "name":  "Intel(R) Core(TM) i7-6600U CPU @ 2.60GHz",
+                                                                                      "architecture":  9,
+                                                                                      "max_clock_speed":  2808,
+                                                                                      "cores":  2,
+                                                                                      "current_clock_speed":  2607,
+                                                                                      "manufacturer":  "GenuineIntel"
+                                                                                  },
+                                                                   "manufacturer":  "Dell Inc.",
+                                                                   "total_physical_memory":  8204083200,
+                                                                   "model":  "Latitude 7480",
+                                                                   "system_type":  "x64-based PC"
+                                                               }
+                                              },
+                              "directory_state":  {
+                                                      "total_items":  9,
+                                                      "directories":  {
+                                                                          "count":  0,
+                                                                          "names":  {
+
+                                                                                    }
+                                                                      },
+                                                      "files":  {
+                                                                    "by_extension":  [
+                                                                                         {
+                                                                                             "count":  2,
+                                                                                             "extension":  ".md"
+                                                                                         },
+                                                                                         {
+                                                                                             "count":  1,
+                                                                                             "extension":  ".bat"
+                                                                                         },
+                                                                                         {
+                                                                                             "count":  2,
+                                                                                             "extension":  ".ps1"
+                                                                                         },
+                                                                                         {
+                                                                                             "count":  4,
+                                                                                             "extension":  ".json"
+                                                                                         }
+                                                                                     ],
+                                                                    "largest_files":  [
+                                                                                          {
+                                                                                              "size_mb":  0.06,
+                                                                                              "name":  "current_system_context.json"
+                                                                                          },
+                                                                                          {
+                                                                                              "size_mb":  0.06,
+                                                                                              "name":  "detailed_context.json"
+                                                                                          },
+                                                                                          {
+                                                                                              "size_mb":  0.02,
+                                                                                              "name":  "execution_context.json"
+                                                                                          },
+                                                                                          {
+                                                                                              "size_mb":  0.01,
+                                                                                              "name":  "Get-ExecutionContext.ps1"
+                                                                                          },
+                                                                                          {
+                                                                                              "size_mb":  0.01,
+                                                                                              "name":  "Analyze-ExecutionContext.ps1"
+                                                                                          }
+                                                                                      ],
+                                                                    "count":  9
+                                                                },
+                                                      "current_directory":  "C:\\Users\\user\\Documents\\Coding\\Fun_Projects\\ExecutionContextBuilder"
+                                                  },
+                              "services":  {
+                                               "critical_running":  [
+                                                                        {
+                                                                            "status":  "Running",
+                                                                            "name":  "EventSystem",
+                                                                            "display_name":  "COM+ Event System"
+                                                                        },
+                                                                        {
+                                                                            "status":  "Running",
+                                                                            "name":  "SecurityHealthService",
+                                                                            "display_name":  "Windows Security Service"
+                                                                        },
+                                                                        {
+                                                                            "status":  "Running",
+                                                                            "name":  "SystemEventsBroker",
+                                                                            "display_name":  "System Events Broker"
+                                                                        },
+                                                                        {
+                                                                            "status":  "Running",
+                                                                            "name":  "WdiSystemHost",
+                                                                            "display_name":  "Diagnostic System Host"
+                                                                        }
+                                                                    ],
+                                               "running_count":  130,
+                                               "total_count":  294,
+                                               "stopped_count":  164
+                                           },
+                              "operating_system":  {
+                                                       "last_boot_time":  "\/Date(1755000140500)\/",
+                                                       "build_number":  "19045",
+                                                       "architecture":  "64-bit",
+                                                       "version":  "10.0.19045",
+                                                       "install_date":  "\/Date(1726058142000)\/",
+                                                       "uptime":  {
+                                                                      "hours":  3,
+                                                                      "days":  1,
+                                                                      "minutes":  7,
+                                                                      "total_hours":  27.13
+                                                                  },
+                                                       "name":  "Microsoft Windows 10 Pro",
+                                                       "language":  "en-US",
+                                                       "hotfixes":  [
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5056578",
+                                                                            "installed_date":  "4/27/2025"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5042056",
+                                                                            "installed_date":  "9/15/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5011048",
+                                                                            "installed_date":  "9/15/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5015684",
+                                                                            "installed_date":  "9/12/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5062649",
+                                                                            "installed_date":  "7/24/2025"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Security Update",
+                                                                            "id":  "KB5041579",
+                                                                            "installed_date":  "9/12/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Security Update",
+                                                                            "id":  "KB5043935",
+                                                                            "installed_date":  "9/18/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5043130",
+                                                                            "installed_date":  "10/9/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5046823",
+                                                                            "installed_date":  "10/27/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Security Update",
+                                                                            "id":  "KB5050388",
+                                                                            "installed_date":  "1/16/2025"
+                                                                        }
+                                                                    ]
+                                                   },
+                              "environment":  {
+                                                  "path_entries":  [
+                                                                       "C:\\Program Files (x86)\\VMware\\VMware Workstation\\bin\\",
+                                                                       "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath",
+                                                                       "C:\\WINDOWS\\system32",
+                                                                       "C:\\WINDOWS",
+                                                                       "C:\\WINDOWS\\System32\\Wbem",
+                                                                       "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\",
+                                                                       "C:\\WINDOWS\\System32\\OpenSSH\\",
+                                                                       "C:\\MinGW\\bin",
+                                                                       "C:\\Program Files\\Git\\cmd",
+                                                                       "C:\\Program Files\\nodejs\\",
+                                                                       "C:\\ProgramData\\chocolatey\\bin",
+                                                                       "C:\\Users\\user\\anaconda3\\Library\\bin",
+                                                                       "C:\\Program Files\\Docker\\Docker\\resources\\bin",
+                                                                       "C:\\Program Files\\MongoDB\\Server\\6.0\\bin",
+                                                                       "C:\\Python\\Python313\\Scripts\\",
+                                                                       "C:\\Python\\Python313\\",
+                                                                       "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\",
+                                                                       "C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python313\\",
+                                                                       "C:\\Users\\user\\AppData\\Local\\Microsoft\\WindowsApps",
+                                                                       "C:\\Users\\user\\AppData\\Local\\Programs\\Microsoft VS Code\\bin",
+                                                                       "C:\\msys64\\ucrt64\\bin",
+                                                                       "C:\\Users\\user\\AppData\\Local\\GitHubDesktop\\bin",
+                                                                       "C:\\Users\\user\\AppData\\Roaming\\npm",
+                                                                       "C:\\Program Files\\JetBrains\\WebStorm 2024.3.2.1\\bin",
+                                                                       "C:\\Flutter\\src\\flutter\\bin",
+                                                                       "C:\\Users\\user\\AppData\\Local\\Pub\\Cache\\bin",
+                                                                       "C:\\Program Files\\MongoDB\\Server\\6.0\\bin",
+                                                                       "C:\\Program Files\\MongoDB\\mongosh-2.5.6-win32-x64\\bin"
+                                                                   ],
+                                                  "user_profile":  "C:\\Users\\user",
+                                                  "temp_directory":  "C:\\Users\\user\\AppData\\Local\\Temp",
+                                                  "variables":  [
+                                                                    {
+                                                                        "value":  "C:\\ProgramData",
+                                                                        "name":  "ALLUSERSPROFILE"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\AppData\\Roaming",
+                                                                        "name":  "APPDATA"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\ProgramData\\chocolatey",
+                                                                        "name":  "ChocolateyInstall"
+                                                                    },
+                                                                    {
+                                                                        "value":  "133824668467695126",
+                                                                        "name":  "ChocolateyLastPathUpdate"
+                                                                    },
+                                                                    {
+                                                                        "value":  "\\\\.\\pipe\\crashpad_7016_LCHPEASOXUNUQESS",
+                                                                        "name":  "CHROME_CRASHPAD_PIPE_NAME"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files\\Common Files",
+                                                                        "name":  "CommonProgramFiles"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files (x86)\\Common Files",
+                                                                        "name":  "CommonProgramFiles(x86)"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files\\Common Files",
+                                                                        "name":  "CommonProgramW6432"
+                                                                    },
+                                                                    {
+                                                                        "value":  "DESKTOP-N9JP7FQ",
+                                                                        "name":  "COMPUTERNAME"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\WINDOWS\\system32\\cmd.exe",
+                                                                        "name":  "ComSpec"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Windows\\System32\\Drivers\\DriverData",
+                                                                        "name":  "DriverData"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:",
+                                                                        "name":  "HOMEDRIVE"
+                                                                    },
+                                                                    {
+                                                                        "value":  "\\Users\\user",
+                                                                        "name":  "HOMEPATH"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\AppData\\Local",
+                                                                        "name":  "LOCALAPPDATA"
+                                                                    },
+                                                                    {
+                                                                        "value":  "\\\\DESKTOP-N9JP7FQ",
+                                                                        "name":  "LOGONSERVER"
+                                                                    },
+                                                                    {
+                                                                        "value":  "4",
+                                                                        "name":  "NUMBER_OF_PROCESSORS"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\OneDrive",
+                                                                        "name":  "OneDrive"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\OneDrive",
+                                                                        "name":  "OneDriveConsumer"
+                                                                    },
+                                                                    {
+                                                                        "value":  "Windows_NT",
+                                                                        "name":  "OS"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files (x86)\\VMware\\VMware Workstation\\bin\\;C:\\Program Files\\Common Files\\Oracle\\Java\\javapath;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\MinGW\\bin;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\ProgramData\\chocolatey\\bin;C:\\Users\\user\\anaconda3\\Library\\bin;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\MongoDB\\Server\\6.0\\bin;;C:\\Python\\Python313\\Scripts\\;C:\\Python\\Python313\\;C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\;C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python313\\;C:\\Users\\user\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\user\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\msys64\\ucrt64\\bin;C:\\Users\\user\\AppData\\Local\\GitHubDesktop\\bin;C:\\Users\\user\\AppData\\Roaming\\npm;C:\\Program Files\\JetBrains\\WebStorm 2024.3.2.1\\bin;;C:\\Flutter\\src\\flutter\\bin;C:\\Users\\user\\AppData\\Local\\Pub\\Cache\\bin;C:\\Program Files\\MongoDB\\Server\\6.0\\bin;C:\\Program Files\\MongoDB\\mongosh-2.5.6-win32-x64\\bin;",
+                                                                        "name":  "Path"
+                                                                    },
+                                                                    {
+                                                                        "value":  ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+                                                                        "name":  "PATHEXT"
+                                                                    },
+                                                                    {
+                                                                        "value":  "AMD64",
+                                                                        "name":  "PROCESSOR_ARCHITECTURE"
+                                                                    },
+                                                                    {
+                                                                        "value":  "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+                                                                        "name":  "PROCESSOR_IDENTIFIER"
+                                                                    },
+                                                                    {
+                                                                        "value":  "6",
+                                                                        "name":  "PROCESSOR_LEVEL"
+                                                                    },
+                                                                    {
+                                                                        "value":  "4e03",
+                                                                        "name":  "PROCESSOR_REVISION"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\ProgramData",
+                                                                        "name":  "ProgramData"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files",
+                                                                        "name":  "ProgramFiles"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files (x86)",
+                                                                        "name":  "ProgramFiles(x86)"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files",
+                                                                        "name":  "ProgramW6432"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\OneDrive\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules",
+                                                                        "name":  "PSModulePath"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\Public",
+                                                                        "name":  "PUBLIC"
+                                                                    },
+                                                                    {
+                                                                        "value":  "Console",
+                                                                        "name":  "SESSIONNAME"
+                                                                    },
+                                                                    {
+                                                                        "value":  "~/.ssh",
+                                                                        "name":  "SSH_SOCKET_DIR"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:",
+                                                                        "name":  "SystemDrive"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\WINDOWS",
+                                                                        "name":  "SystemRoot"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\AppData\\Local\\Temp",
+                                                                        "name":  "TEMP"
+                                                                    },
+                                                                    {
+                                                                        "value":  "WarpTerminal",
+                                                                        "name":  "TERM_PROGRAM"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user\\AppData\\Local\\Temp",
+                                                                        "name":  "TMP"
+                                                                    },
+                                                                    {
+                                                                        "value":  "DESKTOP-N9JP7FQ",
+                                                                        "name":  "USERDOMAIN"
+                                                                    },
+                                                                    {
+                                                                        "value":  "DESKTOP-N9JP7FQ",
+                                                                        "name":  "USERDOMAIN_ROAMINGPROFILE"
+                                                                    },
+                                                                    {
+                                                                        "value":  "user",
+                                                                        "name":  "USERNAME"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Users\\user",
+                                                                        "name":  "USERPROFILE"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files\\Oracle\\VirtualBox\\",
+                                                                        "name":  "VBOX_MSI_INSTALL_PATH"
+                                                                    },
+                                                                    {
+                                                                        "value":  "0",
+                                                                        "name":  "WARP_HONOR_PS1"
+                                                                    },
+                                                                    {
+                                                                        "value":  "1",
+                                                                        "name":  "WARP_IS_LOCAL_SHELL_SESSION"
+                                                                    },
+                                                                    {
+                                                                        "value":  "0",
+                                                                        "name":  "WARP_SHELL_DEBUG_MODE"
+                                                                    },
+                                                                    {
+                                                                        "value":  "1",
+                                                                        "name":  "WARP_USE_SSH_WRAPPER"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\Program Files\\JetBrains\\WebStorm 2024.3.2.1\\bin;",
+                                                                        "name":  "WebStorm"
+                                                                    },
+                                                                    {
+                                                                        "value":  "C:\\WINDOWS",
+                                                                        "name":  "windir"
+                                                                    },
+                                                                    {
+                                                                        "value":  "1",
+                                                                        "name":  "ZES_ENABLE_SYSMAN"
+                                                                    }
+                                                                ]
+                                              },
+                              "metadata":  {
+                                               "generated_at":  "2025-08-13T20:39:52Z",
+                                               "username":  "user",
+                                               "hostname":  "DESKTOP-N9JP7FQ",
+                                               "generator":  "ExecutionContextBuilder v1.0"
+                                           },
+                              "software":  {
+                                               "sample_installed_programs":  [
+                                                                                 {
+                                                                                     "publisher":  "Google LLC",
+                                                                                     "install_date":  null,
+                                                                                     "name":  "Android Studio",
+                                                                                     "version":  "2024.3"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft",
+                                                                                     "install_date":  "20250127",
+                                                                                     "name":  "Application Verifier x64 External Package",
+                                                                                     "version":  "10.1.19041.685"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "ALPSALPINE CO., LTD.",
+                                                                                     "install_date":  null,
+                                                                                     "name":  "Dell Touchpad",
+                                                                                     "version":  "10.3201.101.216"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Dell Inc",
+                                                                                     "install_date":  null,
+                                                                                     "name":  "Dell WLAN Radio Switch Driver",
+                                                                                     "version":  "1.0.0.9"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Docker Inc.",
+                                                                                     "install_date":  null,
+                                                                                     "name":  "Docker Desktop",
+                                                                                     "version":  "4.41.2"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "The Git Development Community",
+                                                                                     "install_date":  "20241019",
+                                                                                     "name":  "Git",
+                                                                                     "version":  "2.47.0"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Oracle Corporation",
+                                                                                     "install_date":  "20240821",
+                                                                                     "name":  "Java(TM) SE Development Kit 22.0.2 (64-bit)",
+                                                                                     "version":  "22.0.2.0"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20240814",
+                                                                                     "name":  "Microsoft Office Office 64-bit Components 2010",
+                                                                                     "version":  "14.0.6029.1000"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20240814",
+                                                                                     "name":  "Microsoft Office Shared 64-bit MUI (English) 2010",
+                                                                                     "version":  "14.0.6029.1000"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20240814",
+                                                                                     "name":  "Microsoft Office Shared 64-bit Setup Metadata MUI (English) 2010",
+                                                                                     "version":  "14.0.6029.1000"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20240912",
+                                                                                     "name":  "Microsoft Update Health Tools",
+                                                                                     "version":  "3.74.0.0"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20250127",
+                                                                                     "name":  "Microsoft Visual C++ 2019 X64 Debug Runtime - 14.29.30157",
+                                                                                     "version":  "14.29.30157"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20250127",
+                                                                                     "name":  "Microsoft Visual C++ 2022 X64 Additional Runtime - 14.42.34433",
+                                                                                     "version":  "14.42.34433"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20250127",
+                                                                                     "name":  "Microsoft Visual C++ 2022 X64 Minimum Runtime - 14.42.34433",
+                                                                                     "version":  "14.42.34433"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Microsoft Corporation",
+                                                                                     "install_date":  "20250127",
+                                                                                     "name":  "Microsoft Visual Studio Installer",
+                                                                                     "version":  "3.14.2075.50697"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "MongoDB Inc.",
+                                                                                     "install_date":  "20250721",
+                                                                                     "name":  "MongoDB 6.0.25 2008R2Plus SSL (64 bit)",
+                                                                                     "version":  "6.0.25"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Node.js Foundation",
+                                                                                     "install_date":  "20250127",
+                                                                                     "name":  "Node.js",
+                                                                                     "version":  "22.13.1"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Oracle and/or its affiliates",
+                                                                                     "install_date":  "20250207",
+                                                                                     "name":  "Oracle VirtualBox 7.1.6",
+                                                                                     "version":  "7.1.6"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Python Software Foundation",
+                                                                                     "install_date":  "20250131",
+                                                                                     "name":  "Python 3.13.1 Add to Path (64-bit)",
+                                                                                     "version":  "3.13.1150.0"
+                                                                                 },
+                                                                                 {
+                                                                                     "publisher":  "Python Software Foundation",
+                                                                                     "install_date":  "20250131",
+                                                                                     "name":  "Python 3.13.1 Core Interpreter (64-bit)",
+                                                                                     "version":  "3.13.1150.0"
+                                                                                 }
+                                                                             ]
+                                           },
+                              "network":  {
+                                              "computer_name":  "DESKTOP-N9JP7FQ",
+                                              "domain":  "WORKGROUP",
+                                              "adapters":  [
+                                                               {
+                                                                   "ip_addresses":  null,
+                                                                   "description":  "Intel(R) Ethernet Connection (4) I219-LM",
+                                                                   "dhcp_enabled":  null,
+                                                                   "connection_id":  "Ethernet 3",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  null
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.31.201",
+                                                                                        "fe80::af14:7773:4b88:1a45",
+                                                                                        "2401:4900:33ad:e4ac:e091:f0e5:67ee:5011",
+                                                                                        "2401:4900:33ad:e4ac:7598:f0a8:6891:ee93"
+                                                                                    ],
+                                                                   "description":  "Intel(R) Dual Band Wireless-AC 8265",
+                                                                   "dhcp_enabled":  true,
+                                                                   "connection_id":  "Wi-Fi 4",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  "192.168.31.213"
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.56.1",
+                                                                                        "fe80::9a52:43f4:60b4:deb0"
+                                                                                    ],
+                                                                   "description":  "VirtualBox Host-Only Ethernet Adapter",
+                                                                   "dhcp_enabled":  false,
+                                                                   "connection_id":  "Ethernet 4",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  null
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.52.1",
+                                                                                        "fe80::354b:fa21:44f7:325e"
+                                                                                    ],
+                                                                   "description":  "VMware Virtual Ethernet Adapter for VMnet1",
+                                                                   "dhcp_enabled":  true,
+                                                                   "connection_id":  "VMware Network Adapter VMnet1",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  "192.168.52.254"
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.248.1",
+                                                                                        "fe80::29f:85fe:1962:87c8"
+                                                                                    ],
+                                                                   "description":  "VMware Virtual Ethernet Adapter for VMnet8",
+                                                                   "dhcp_enabled":  true,
+                                                                   "connection_id":  "VMware Network Adapter VMnet8",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  "192.168.248.254"
+                                                               }
+                                                           ],
+                                              "workgroup":  "WORKGROUP"
+                                          }
+                          }
+}

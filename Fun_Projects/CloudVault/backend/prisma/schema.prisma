@@ -1,0 +1,532 @@
+// CloudVault - Comprehensive Prisma Schema
+// This schema defines all the database models for the CloudVault application
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ================================
+// USER MANAGEMENT
+// ================================
+
+model User {
+  id                String   @id @default(uuid())
+  email            String   @unique
+  username         String?  @unique
+  firstName        String?
+  lastName         String?
+  passwordHash     String
+  emailVerified    Boolean  @default(false)
+  emailVerificationToken String?
+  passwordResetToken     String?
+  passwordResetExpiry    DateTime?
+  avatar           String?
+  twoFactorEnabled Boolean  @default(false)
+  twoFactorSecret  String?
+  lastLoginAt      DateTime?
+  loginAttempts    Int      @default(0)
+  lockedUntil      DateTime?
+  isActive         Boolean  @default(true)
+  subscriptionTier SubscriptionTier @default(FREE)
+  storageUsed      BigInt   @default(0)
+  storageLimit     BigInt   @default(5368709120) // 5GB in bytes
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Relationships
+  files            File[]
+  folders          Folder[]
+  shares           Share[]
+  collaborations   Collaboration[]
+  sessions         UserSession[]
+  auditLogs        AuditLog[]
+  subscriptions    Subscription[]
+  apiKeys          ApiKey[]
+  devices          Device[]
+  notifications    Notification[]
+  workspaces       WorkspaceMember[]
+  ownedWorkspaces  Workspace[] @relation("WorkspaceOwner")
+
+  @@map("users")
+}
+
+model UserSession {
+  id           String   @id @default(uuid())
+  userId       String
+  sessionToken String   @unique
+  deviceInfo   String?
+  ipAddress    String?
+  userAgent    String?
+  isActive     Boolean  @default(true)
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+}
+
+model Device {
+  id           String   @id @default(uuid())
+  userId       String
+  deviceName   String
+  deviceType   DeviceType
+  platform     String?
+  lastSyncAt   DateTime?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("devices")
+}
+
+// ================================
+// FILE SYSTEM
+// ================================
+
+model File {
+  id              String   @id @default(uuid())
+  name            String
+  originalName    String
+  mimeType        String
+  size            BigInt
+  checksum        String   // For integrity verification
+  storageKey      String   @unique // S3 key or storage identifier
+  storagePath     String   // Full path in storage
+  thumbnailKey    String?  // For image/video thumbnails
+  previewKey      String?  // For document previews
+  
+  // Organization
+  folderId        String?
+  tags            String[] @default([])
+  category        FileCategory?
+  isPublic        Boolean  @default(false)
+  
+  // AI-powered features
+  aiAnalyzed      Boolean  @default(false)
+  aiTags          String[] @default([])
+  aiDescription   String?
+  ocrText         String?  // For documents with OCR
+  
+  // Version control
+  version         Int      @default(1)
+  parentFileId    String?  // For file versions
+  
+  // Metadata
+  metadata        Json?    // Flexible metadata storage
+  downloadCount   Int      @default(0)
+  lastAccessedAt  DateTime?
+  
+  // Ownership
+  userId          String
+  workspaceId     String?
+  
+  // Timestamps
+  uploadedAt      DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  deletedAt       DateTime?
+  
+  // Relationships
+  user            User       @relation(fields: [userId], references: [id])
+  folder          Folder?    @relation(fields: [folderId], references: [id])
+  workspace       Workspace? @relation(fields: [workspaceId], references: [id])
+  parentFile      File?      @relation("FileVersions", fields: [parentFileId], references: [id])
+  versions        File[]     @relation("FileVersions")
+  shares          Share[]
+  comments        Comment[]
+  auditLogs       AuditLog[]
+  
+  @@index([userId])
+  @@index([folderId])
+  @@index([workspaceId])
+  @@index([category])
+  @@index([tags])
+  @@map("files")
+}
+
+model Folder {
+  id            String   @id @default(uuid())
+  name          String
+  description   String?
+  color         String?  // For UI customization
+  icon          String?  // Icon identifier
+  
+  // Hierarchy
+  parentId      String?
+  path          String   // Full path for quick lookups
+  depth         Int      @default(0)
+  
+  // Organization
+  isPublic      Boolean  @default(false)
+  tags          String[] @default([])
+  
+  // AI features
+  autoOrganize  Boolean  @default(false)
+  organizationRules Json? // Custom organization rules
+  
+  // Ownership
+  userId        String
+  workspaceId   String?
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+  
+  // Relationships
+  user          User       @relation(fields: [userId], references: [id])
+  workspace     Workspace? @relation(fields: [workspaceId], references: [id])
+  parent        Folder?    @relation("FolderHierarchy", fields: [parentId], references: [id])
+  children      Folder[]   @relation("FolderHierarchy")
+  files         File[]
+  shares        Share[]
+  
+  @@index([userId])
+  @@index([parentId])
+  @@index([workspaceId])
+  @@index([path])
+  @@map("folders")
+}
+
+// ================================
+// SHARING & COLLABORATION
+// ================================
+
+model Share {
+  id            String     @id @default(uuid())
+  shareToken    String     @unique
+  shareType     ShareType
+  
+  // What's being shared
+  fileId        String?
+  folderId      String?
+  
+  // Access control
+  permissions   Permission[]
+  password      String?    // Optional password protection
+  
+  // Expiration
+  expiresAt     DateTime?
+  maxDownloads  Int?
+  downloadCount Int        @default(0)
+  
+  // Tracking
+  isActive      Boolean    @default(true)
+  lastAccessedAt DateTime?
+  
+  // Owner
+  userId        String
+  
+  // Timestamps
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  
+  // Relationships
+  user          User       @relation(fields: [userId], references: [id])
+  file          File?      @relation(fields: [fileId], references: [id])
+  folder        Folder?    @relation(fields: [folderId], references: [id])
+  accesses      ShareAccess[]
+  
+  @@index([shareToken])
+  @@index([userId])
+  @@map("shares")
+}
+
+model ShareAccess {
+  id          String   @id @default(uuid())
+  shareId     String
+  ipAddress   String?
+  userAgent   String?
+  accessedAt  DateTime @default(now())
+  
+  share       Share    @relation(fields: [shareId], references: [id], onDelete: Cascade)
+  
+  @@map("share_accesses")
+}
+
+model Collaboration {
+  id          String           @id @default(uuid())
+  userId      String
+  fileId      String?          // For file collaboration
+  folderId    String?          // For folder collaboration
+  workspaceId String?          // For workspace collaboration
+  role        CollaborationRole
+  permissions Permission[]
+  invitedBy   String
+  invitedAt   DateTime         @default(now())
+  acceptedAt  DateTime?
+  isActive    Boolean          @default(true)
+  
+  user        User             @relation(fields: [userId], references: [id])
+  
+  @@unique([userId, fileId])
+  @@unique([userId, folderId])
+  @@unique([userId, workspaceId])
+  @@map("collaborations")
+}
+
+// ================================
+// WORKSPACES (TEAM MANAGEMENT)
+// ================================
+
+model Workspace {
+  id            String    @id @default(uuid())
+  name          String
+  description   String?
+  avatar        String?
+  settings      Json?     // Workspace-specific settings
+  
+  // Limits and quotas
+  storageLimit  BigInt    @default(107374182400) // 100GB default
+  storageUsed   BigInt    @default(0)
+  memberLimit   Int       @default(50)
+  
+  // Ownership
+  ownerId       String
+  
+  // Status
+  isActive      Boolean   @default(true)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relationships
+  owner         User      @relation("WorkspaceOwner", fields: [ownerId], references: [id])
+  members       WorkspaceMember[]
+  files         File[]
+  folders       Folder[]
+  
+  @@map("workspaces")
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(MEMBER)
+  permissions Permission[]
+  invitedBy   String?
+  joinedAt    DateTime      @default(now())
+  isActive    Boolean       @default(true)
+  
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User          @relation(fields: [userId], references: [id])
+  
+  @@unique([workspaceId, userId])
+  @@map("workspace_members")
+}
+
+// ================================
+// COMMENTS & COMMUNICATION
+// ================================
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  fileId    String
+  userId    String
+  parentId  String?  // For threaded comments
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+  
+  file      File     @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  parent    Comment? @relation("CommentReplies", fields: [parentId], references: [id])
+  replies   Comment[] @relation("CommentReplies")
+  
+  @@index([fileId])
+  @@map("comments")
+}
+
+// ================================
+// SUBSCRIPTIONS & BILLING
+// ================================
+
+model Subscription {
+  id              String           @id @default(uuid())
+  userId          String
+  tier            SubscriptionTier
+  status          SubscriptionStatus
+  
+  // Billing
+  stripeCustomerId    String?
+  stripeSubscriptionId String?
+  stripePriceId       String?
+  
+  // Dates
+  currentPeriodStart  DateTime
+  currentPeriodEnd    DateTime
+  cancelAtPeriodEnd   Boolean     @default(false)
+  canceledAt          DateTime?
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  user            User     @relation(fields: [userId], references: [id])
+  
+  @@map("subscriptions")
+}
+
+// ================================
+// API & INTEGRATIONS
+// ================================
+
+model ApiKey {
+  id          String   @id @default(uuid())
+  userId      String
+  name        String
+  keyHash     String   @unique
+  permissions Permission[]
+  lastUsedAt  DateTime?
+  expiresAt   DateTime?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("api_keys")
+}
+
+// ================================
+// AUDIT & NOTIFICATIONS
+// ================================
+
+model AuditLog {
+  id          String    @id @default(uuid())
+  userId      String?
+  fileId      String?
+  action      AuditAction
+  details     Json?
+  ipAddress   String?
+  userAgent   String?
+  timestamp   DateTime  @default(now())
+  
+  user        User?     @relation(fields: [userId], references: [id])
+  file        File?     @relation(fields: [fileId], references: [id])
+  
+  @@index([userId])
+  @@index([fileId])
+  @@index([action])
+  @@index([timestamp])
+  @@map("audit_logs")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  data      Json?            // Additional notification data
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, read])
+  @@map("notifications")
+}
+
+// ================================
+// ENUMS
+// ================================
+
+enum SubscriptionTier {
+  FREE
+  PERSONAL_PRO
+  BUSINESS
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  UNPAID
+  INCOMPLETE
+}
+
+enum FileCategory {
+  DOCUMENT
+  IMAGE
+  VIDEO
+  AUDIO
+  ARCHIVE
+  CODE
+  SPREADSHEET
+  PRESENTATION
+  PDF
+  OTHER
+}
+
+enum ShareType {
+  FILE
+  FOLDER
+}
+
+enum Permission {
+  READ
+  WRITE
+  DELETE
+  SHARE
+  ADMIN
+}
+
+enum CollaborationRole {
+  VIEWER
+  EDITOR
+  ADMIN
+}
+
+enum WorkspaceRole {
+  MEMBER
+  ADMIN
+  OWNER
+}
+
+enum DeviceType {
+  WEB
+  DESKTOP
+  MOBILE
+  API
+}
+
+enum AuditAction {
+  FILE_UPLOAD
+  FILE_DOWNLOAD
+  FILE_DELETE
+  FILE_SHARE
+  FILE_RENAME
+  FILE_MOVE
+  FOLDER_CREATE
+  FOLDER_DELETE
+  FOLDER_RENAME
+  FOLDER_MOVE
+  USER_LOGIN
+  USER_LOGOUT
+  USER_REGISTER
+  SHARE_CREATE
+  SHARE_ACCESS
+  WORKSPACE_CREATE
+  WORKSPACE_JOIN
+  WORKSPACE_LEAVE
+}
+
+enum NotificationType {
+  FILE_SHARED
+  FILE_COMMENT
+  WORKSPACE_INVITATION
+  STORAGE_LIMIT_WARNING
+  SUBSCRIPTION_EXPIRY
+  SECURITY_ALERT
+  SYSTEM_UPDATE
+}

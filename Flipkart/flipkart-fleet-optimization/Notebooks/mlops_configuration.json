@@ -1,0 +1,36 @@
+{
+  "system_name": "Fleet Optimization MLOps",
+  "version_control": {
+    "total_versions": 1,
+    "current_version": "v1"
+  },
+  "drift_detection": {
+    "method": "KS test (numerical), Chi-square (categorical)",
+    "significance_level": 0.05,
+    "last_check": "2026-01-18T09:14:55.301263"
+  },
+  "retraining": {
+    "strategy": "automated",
+    "drift_threshold": 30,
+    "performance_threshold": 0.75,
+    "total_retraining_events": 1
+  },
+  "monitoring": {
+    "total_predictions_logged": 100,
+    "last_24h_metrics": {
+      "window_hours": 24,
+      "total_predictions": 100,
+      "accuracy": 0.82,
+      "precision": 0.14285714285714285,
+      "recall": 0.25,
+      "f1_score": 0.18181818181818182,
+      "avg_confidence": 0.7970597306307247
+    }
+  },
+  "automation": {
+    "weekly_retraining": "Sundays 2:00 AM",
+    "daily_drift_check": "Midnight",
+    "hourly_monitoring": "Every hour"
+  },
+  "created_date": "2026-01-18T09:14:59.338366"
+}

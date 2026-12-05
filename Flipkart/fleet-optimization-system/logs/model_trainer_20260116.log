@@ -1,0 +1,17 @@
+2026-01-16 12:31:15 | model_trainer | INFO | Starting model training pipeline
+2026-01-16 12:31:15 | model_trainer | INFO | Loading data from data/processed/training_data.csv
+2026-01-16 12:31:15 | model_trainer | INFO | Dataset shape: (50000, 19)
+2026-01-16 12:31:15 | model_trainer | INFO | Incident rate: 26.31%
+2026-01-16 12:31:16 | model_trainer | INFO | Train size: 35000
+2026-01-16 12:31:16 | model_trainer | INFO | Validation size: 7500
+2026-01-16 12:31:16 | model_trainer | INFO | Test size: 7500
+2026-01-16 12:31:16 | model_trainer | INFO | Preprocessing data...
+2026-01-16 17:02:50 | model_trainer | INFO | Starting model training pipeline
+2026-01-16 17:02:50 | model_trainer | INFO | Loading data from data/processed/training_data.csv
+2026-01-16 17:02:51 | model_trainer | INFO | Dataset shape: (50000, 19)
+2026-01-16 17:02:51 | model_trainer | INFO | Incident rate: 26.32%
+2026-01-16 17:02:51 | model_trainer | INFO | Train size: 35000
+2026-01-16 17:02:51 | model_trainer | INFO | Validation size: 7500
+2026-01-16 17:02:51 | model_trainer | INFO | Test size: 7500
+2026-01-16 17:02:51 | model_trainer | INFO | Preprocessing data...
+2026-01-16 17:29:09 | model_trainer | INFO | Training pipeline completed successfully!

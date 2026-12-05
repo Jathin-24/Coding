@@ -1,0 +1,836 @@
+<!-- frontend/editor.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeHub - Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        .navbar {
+            background: #252526;
+            border-bottom: 1px solid #3e3e42;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            gap: 20px;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-title {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            background: #3c3c3c;
+            border: 1px solid #555;
+            color: #d4d4d4;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 200px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #454545;
+        }
+
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #1177bb;
+        }
+
+        button.danger {
+            background: #d16969;
+        }
+
+        button.danger:hover {
+            background: #e67e7e;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: #3c3c3c;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #d4d4d4;
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 60px);
+            gap: 0;
+        }
+
+        .editor-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #3e3e42;
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: #252526;
+            border-bottom: 1px solid #3e3e42;
+            gap: 0;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: #2d2d30;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .tab:hover {
+            background: #3e3e42;
+            color: #d4d4d4;
+        }
+
+        .tab.active {
+            background: #1e1e1e;
+            color: #007acc;
+            border-bottom-color: #007acc;
+        }
+
+        .editor-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        textarea {
+            flex: 1;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+        }
+
+        textarea:focus {
+            outline: none;
+        }
+
+        .line-numbers {
+            background: #252526;
+            color: #858585;
+            padding: 15px 10px;
+            text-align: right;
+            user-select: none;
+            border-right: 1px solid #3e3e42;
+            overflow: hidden;
+        }
+
+        .line-number {
+            line-height: 1.5;
+            font-size: 14px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .preview-section {
+            flex: 0 0 50%;
+            display: flex;
+            flex-direction: column;
+            background: #1e1e1e;
+            overflow: hidden;
+        }
+
+        .preview-header {
+            background: #252526;
+            padding: 12px 20px;
+            border-bottom: 1px solid #3e3e42;
+            font-size: 13px;
+            color: #999;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .preview-actions button {
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+
+        #preview {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: white;
+            overflow: auto;
+        }
+
+        .splitter {
+            width: 6px;
+            background: #252526;
+            cursor: col-resize;
+            border-left: 1px solid #3e3e42;
+            border-right: 1px solid #3e3e42;
+            transition: background 0.2s ease;
+        }
+
+        .splitter:hover {
+            background: #454545;
+        }
+
+        .resizing .splitter {
+            background: #007acc;
+        }
+
+        .status-bar {
+            background: #007acc;
+            color: white;
+            padding: 8px 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            bottom: 0;
+            width: 50%;
+            gap: 20px;
+        }
+
+        .status-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #252526;
+            padding: 30px;
+            border-radius: 8px;
+            min-width: 400px;
+            color: #d4d4d4;
+            border: 1px solid #3e3e42;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #d4d4d4;
+            font-size: 16px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+        }
+
+        .success {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4ec9b0;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        .code-list {
+            position: fixed;
+            left: 0;
+            top: 60px;
+            width: 300px;
+            height: calc(100vh - 60px);
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            padding: 15px;
+            overflow-y: auto;
+            z-index: 100;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .code-list.show {
+            transform: translateX(0);
+        }
+
+        .code-list h3 {
+            color: #d4d4d4;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .code-item {
+            background: #3c3c3c;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #999;
+            transition: all 0.2s ease;
+        }
+
+        .code-item:hover {
+            background: #454545;
+            color: #d4d4d4;
+        }
+
+        .toggle-sidebar {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .preview-section {
+                flex: 0 0 40%;
+            }
+
+            .toggle-sidebar {
+                display: block;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <div class="logo">💻 CodeHub</div>
+            <div class="nav-title">Live Code Editor</div>
+        </div>
+        <div class="navbar-right">
+            <input type="text" id="codeTitle" placeholder="Untitled" maxlength="50">
+            <button id="saveBtn">💾 Save</button>
+            <button id="newBtn">+ New</button>
+            <button id="myCodesBtn" class="toggle-sidebar">📋 My Codes</button>
+            <div class="user-info">
+                <span id="userName">User</span>
+                <button id="logoutBtn" class="danger">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Code List Sidebar -->
+        <div class="code-list" id="codeList">
+            <h3>Your Codes</h3>
+            <div id="codeListContainer"></div>
+        </div>
+
+        <!-- Editor Section -->
+        <div class="editor-section">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="html">
+                    <span>&lt;</span> HTML
+                </button>
+                <button class="tab" data-tab="css">
+                    { } CSS
+                </button>
+                <button class="tab" data-tab="javascript">
+                    &lt;&gt; JavaScript
+                </button>
+            </div>
+
+            <!-- Editor with Line Numbers -->
+            <div class="editor-content">
+                <div class="line-numbers" id="lineNumbers"></div>
+                <textarea id="htmlEditor" placeholder="<!-- Write your HTML here -->" data-tab="html"></textarea>
+                <textarea id="cssEditor" placeholder="/* Write your CSS here */" data-tab="css" class="hidden"></textarea>
+                <textarea id="jsEditor" placeholder="// Write your JavaScript here" data-tab="javascript" class="hidden"></textarea>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="splitter" id="splitter"></div>
+
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <div class="preview-header">
+                <span>📺 Live Preview</span>
+                <div class="preview-actions">
+                    <button id="refreshBtn">🔄 Refresh</button>
+                </div>
+            </div>
+            <iframe id="preview"></iframe>
+        </div>
+    </div>
+
+    <!-- New Code Modal -->
+    <div class="modal" id="newCodeModal">
+        <div class="modal-content">
+            <h3>Create New Code Snippet</h3>
+            <input type="text" id="newCodeTitle" placeholder="Enter code title" maxlength="50">
+            <div class="modal-buttons">
+                <button id="cancelNewBtn">Cancel</button>
+                <button id="createNewBtn" style="background: #0e639c;">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============== Configuration ==============
+        const API_URL = 'http://localhost:5000/api';
+        const AUTO_SAVE_INTERVAL = 30000; // 30 seconds
+
+        // ============== State Management ==============
+        let currentCodeId = null;
+        let currentUser = null;
+        let hasUnsavedChanges = false;
+        let splitPos = 50;
+
+        // ============== Initialization ==============
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            await initializeApp();
+        });
+
+        async function initializeApp() {
+            try {
+                // Get user info
+                const user = JSON.parse(localStorage.getItem('user'));
+                currentUser = user;
+                document.getElementById('userName').textContent = user.name;
+
+                // Setup event listeners
+                setupEditorEvents();
+                setupUIEvents();
+                setupSplitter();
+
+                // Auto-save
+                setInterval(autoSave, AUTO_SAVE_INTERVAL);
+
+                // Load user's codes
+                await loadUserCodes();
+
+                updatePreview();
+            } catch (error) {
+                console.error('Initialization error:', error);
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        }
+
+        // ============== Editor Events ==============
+        function setupEditorEvents() {
+            const tabs = document.querySelectorAll('.tab');
+            const editors = {
+                html: document.getElementById('htmlEditor'),
+                css: document.getElementById('cssEditor'),
+                javascript: document.getElementById('jsEditor')
+            };
+
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    Object.values(editors).forEach(e => e.classList.add('hidden'));
+                    const activeTab = tab.dataset.tab;
+                    editors[activeTab].classList.remove('hidden');
+                });
+            });
+
+            // Update preview on input with debounce
+            let debounceTimer;
+            Object.values(editors).forEach(editor => {
+                editor.addEventListener('input', () => {
+                    hasUnsavedChanges = true;
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(updatePreview, 500);
+                    updateLineNumbers(editor);
+                });
+            });
+
+            // Update line numbers on first load
+            updateLineNumbers(editors.html);
+        }
+
+        function updateLineNumbers(textarea) {
+            const lines = textarea.value.split('\n').length;
+            const lineNumbersDiv = document.getElementById('lineNumbers');
+            let lineNumbers = '';
+            for (let i = 1; i <= Math.max(lines, 20); i++) {
+                lineNumbers += `<div class="line-number">${i}</div>`;
+            }
+            lineNumbersDiv.innerHTML = lineNumbers;
+        }
+
+        function updatePreview() {
+            const html = document.getElementById('htmlEditor').value;
+            const css = document.getElementById('cssEditor').value;
+            const js = document.getElementById('jsEditor').value;
+
+            const preview = document.getElementById('preview');
+            const iframeDoc = preview.contentDocument || preview.contentWindow.document;
+
+            const content = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <style>
+                        * { margin: 0; padding: 0; box-sizing: border-box; }
+                        body { font-family: Arial, sans-serif; }
+                        ${css}
+                    </style>
+                </head>
+                <body>
+                    ${html}
+                    <script>
+                        ${js}
+                    </script>
+                </body>
+                </html>
+            `;
+
+            iframeDoc.open();
+            iframeDoc.write(content);
+            iframeDoc.close();
+        }
+
+        // ============== UI Events ==============
+        function setupUIEvents() {
+            // Save button
+            document.getElementById('saveBtn').addEventListener('click', saveCode);
+
+            // New button
+            document.getElementById('newBtn').addEventListener('click', () => {
+                document.getElementById('newCodeModal').classList.add('show');
+            });
+
+            document.getElementById('cancelNewBtn').addEventListener('click', () => {
+                document.getElementById('newCodeModal').classList.remove('show');
+                document.getElementById('newCodeTitle').value = '';
+            });
+
+            document.getElementById('createNewBtn').addEventListener('click', createNewCode);
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            });
+
+            // Refresh preview
+            document.getElementById('refreshBtn').addEventListener('click', updatePreview);
+
+            // My codes toggle
+            document.getElementById('myCodesBtn')?.addEventListener('click', () => {
+                document.getElementById('codeList').classList.toggle('show');
+            });
+
+            // Title input
+            document.getElementById('codeTitle').addEventListener('change', () => {
+                hasUnsavedChanges = true;
+            });
+        }
+
+        // ============== Code Management ==============
+        async function saveCode() {
+            try {
+                const title = document.getElementById('codeTitle').value || 'Untitled';
+                const html = document.getElementById('htmlEditor').value;
+                const css = document.getElementById('cssEditor').value;
+                const javascript = document.getElementById('jsEditor').value;
+
+                const response = await fetch(`${API_URL}/code/save`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        id: currentCodeId,
+                        title,
+                        html,
+                        css,
+                        javascript
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Save failed');
+                }
+
+                currentCodeId = data.code._id;
+                hasUnsavedChanges = false;
+                showSuccess('Code saved successfully!');
+                await loadUserCodes();
+            } catch (error) {
+                alert('Error saving code: ' + error.message);
+            }
+        }
+
+        async function autoSave() {
+            if (hasUnsavedChanges && currentCodeId) {
+                try {
+                    const title = document.getElementById('codeTitle').value || 'Untitled';
+                    const html = document.getElementById('htmlEditor').value;
+                    const css = document.getElementById('cssEditor').value;
+                    const javascript = document.getElementById('jsEditor').value;
+
+                    await fetch(`${API_URL}/code/save`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        },
+                        body: JSON.stringify({
+                            id: currentCodeId,
+                            title,
+                            html,
+                            css,
+                            javascript
+                        })
+                    });
+
+                    hasUnsavedChanges = false;
+                } catch (error) {
+                    console.error('Auto-save error:', error);
+                }
+            }
+        }
+
+        function createNewCode() {
+            const title = document.getElementById('newCodeTitle').value || 'Untitled';
+            
+            currentCodeId = null;
+            document.getElementById('codeTitle').value = title;
+            document.getElementById('htmlEditor').value = '';
+            document.getElementById('cssEditor').value = '';
+            document.getElementById('jsEditor').value = '';
+            
+            updatePreview();
+            updateLineNumbers(document.getElementById('htmlEditor'));
+            document.getElementById('newCodeModal').classList.remove('show');
+            document.getElementById('newCodeTitle').value = '';
+            hasUnsavedChanges = false;
+        }
+
+        async function loadUserCodes() {
+            try {
+                const response = await fetch(`${API_URL}/code/my-codes`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+
+                const codes = await response.json();
+                const container = document.getElementById('codeListContainer');
+
+                if (codes.length === 0) {
+                    container.innerHTML = '<p style="color: #999; font-size: 12px; text-align: center;">No codes yet. Create one!</p>';
+                    return;
+                }
+
+                container.innerHTML = codes.map(code => `
+                    <div class="code-item" onclick="loadCode('${code._id}', '${code.title}')">
+                        📄 ${code.title}
+                        <small style="display: block; color: #666; margin-top: 4px;">
+                            ${new Date(code.createdAt).toLocaleDateString()}
+                        </small>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Load codes error:', error);
+            }
+        }
+
+        async function loadCode(id, title) {
+            try {
+                const response = await fetch(`${API_URL}/code/${id}`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+
+                const code = await response.json();
+
+                currentCodeId = code._id;
+                document.getElementById('codeTitle').value = code.title;
+                document.getElementById('htmlEditor').value = code.html;
+                document.getElementById('cssEditor').value = code.css;
+                document.getElementById('jsEditor').value = code.javascript;
+
+                updatePreview();
+                updateLineNumbers(document.getElementById('htmlEditor'));
+                hasUnsavedChanges = false;
+                document.getElementById('codeList').classList.remove('show');
+            } catch (error) {
+                alert('Error loading code: ' + error.message);
+            }
+        }
+
+        // ============== Splitter ==============
+        function setupSplitter() {
+            const splitter = document.getElementById('splitter');
+            const mainContainer = document.querySelector('.main-container');
+            const editorSection = document.querySelector('.editor-section');
+            const previewSection = document.querySelector('.preview-section');
+
+            let isResizing = false;
+
+            splitter.addEventListener('mousedown', () => {
+                isResizing = true;
+                mainContainer.classList.add('resizing');
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isResizing) return;
+
+                const containerRect = mainContainer.getBoundingClientRect();
+                const newPos = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+
+                if (newPos > 30 && newPos < 70) {
+                    splitPos = newPos;
+                    editorSection.style.flex = `0 0 ${splitPos}%`;
+                    previewSection.style.flex = `0 0 ${100 - splitPos}%`;
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                isResizing = false;
+                mainContainer.classList.remove('resizing');
+            });
+        }
+
+        // ============== Utilities ==============
+        function showSuccess(message) {
+            const div = document.createElement('div');
+            div.className = 'success';
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

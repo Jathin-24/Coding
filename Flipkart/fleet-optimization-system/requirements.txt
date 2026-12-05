@@ -1,0 +1,39 @@
+# Core Data Science
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+
+# ML Models
+xgboost==1.7.6
+catboost==1.2
+tensorflow==2.13.0
+keras==2.13.1
+
+# Optimization
+ortools==9.7.2996
+
+# Geospatial
+geopy==2.3.0
+folium==0.14.0
+osmnx==1.5.1
+
+# API & Real-time
+requests==2.31.0
+flask
+
+# Dashboard
+streamlit==1.25.0
+plotly==5.15.0
+dash==2.11.1
+
+# MLOps
+mlflow==2.5.0
+evidently==0.4.0
+
+# Utilities
+pyyaml==6.0.1
+python-dotenv==1.0.0
+schedule==1.2.0
+
+# Logging
+loguru==0.7.0

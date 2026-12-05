@@ -1,0 +1,17 @@
+{
+  "num_vehicles": 50,
+  "simulation_days": 180,
+  "total_trips": 31592,
+  "total_incidents": 1710,
+  "incident_rate": 0.05412762724740441,
+  "date_range": {
+    "start": "2025-07-22",
+    "end": "2026-01-17"
+  },
+  "files_created": [
+    "vehicle_master.csv",
+    "historical_trips.csv",
+    "historical_incidents.csv",
+    "current_vehicle_positions.csv"
+  ]
+}

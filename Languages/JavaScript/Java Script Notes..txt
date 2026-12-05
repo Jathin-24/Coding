@@ -1,0 +1,7 @@
+--difference between var const and let
+	-es5 has only var, es6 has let and const
+	-var is function scoped, it can be used any where in the parent function5r
+	-let is braces scoped, it can be only used inside the braces
+	-var adds itself to the window object
+	-What are window objects?
+		these are things that are given by the browser and are not part of the javascript language these are very useful eg: prompt, alert ....

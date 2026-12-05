@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Ad Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📺 YouTube Ad Tracker</h1>
+      <p class="subtitle">Skipped ads stored here</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-label">Total Ads Skipped:</span>
+        <span class="stat-value" id="totalAds">0</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="clearBtn" class="btn btn-danger">Clear All</button>
+      <button id="exportBtn" class="btn btn-secondary">Export</button>
+    </div>
+
+    <div class="ad-list" id="adList">
+      <p class="no-ads">No ads tracked yet. Visit YouTube and the extension will automatically skip and track ads!</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+﻿{
+    "execution_context":  {
+                              "directory_state":  {
+                                                      "total_items":  3,
+                                                      "directories":  {
+                                                                          "count":  0,
+                                                                          "names":  {
+
+                                                                                    }
+                                                                      },
+                                                      "files":  {
+                                                                    "by_extension":  [
+                                                                                         {
+                                                                                             "count":  1,
+                                                                                             "extension":  ".bat"
+                                                                                         },
+                                                                                         {
+                                                                                             "count":  1,
+                                                                                             "extension":  ".md"
+                                                                                         },
+                                                                                         {
+                                                                                             "count":  1,
+                                                                                             "extension":  ".ps1"
+                                                                                         }
+                                                                                     ],
+                                                                    "largest_files":  [
+                                                                                          {
+                                                                                              "size_mb":  0.01,
+                                                                                              "name":  "Get-ExecutionContext.ps1"
+                                                                                          },
+                                                                                          {
+                                                                                              "size_mb":  0.01,
+                                                                                              "name":  "README.md"
+                                                                                          },
+                                                                                          {
+                                                                                              "size_mb":  0,
+                                                                                              "name":  "run_context_builder.bat"
+                                                                                          }
+                                                                                      ],
+                                                                    "count":  3
+                                                                },
+                                                      "current_directory":  "C:\\Users\\user\\Documents\\Coding\\Fun_Projects\\ExecutionContextBuilder"
+                                                  },
+                              "shell":  {
+                                            "powershell":  {
+                                                               "edition":  "Desktop",
+                                                               "build_version":  "10.0.19041.6157",
+                                                               "compatible_versions":  [
+                                                                                           "1.0",
+                                                                                           "2.0",
+                                                                                           "3.0",
+                                                                                           "4.0",
+                                                                                           "5.0",
+                                                                                           "5.1.19041.6157"
+                                                                                       ],
+                                                               "version":  "5.1.19041.6157",
+                                                               "clr_version":  "4.0.30319.42000"
+                                                           },
+                                            "execution_policy":  1,
+                                            "modules_path":  [
+                                                                 "C:\\Users\\user\\OneDrive\\Documents\\WindowsPowerShell\\Modules",
+                                                                 "C:\\Program Files\\WindowsPowerShell\\Modules",
+                                                                 "C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules"
+                                                             ],
+                                            "current_location":  "C:\\Users\\user\\Documents\\Coding\\Fun_Projects\\ExecutionContextBuilder"
+                                        },
+                              "network":  {
+                                              "computer_name":  "DESKTOP-N9JP7FQ",
+                                              "domain":  "WORKGROUP",
+                                              "adapters":  [
+                                                               {
+                                                                   "ip_addresses":  null,
+                                                                   "description":  "Intel(R) Ethernet Connection (4) I219-LM",
+                                                                   "dhcp_enabled":  null,
+                                                                   "connection_id":  "Ethernet 3",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  null
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.31.201",
+                                                                                        "fe80::af14:7773:4b88:1a45",
+                                                                                        "2401:4900:33ad:e4ac:e091:f0e5:67ee:5011",
+                                                                                        "2401:4900:33ad:e4ac:7598:f0a8:6891:ee93"
+                                                                                    ],
+                                                                   "description":  "Intel(R) Dual Band Wireless-AC 8265",
+                                                                   "dhcp_enabled":  true,
+                                                                   "connection_id":  "Wi-Fi 4",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  "192.168.31.213"
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.56.1",
+                                                                                        "fe80::9a52:43f4:60b4:deb0"
+                                                                                    ],
+                                                                   "description":  "VirtualBox Host-Only Ethernet Adapter",
+                                                                   "dhcp_enabled":  false,
+                                                                   "connection_id":  "Ethernet 4",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  null
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.52.1",
+                                                                                        "fe80::354b:fa21:44f7:325e"
+                                                                                    ],
+                                                                   "description":  "VMware Virtual Ethernet Adapter for VMnet1",
+                                                                   "dhcp_enabled":  true,
+                                                                   "connection_id":  "VMware Network Adapter VMnet1",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  "192.168.52.254"
+                                                               },
+                                                               {
+                                                                   "ip_addresses":  [
+                                                                                        "192.168.248.1",
+                                                                                        "fe80::29f:85fe:1962:87c8"
+                                                                                    ],
+                                                                   "description":  "VMware Virtual Ethernet Adapter for VMnet8",
+                                                                   "dhcp_enabled":  true,
+                                                                   "connection_id":  "VMware Network Adapter VMnet8",
+                                                                   "connection_status":  "Unknown ()",
+                                                                   "dhcp_server":  "192.168.248.254"
+                                                               }
+                                                           ],
+                                              "workgroup":  "WORKGROUP"
+                                          },
+                              "metadata":  {
+                                               "generated_at":  "2025-08-13T20:34:30Z",
+                                               "username":  "user",
+                                               "hostname":  "DESKTOP-N9JP7FQ",
+                                               "generator":  "ExecutionContextBuilder v1.0"
+                                           },
+                              "operating_system":  {
+                                                       "last_boot_time":  "\/Date(1755000140500)\/",
+                                                       "build_number":  "19045",
+                                                       "architecture":  "64-bit",
+                                                       "version":  "10.0.19045",
+                                                       "install_date":  "\/Date(1726058142000)\/",
+                                                       "uptime":  {
+                                                                      "hours":  3,
+                                                                      "days":  1,
+                                                                      "minutes":  2,
+                                                                      "total_hours":  27.04
+                                                                  },
+                                                       "name":  "Microsoft Windows 10 Pro",
+                                                       "language":  "en-US",
+                                                       "hotfixes":  [
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5056578",
+                                                                            "installed_date":  "4/27/2025"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5042056",
+                                                                            "installed_date":  "9/15/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5011048",
+                                                                            "installed_date":  "9/15/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5015684",
+                                                                            "installed_date":  "9/12/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5062649",
+                                                                            "installed_date":  "7/24/2025"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Security Update",
+                                                                            "id":  "KB5041579",
+                                                                            "installed_date":  "9/12/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Security Update",
+                                                                            "id":  "KB5043935",
+                                                                            "installed_date":  "9/18/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5043130",
+                                                                            "installed_date":  "10/9/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Update",
+                                                                            "id":  "KB5046823",
+                                                                            "installed_date":  "10/27/2024"
+                                                                        },
+                                                                        {
+                                                                            "description":  "Security Update",
+                                                                            "id":  "KB5050388",
+                                                                            "installed_date":  "1/16/2025"
+                                                                        }
+                                                                    ]
+                                                   },
+                              "system_info":  {
+                                                  "bios":  {
+                                                               "manufacturer":  "Dell Inc.",
+                                                               "version":  "DELL   - 1072009",
+                                                               "release_date":  "\/Date(1570060800000)\/",
+                                                               "serial_number":  "7205QQ2"
+                                                           },
+                                                  "memory":  {
+                                                                 "part_number":  "HMA81GS6AFR8N-UH",
+                                                                 "manufacturer":  "80AD000080AD",
+                                                                 "form_factor":  "SO-DIMM",
+                                                                 "capacity_gb":  8,
+                                                                 "speed_mhz":  2400
+                                                             },
+                                                  "storage":  [
+                                                                  {
+                                                                      "device_id":  "C:",
+                                                                      "free_space_gb":  14.75,
+                                                                      "file_system":  "NTFS",
+                                                                      "used_space_gb":  222.63,
+                                                                      "size_gb":  237.37
+                                                                  },
+                                                                  {
+                                                                      "device_id":  "D:",
+                                                                      "free_space_gb":  44.98,
+                                                                      "file_system":  "FAT32",
+                                                                      "used_space_gb":  74.08,
+                                                                      "size_gb":  119.05
+                                                                  }
+                                                              ],
+                                                  "hardware":  {
+                                                                   "processors":  {
+                                                                                      "logical_processors":  4,
+                                                                                      "name":  "Intel(R) Core(TM) i7-6600U CPU @ 2.60GHz",
+                                                                                      "architecture":  9,
+                                                                                      "max_clock_speed":  2808,
+                                                                                      "cores":  2,
+                                                                                      "current_clock_speed":  2607,
+                                                                                      "manufacturer":  "GenuineIntel"
+                                                                                  },
+                                                                   "manufacturer":  "Dell Inc.",
+                                                                   "total_physical_memory":  8204083200,
+                                                                   "model":  "Latitude 7480",
+                                                                   "system_type":  "x64-based PC"
+                                                               }
+                                              }
+                          }
+}

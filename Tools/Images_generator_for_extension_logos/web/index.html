@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogoForge – Premium Extension Icon Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <h1>LogoForge</h1>
+      <p class="tagline">Create crystal‑clear Chrome extension icons in a click – completely offline and free.</p>
+    </section>
+    <section class="upload-panel glass">
+      <form id="logo-form" method="POST" enctype="multipart/form-data" action="/" >
+        <div class="field">
+          <label for="image">Upload Image</label>
+          <input type="file" id="image" name="image" accept="image/*" required />
+        </div>
+        <div class="field inline">
+          <label for="sizes">Sizes (px)</label>
+          <input type="text" id="sizes" name="sizes" placeholder="16,32,48,128" value="16,32,48,128" />
+        </div>
+        <div class="field inline">
+          <label for="padding">Padding %</label>
+          <input type="range" id="padding" name="padding" min="0" max="40" value="0" />
+          <span id="padding-val">0</span>%
+        </div>
+        <div class="field inline">
+          <label for="round">Round %</label>
+          <input type="range" id="round" name="round" min="0" max="50" value="0" />
+          <span id="round-val">0</span>%
+        </div>
+        <div class="field inline">
+          <label for="background">Background</label>
+          <input type="color" id="background" name="background" value="#00000000" />
+          <select id="bg-mode" name="bg-mode">
+            <option value="transparent" selected>Transparent</option>
+            <option value="solid">Solid</option>
+          </select>
+        </div>
+        <div class="field inline">
+          <label for="format">Format</label>
+          <select id="format" name="format">
+            <option value="png" selected>PNG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Generate &amp; Download ZIP</button>
+      </form>
+    </section>
+    <section class="preview-panel glass" id="preview-section" style="display:none;">
+      <h2>Live Preview</h2>
+      <div class="mockup-grid" id="mockup-grid"></div>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.0/jszip.min.js" integrity="sha512-6b0F/8P6jZ/7QxC+gVQ4i+Gx3xV7t9hWq3JcJYbB2fA6gZ3b9qv1Jc8r2nU1I8wOQ5V5Z4x+f9G1jB5FZlY2g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>

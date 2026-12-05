@@ -1,0 +1,14 @@
+{
+  "name": "node-modules-handler",
+  "version": "2.0.0",
+  "description": "CLI tool to track, manage, and bulk-delete node_modules across all projects",
+  "main": "bin/nmh.js",
+  "bin": {
+    "nmh": "./bin/nmh.js"
+  },
+  "scripts": {
+    "test": "node bin/nmh.js list"
+  },
+  "keywords": ["node_modules", "cleanup", "disk-space"],
+  "license": "MIT"
+}

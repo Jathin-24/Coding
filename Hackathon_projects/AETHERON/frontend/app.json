@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Luggage Tracker",
+    "slug": "luggage-tracker-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rangamma.luggagetrackerapp",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.rangamma.luggagetrackerapp"
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow app to access your camera to take photos of luggage items."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow app to access your photos to select luggage images."
+        }
+      ],
+      "expo-font"
+    ],
+    "scheme": "luggage-tracker",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "8b026245-085a-4822-bd62-50a9d400949f"
+      }
+    }
+  }
+}

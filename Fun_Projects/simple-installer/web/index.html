@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetupX | Universal Tool Installer</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SETUPX</div>
+            <nav>
+                <a href="#registry">Registry</a>
+                <a href="#docs">Docs</a>
+                <a href="#submit" class="btn btn-outline" style="padding: 0.5rem 1rem; margin-top: -0.5rem">Submit
+                    Package</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <span class="badge">v0.1.0 Alpha is here</span>
+            <h1>Install everything.<br>Configure nothing.</h1>
+            <p>One command to setup your entire dev environment. CLI-based, community-driven, and verified for security.
+            </p>
+
+            <div class="cta-group">
+                <a href="#get-started" class="btn btn-primary">Get Started</a>
+                <a href="#registry" class="btn btn-outline">Browse Registry</a>
+            </div>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div class="content">
+                    <span class="command">$ setupx get python</span><span class="cursor"></span><br>
+                    <span style="color: #6366f1">🚀 SetupX is preparing to install: Python</span><br>
+                    <span style="color: #94a3b8">? Which version?</span> <span style="color: #fbbf24">3.11.0
+                        (Recommended)</span><br>
+                    <span style="color: #94a3b8">Step 1: Running winget install...</span><br>
+                    <span style="color: #22c55e">✅ Python has been successfully set up!</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>Transparency First</h3>
+                <p>SetupX shows you exactly what commands are being run before they happen. No hidden scripts.</p>
+            </div>
+            <div class="card">
+                <h3>Multi-Platform</h3>
+                <p>Native support for Windows, macOS, and Linux. Brew, Winget, and APT at your fingertips.</p>
+            </div>
+            <div class="card">
+                <h3>Verified Security</h3>
+                <p>Every community-submitted command is reviewed by our admins to ensure safety.</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="registry" id="registry">
+        <div class="container">
+            <div class="registry-header">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem">Package Registry</h2>
+                    <p style="color: var(--text-muted)">Discover verified installation templates.</p>
+                </div>
+                <div class="cta-group">
+                    <input type="text" placeholder="Search tools..."
+                        style="background: var(--bg-dark); border: 1px solid var(--border); padding: 0.75rem 1.5rem; border-radius: 0.75rem; color: white">
+                </div>
+            </div>
+
+            <div class="registry-grid">
+                <!-- Python -->
+                <div class="tool-item">
+                    <div class="tool-icon">🐍</div>
+                    <div style="flex: 1">
+                        <div style="display: flex; justify-content: space-between; align-items: center">
+                            <h4 style="margin-bottom: 2px">Python</h4>
+                            <span class="status-badge verified">Verified</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted)">sx get python</p>
+                    </div>
+                </div>
+
+                <!-- Git -->
+                <div class="tool-item">
+                    <div class="tool-icon">🌿</div>
+                    <div style="flex: 1">
+                        <div style="display: flex; justify-content: space-between; align-items: center">
+                            <h4 style="margin-bottom: 2px">Git</h4>
+                            <span class="status-badge verified">Verified</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted)">sx get git</p>
+                    </div>
+                </div>
+
+                <!-- Node.js -->
+                <div class="tool-item">
+                    <div class="tool-icon">📦</div>
+                    <div style="flex: 1">
+                        <div style="display: flex; justify-content: space-between; align-items: center">
+                            <h4 style="margin-bottom: 2px">Node.js</h4>
+                            <span class="status-badge verified">Verified</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted)">sx get node</p>
+                    </div>
+                </div>
+
+                <!-- Custom Script -->
+                <div class="tool-item">
+                    <div class="tool-icon">🤖</div>
+                    <div style="flex: 1">
+                        <div style="display: flex; justify-content: space-between; align-items: center">
+                            <h4 style="margin-bottom: 2px">Auto-Dev-kit</h4>
+                            <span class="status-badge pending">Pending Review</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted)">Created by community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted)">
+        <p>&copy; 2026 SetupX Project. Built for the community.</p>
+    </footer>
+</body>
+
+</html>

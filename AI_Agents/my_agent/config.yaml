@@ -1,0 +1,25 @@
+name: codebase_summarizer
+version: 1.0.0
+description: AI-powered codebase workflow analyzer and summarizer
+
+agent:
+  model: claude-sonnet-4-20250514
+  max_tokens: 4000
+  temperature: 0.3
+
+capabilities:
+  - analyze_local_codebase
+  - analyze_github_repo
+  - generate_workflow_summary
+  - explain_code_structure
+
+settings:
+  max_files_to_analyze: 25
+  max_file_size: 50000
+  excluded_directories:
+    - node_modules
+    - .git
+    - __pycache__
+    - venv
+    - dist
+    - build

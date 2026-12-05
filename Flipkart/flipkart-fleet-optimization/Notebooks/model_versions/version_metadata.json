@@ -1,0 +1,19 @@
+{
+  "versions": [
+    {
+      "version": "v1",
+      "model_name": "incident_predictor",
+      "timestamp": "2026-01-18T09:14:55.492265",
+      "metrics": {
+        "accuracy": 0.84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "model_path": "model_versions\\v1\\incident_predictor.pkl",
+      "notes": "Auto-retrained due to: High drift detected: 100.0%",
+      "status": "active"
+    }
+  ],
+  "current_version": "v1"
+}
