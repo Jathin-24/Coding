@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Langton's Ant Simulator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #1e1e1e;
+      color: #f0f0f0;
+      display: flex;
+    }
+    #sidebar {
+      width: 280px;
+      padding: 20px;
+      background: #2a2a2a;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 2px solid #444;
+    }
+    h2 {
+      font-size: 20px;
+      border-bottom: 1px solid #555;
+      padding-bottom: 5px;
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    input[type=range],
+    input[type=number],
+    input[type=color] {
+      width: 100%;
+      margin-top: 4px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px;
+      width: 100%;
+      font-size: 14px;
+      cursor: pointer;
+      background: #444;
+      color: #f0f0f0;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #666;
+    }
+    canvas {
+      margin: auto;
+      background: white;
+      display: block;
+      border: 1px solid #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sidebar">
+    <h2>Simulation Controls</h2>
+    <button id="startPauseBtn">▶️ Start</button>
+    <button id="stepBtn">⏭️ Step</button>
+    <button id="resetBtn">🔁 Reset</button>
+    <label>Speed (ms per step):</label>
+    <input type="range" id="speedRange" min="10" max="1000" value="200">
+
+    <label>Grid Size:</label>
+    <input type="number" id="gridSize" min="10" max="300" value="50">
+
+    <label>Zoom:</label>
+    <input type="range" id="zoom" min="5" max="30" value="10">
+
+    <h2>Appearance</h2>
+    <label>White Cell:</label>
+    <input type="color" id="whiteColor" value="#ffffff">
+
+    <label>Black Cell:</label>
+    <input type="color" id="blackColor" value="#000000">
+
+    <label>Ant Color:</label>
+    <input type="color" id="antColor" value="#ff0000">
+
+    <label><input type="checkbox" id="showGrid" checked> Show Grid Lines</label>
+    <label><input type="checkbox" id="showCoords"> Show Coordinates</label>
+
+    <h2>Advanced</h2>
+    <button id="saveStateBtn">💾 Save State</button>
+    <button id="loadStateBtn">📂 Load State</button>
+    <button id="exportImageBtn">📷 Export as Image</button>
+
+    <h2>Legend</h2>
+    <p><strong>▶️ Start:</strong> Begin simulation</p>
+    <p><strong>⏸️ Pause:</strong> Stop temporarily</p>
+    <p><strong>🔁 Reset:</strong> Restart everything</p>
+    <p><strong>⏭️ Step:</strong> Advance by one move</p>
+    <p><strong>Zoom:</strong> Scale cell size</p>
+    <p><strong>Colors:</strong> Customize display</p>
+  </div>
+
+  <canvas id="antCanvas" width="800" height="800"></canvas>
+
+  <script>
+    const canvas = document.getElementById('antCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let gridSize = parseInt(document.getElementById('gridSize').value);
+    let zoom = parseInt(document.getElementById('zoom').value);
+    let speed = parseInt(document.getElementById('speedRange').value);
+    let intervalId = null;
+    let isRunning = false;
+
+    let whiteColor = "#ffffff";
+    let blackColor = "#000000";
+    let antColor = "#ff0000";
+    let showGrid = true;
+    let showCoords = false;
+
+    const grid = new Map();
+    let ant = {
+      x: Math.floor(gridSize / 2),
+      y: Math.floor(gridSize / 2),
+      dir: 0 // 0=up, 1=right, 2=down, 3=left
+    };
+
+    function getKey(x, y) {
+      return `${x},${y}`;
+    }
+
+    function getCell(x, y) {
+      return grid.get(getKey(x, y)) || false;
+    }
+
+    function setCell(x, y, state) {
+      grid.set(getKey(x, y), state);
+    }
+
+    function turnRight() {
+      ant.dir = (ant.dir + 1) % 4;
+    }
+
+    function turnLeft() {
+      ant.dir = (ant.dir + 3) % 4;
+    }
+
+    function moveForward() {
+      switch (ant.dir) {
+        case 0: ant.y--; break;
+        case 1: ant.x++; break;
+        case 2: ant.y++; break;
+        case 3: ant.x--; break;
+      }
+    }
+
+    function step() {
+      const current = getCell(ant.x, ant.y);
+      if (current) {
+        turnLeft();
+        setCell(ant.x, ant.y, false);
+      } else {
+        turnRight();
+        setCell(ant.x, ant.y, true);
+      }
+      moveForward();
+      drawGrid();
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let [key, value] of grid.entries()) {
+        const [x, y] = key.split(',').map(Number);
+        ctx.fillStyle = value ? blackColor : whiteColor;
+        ctx.fillRect(x * zoom, y * zoom, zoom, zoom);
+        if (showGrid) {
+          ctx.strokeStyle = "#cccccc22";
+          ctx.strokeRect(x * zoom, y * zoom, zoom, zoom);
+        }
+        if (showCoords && zoom >= 15) {
+          ctx.fillStyle = "#00000088";
+          ctx.font = `${Math.max(zoom / 3, 6)}px Arial`;
+          ctx.fillText(`${x},${y}`, x * zoom + 2, y * zoom + zoom - 2);
+        }
+      }
+      ctx.fillStyle = antColor;
+      ctx.fillRect(ant.x * zoom, ant.y * zoom, zoom, zoom);
+    }
+
+    function startSimulation() {
+      clearInterval(intervalId);
+      intervalId = setInterval(step, speed);
+    }
+
+    function pauseSimulation() {
+      clearInterval(intervalId);
+    }
+
+    function resetSimulation() {
+      pauseSimulation();
+      grid.clear();
+      ant = {
+        x: Math.floor(gridSize / 2),
+        y: Math.floor(gridSize / 2),
+        dir: 0
+      };
+      drawGrid();
+    }
+
+    document.getElementById('startPauseBtn').addEventListener('click', () => {
+      isRunning = !isRunning;
+      if (isRunning) {
+        startSimulation();
+        document.getElementById('startPauseBtn').textContent = '⏸️ Pause';
+      } else {
+        pauseSimulation();
+        document.getElementById('startPauseBtn').textContent = '▶️ Start';
+      }
+    });
+
+    document.getElementById('stepBtn').addEventListener('click', () => {
+      if (!isRunning) step();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      isRunning = false;
+      document.getElementById('startPauseBtn').textContent = '▶️ Start';
+      resetSimulation();
+    });
+
+    document.getElementById('speedRange').addEventListener('input', e => {
+      speed = parseInt(e.target.value);
+      if (isRunning) startSimulation();
+    });
+
+    document.getElementById('gridSize').addEventListener('input', e => {
+      gridSize = parseInt(e.target.value);
+      resetSimulation();
+    });
+
+    document.getElementById('zoom').addEventListener('input', e => {
+      zoom = parseInt(e.target.value);
+      drawGrid();
+    });
+
+    document.getElementById('whiteColor').addEventListener('input', e => {
+      whiteColor = e.target.value;
+      drawGrid();
+    });
+
+    document.getElementById('blackColor').addEventListener('input', e => {
+      blackColor = e.target.value;
+      drawGrid();
+    });
+
+    document.getElementById('antColor').addEventListener('input', e => {
+      antColor = e.target.value;
+      drawGrid();
+    });
+
+    document.getElementById('showGrid').addEventListener('change', e => {
+      showGrid = e.target.checked;
+      drawGrid();
+    });
+
+    document.getElementById('showCoords').addEventListener('change', e => {
+      showCoords = e.target.checked;
+      drawGrid();
+    });
+
+    document.getElementById('saveStateBtn').addEventListener('click', () => {
+      const state = {
+        ant,
+        grid: Array.from(grid.entries())
+      };
+      localStorage.setItem('langton_state', JSON.stringify(state));
+      alert("Simulation state saved!");
+    });
+
+    document.getElementById('loadStateBtn').addEventListener('click', () => {
+      const saved = localStorage.getItem('langton_state');
+      if (saved) {
+        const state = JSON.parse(saved);
+        ant = state.ant;
+        grid.clear();
+        for (const [k, v] of state.grid) grid.set(k, v);
+        drawGrid();
+        alert("Simulation state loaded!");
+      } else {
+        alert("No saved state found.");
+      }
+    });
+
+    document.getElementById('exportImageBtn').addEventListener('click', () => {
+      const img = canvas.toDataURL("image/png");
+      const link = document.createElement('a');
+      link.download = "langtons-ant.png";
+      link.href = img;
+      link.click();
+    });
+
+    drawGrid();
+  </script>
+</body>
+</html>

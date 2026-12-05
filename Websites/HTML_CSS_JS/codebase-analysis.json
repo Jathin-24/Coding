@@ -1,0 +1,798 @@
+{
+  "structure": {
+    "name": "HTML_CSS_JS",
+    "path": ".",
+    "type": "directory",
+    "children": [
+      {
+        "name": "Langtons_Ant",
+        "path": "Langtons_Ant",
+        "type": "directory",
+        "children": [
+          {
+            "name": "v1",
+            "path": "Langtons_Ant\\v1",
+            "type": "directory",
+            "children": [],
+            "files": [
+              {
+                "name": "langtons-ant.html",
+                "path": "Langtons_Ant\\v1\\langtons-ant.html",
+                "extension": ".html",
+                "type": "web",
+                "size": 8720,
+                "modified": "2025-05-30T16:50:36.422Z"
+              }
+            ],
+            "stats": {
+              "totalFiles": 1,
+              "totalDirs": 0,
+              "filesByType": {
+                "web": 1
+              }
+            }
+          },
+          {
+            "name": "v2",
+            "path": "Langtons_Ant\\v2",
+            "type": "directory",
+            "children": [],
+            "files": [
+              {
+                "name": "index.html",
+                "path": "Langtons_Ant\\v2\\index.html",
+                "extension": ".html",
+                "type": "web",
+                "size": 1918,
+                "modified": "2025-05-30T16:55:01.249Z"
+              },
+              {
+                "name": "script.js",
+                "path": "Langtons_Ant\\v2\\script.js",
+                "extension": ".js",
+                "type": "code",
+                "size": 12842,
+                "modified": "2025-05-30T17:00:05.438Z"
+              },
+              {
+                "name": "style.css",
+                "path": "Langtons_Ant\\v2\\style.css",
+                "extension": ".css",
+                "type": "web",
+                "size": 2380,
+                "modified": "2025-05-30T16:55:23.055Z"
+              }
+            ],
+            "stats": {
+              "totalFiles": 3,
+              "totalDirs": 0,
+              "filesByType": {
+                "web": 2,
+                "code": 1
+              }
+            }
+          },
+          {
+            "name": "v3",
+            "path": "Langtons_Ant\\v3",
+            "type": "directory",
+            "children": [],
+            "files": [],
+            "stats": {
+              "totalFiles": 0,
+              "totalDirs": 0,
+              "filesByType": {}
+            }
+          }
+        ],
+        "files": [],
+        "stats": {
+          "totalFiles": 4,
+          "totalDirs": 3,
+          "filesByType": {
+            "web": 3,
+            "code": 1
+          }
+        }
+      },
+      {
+        "name": "Responsive_Design(Shre)",
+        "path": "Responsive_Design(Shre)",
+        "type": "directory",
+        "children": [],
+        "files": [
+          {
+            "name": "HelveticaNowDisplay-Regular_5Mzhp8KlA8_CAVTbnsPOM.woff2",
+            "path": "Responsive_Design(Shre)\\HelveticaNowDisplay-Regular_5Mzhp8KlA8_CAVTbnsPOM.woff2",
+            "extension": ".woff2",
+            "type": "other",
+            "size": 41600,
+            "modified": "2025-11-28T17:01:10.054Z"
+          },
+          {
+            "name": "imp.txt",
+            "path": "Responsive_Design(Shre)\\imp.txt",
+            "extension": ".txt",
+            "type": "docs",
+            "size": 517,
+            "modified": "2025-11-22T23:08:24.070Z"
+          },
+          {
+            "name": "index.html",
+            "path": "Responsive_Design(Shre)\\index.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 3228,
+            "modified": "2025-12-01T12:48:56.195Z"
+          },
+          {
+            "name": "NeueMachina-Regular_DQCmjH1st.ttf",
+            "path": "Responsive_Design(Shre)\\NeueMachina-Regular_DQCmjH1st.ttf",
+            "extension": ".ttf",
+            "type": "other",
+            "size": 79212,
+            "modified": "2025-11-28T16:54:45.296Z"
+          },
+          {
+            "name": "style.css",
+            "path": "Responsive_Design(Shre)\\style.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 4986,
+            "modified": "2025-12-01T12:59:25.746Z"
+          }
+        ],
+        "stats": {
+          "totalFiles": 5,
+          "totalDirs": 0,
+          "filesByType": {
+            "other": 2,
+            "docs": 1,
+            "web": 2
+          }
+        }
+      },
+      {
+        "name": "Team_Thunders_Soc",
+        "path": "Team_Thunders_Soc",
+        "type": "directory",
+        "children": [
+          {
+            "name": "Images",
+            "path": "Team_Thunders_Soc\\Images",
+            "type": "directory",
+            "children": [],
+            "files": [
+              {
+                "name": "logo.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\logo.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 16498,
+                "modified": "2024-11-10T18:22:23.854Z"
+              },
+              {
+                "name": "logo1.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\logo1.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 2120,
+                "modified": "2024-11-10T18:24:08.898Z"
+              },
+              {
+                "name": "profile_itachi.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\profile_itachi.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 9739,
+                "modified": "2024-11-10T18:19:00.296Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.41.18 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.41.18 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 81228,
+                "modified": "2024-11-15T09:19:34.259Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.43.52 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.43.52 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 31186,
+                "modified": "2024-11-15T09:20:19.477Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.44.17 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.44.17 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 87722,
+                "modified": "2024-11-15T09:19:44.072Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.45.04 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.45.04 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 18136,
+                "modified": "2024-11-15T09:20:32.984Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.47.01 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.47.01 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 32582,
+                "modified": "2024-11-15T09:19:54.858Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.51.48 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.51.48 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 26517,
+                "modified": "2024-11-15T09:25:26.551Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.51.56 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.51.56 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 21016,
+                "modified": "2024-11-15T09:25:15.507Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.57.22 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.57.22 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 22932,
+                "modified": "2024-11-15T09:27:28.146Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 2.58.47 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 2.58.47 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 20423,
+                "modified": "2024-11-15T09:31:55.214Z"
+              },
+              {
+                "name": "WhatsApp Image 2024-11-15 at 3.03.08 PM.jpeg",
+                "path": "Team_Thunders_Soc\\Images\\WhatsApp Image 2024-11-15 at 3.03.08 PM.jpeg",
+                "extension": ".jpeg",
+                "type": "other",
+                "size": 20719,
+                "modified": "2024-11-15T09:33:13.904Z"
+              }
+            ],
+            "stats": {
+              "totalFiles": 13,
+              "totalDirs": 0,
+              "filesByType": {
+                "other": 13
+              }
+            }
+          }
+        ],
+        "files": [
+          {
+            "name": "dashboard_afterlogin.css",
+            "path": "Team_Thunders_Soc\\dashboard_afterlogin.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 16810,
+            "modified": "2024-11-15T01:47:29.770Z"
+          },
+          {
+            "name": "dashboard_afterlogin.html",
+            "path": "Team_Thunders_Soc\\dashboard_afterlogin.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 11220,
+            "modified": "2024-11-15T07:13:45.699Z"
+          },
+          {
+            "name": "dashboard_afterlogin.js",
+            "path": "Team_Thunders_Soc\\dashboard_afterlogin.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 3304,
+            "modified": "2024-11-14T23:58:29.214Z"
+          },
+          {
+            "name": "ideapost.css",
+            "path": "Team_Thunders_Soc\\ideapost.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 16141,
+            "modified": "2024-11-22T14:57:57.007Z"
+          },
+          {
+            "name": "ideapost.html",
+            "path": "Team_Thunders_Soc\\ideapost.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 8447,
+            "modified": "2024-11-15T08:58:05.739Z"
+          },
+          {
+            "name": "index.html",
+            "path": "Team_Thunders_Soc\\index.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 6362,
+            "modified": "2024-11-22T14:46:49.471Z"
+          },
+          {
+            "name": "investors.css",
+            "path": "Team_Thunders_Soc\\investors.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 11351,
+            "modified": "2024-11-15T08:32:19.878Z"
+          },
+          {
+            "name": "investors.html",
+            "path": "Team_Thunders_Soc\\investors.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 10964,
+            "modified": "2024-11-15T09:34:59.842Z"
+          },
+          {
+            "name": "investors.js",
+            "path": "Team_Thunders_Soc\\investors.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 0,
+            "modified": "2024-11-15T04:27:29.808Z"
+          },
+          {
+            "name": "login.css",
+            "path": "Team_Thunders_Soc\\login.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 4243,
+            "modified": "2024-11-13T17:41:06.373Z"
+          },
+          {
+            "name": "login.html",
+            "path": "Team_Thunders_Soc\\login.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 5351,
+            "modified": "2024-11-13T22:21:50.031Z"
+          },
+          {
+            "name": "login.js",
+            "path": "Team_Thunders_Soc\\login.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 10088,
+            "modified": "2024-11-15T07:40:01.262Z"
+          },
+          {
+            "name": "my_ideas.css",
+            "path": "Team_Thunders_Soc\\my_ideas.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 10376,
+            "modified": "2024-11-15T07:18:07.679Z"
+          },
+          {
+            "name": "my_ideas.html",
+            "path": "Team_Thunders_Soc\\my_ideas.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 7138,
+            "modified": "2024-11-15T07:25:50.622Z"
+          },
+          {
+            "name": "my_ideas.js",
+            "path": "Team_Thunders_Soc\\my_ideas.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 4402,
+            "modified": "2024-11-15T07:18:55.837Z"
+          },
+          {
+            "name": "my_investments.css",
+            "path": "Team_Thunders_Soc\\my_investments.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 10376,
+            "modified": "2024-11-15T07:05:50.445Z"
+          },
+          {
+            "name": "my_investments.html",
+            "path": "Team_Thunders_Soc\\my_investments.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 4938,
+            "modified": "2024-11-15T07:23:42.327Z"
+          },
+          {
+            "name": "my_investments.js",
+            "path": "Team_Thunders_Soc\\my_investments.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 4402,
+            "modified": "2024-11-15T07:07:18.490Z"
+          },
+          {
+            "name": "script.js",
+            "path": "Team_Thunders_Soc\\script.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 0,
+            "modified": "2024-11-10T07:01:56.822Z"
+          },
+          {
+            "name": "styles.css",
+            "path": "Team_Thunders_Soc\\styles.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 15069,
+            "modified": "2024-11-22T14:49:34.551Z"
+          },
+          {
+            "name": "user_profile.css",
+            "path": "Team_Thunders_Soc\\user_profile.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 16852,
+            "modified": "2024-11-15T08:13:49.575Z"
+          },
+          {
+            "name": "user_profile.html",
+            "path": "Team_Thunders_Soc\\user_profile.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 11993,
+            "modified": "2024-11-15T08:17:26.799Z"
+          },
+          {
+            "name": "user_profile.js",
+            "path": "Team_Thunders_Soc\\user_profile.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 3304,
+            "modified": "2024-11-15T01:32:43.959Z"
+          }
+        ],
+        "stats": {
+          "totalFiles": 36,
+          "totalDirs": 1,
+          "filesByType": {
+            "web": 16,
+            "code": 7,
+            "other": 13
+          }
+        }
+      },
+      {
+        "name": "todos",
+        "path": "todos",
+        "type": "directory",
+        "children": [],
+        "files": [
+          {
+            "name": "index.html",
+            "path": "todos\\index.html",
+            "extension": ".html",
+            "type": "web",
+            "size": 1354,
+            "modified": "2025-11-16T08:26:38.555Z"
+          },
+          {
+            "name": "script.js",
+            "path": "todos\\script.js",
+            "extension": ".js",
+            "type": "code",
+            "size": 0,
+            "modified": "2025-11-16T08:25:49.490Z"
+          },
+          {
+            "name": "style.css",
+            "path": "todos\\style.css",
+            "extension": ".css",
+            "type": "web",
+            "size": 1167,
+            "modified": "2025-11-16T08:25:03.663Z"
+          }
+        ],
+        "stats": {
+          "totalFiles": 3,
+          "totalDirs": 0,
+          "filesByType": {
+            "web": 2,
+            "code": 1
+          }
+        }
+      },
+      {
+        "name": "Web Development Practise",
+        "path": "Web Development Practise",
+        "type": "directory",
+        "children": [
+          {
+            "name": "Large_Projects",
+            "path": "Web Development Practise\\Large_Projects",
+            "type": "directory",
+            "children": [],
+            "files": [],
+            "stats": {
+              "totalFiles": 0,
+              "totalDirs": 0,
+              "filesByType": {}
+            }
+          },
+          {
+            "name": "Medium_Projects",
+            "path": "Web Development Practise\\Medium_Projects",
+            "type": "directory",
+            "children": [],
+            "files": [],
+            "stats": {
+              "totalFiles": 0,
+              "totalDirs": 0,
+              "filesByType": {}
+            }
+          },
+          {
+            "name": "Project_1_Shreyans(HTML and CSS)",
+            "path": "Web Development Practise\\Project_1_Shreyans(HTML and CSS)",
+            "type": "directory",
+            "children": [
+              {
+                "name": "assets",
+                "path": "Web Development Practise\\Project_1_Shreyans(HTML and CSS)\\assets",
+                "type": "directory",
+                "children": [],
+                "files": [
+                  {
+                    "name": "logo.svg",
+                    "path": "Web Development Practise\\Project_1_Shreyans(HTML and CSS)\\assets\\logo.svg",
+                    "extension": ".svg",
+                    "type": "other",
+                    "size": 2511,
+                    "modified": "2025-02-13T16:56:21.437Z"
+                  },
+                  {
+                    "name": "SFG-Website-Header-Video-0823.mp4",
+                    "path": "Web Development Practise\\Project_1_Shreyans(HTML and CSS)\\assets\\SFG-Website-Header-Video-0823.mp4",
+                    "extension": ".mp4",
+                    "type": "other",
+                    "size": 60598681,
+                    "modified": "2025-02-13T16:54:46.746Z"
+                  }
+                ],
+                "stats": {
+                  "totalFiles": 2,
+                  "totalDirs": 0,
+                  "filesByType": {
+                    "other": 2
+                  }
+                }
+              }
+            ],
+            "files": [
+              {
+                "name": "index.html",
+                "path": "Web Development Practise\\Project_1_Shreyans(HTML and CSS)\\index.html",
+                "extension": ".html",
+                "type": "web",
+                "size": 1106,
+                "modified": "2025-02-13T17:30:23.310Z"
+              },
+              {
+                "name": "style.css",
+                "path": "Web Development Practise\\Project_1_Shreyans(HTML and CSS)\\style.css",
+                "extension": ".css",
+                "type": "web",
+                "size": 1527,
+                "modified": "2025-02-13T17:49:33.832Z"
+              }
+            ],
+            "stats": {
+              "totalFiles": 4,
+              "totalDirs": 1,
+              "filesByType": {
+                "other": 2,
+                "web": 2
+              }
+            }
+          },
+          {
+            "name": "Small_Projects",
+            "path": "Web Development Practise\\Small_Projects",
+            "type": "directory",
+            "children": [
+              {
+                "name": "Calculator",
+                "path": "Web Development Practise\\Small_Projects\\Calculator",
+                "type": "directory",
+                "children": [],
+                "files": [
+                  {
+                    "name": "index.html",
+                    "path": "Web Development Practise\\Small_Projects\\Calculator\\index.html",
+                    "extension": ".html",
+                    "type": "web",
+                    "size": 1573,
+                    "modified": "2025-03-02T06:07:21.669Z"
+                  },
+                  {
+                    "name": "script.js",
+                    "path": "Web Development Practise\\Small_Projects\\Calculator\\script.js",
+                    "extension": ".js",
+                    "type": "code",
+                    "size": 0,
+                    "modified": "2025-03-01T23:39:06.359Z"
+                  },
+                  {
+                    "name": "style.css",
+                    "path": "Web Development Practise\\Small_Projects\\Calculator\\style.css",
+                    "extension": ".css",
+                    "type": "web",
+                    "size": 523,
+                    "modified": "2025-03-02T00:17:17.225Z"
+                  }
+                ],
+                "stats": {
+                  "totalFiles": 3,
+                  "totalDirs": 0,
+                  "filesByType": {
+                    "web": 2,
+                    "code": 1
+                  }
+                }
+              }
+            ],
+            "files": [],
+            "stats": {
+              "totalFiles": 3,
+              "totalDirs": 1,
+              "filesByType": {
+                "web": 2,
+                "code": 1
+              }
+            }
+          }
+        ],
+        "files": [],
+        "stats": {
+          "totalFiles": 7,
+          "totalDirs": 6,
+          "filesByType": {
+            "other": 2,
+            "web": 4,
+            "code": 1
+          }
+        }
+      }
+    ],
+    "files": [],
+    "stats": {
+      "totalFiles": 55,
+      "totalDirs": 15,
+      "filesByType": {
+        "web": 27,
+        "code": 10,
+        "other": 17,
+        "docs": 1
+      }
+    }
+  },
+  "fileAnalyses": [
+    {
+      "file": "Langtons_Ant\\v2\\script.js",
+      "name": "script.js",
+      "type": "code",
+      "size": 12842,
+      "analysis": "This `script.js` file implements a Langton's Ant simulation. It manages the ant's movement, grid state, and rendering on an HTML canvas. The simulation can be controlled via UI elements for starting, pausing, stepping, resetting, adjusting speed, and zooming. It also includes functionality for panning the view with the mouse and toggling grid and coordinate display.",
+      "linesOfCode": 485
+    },
+    {
+      "file": "Team_Thunders_Soc\\dashboard_afterlogin.js",
+      "name": "dashboard_afterlogin.js",
+      "type": "code",
+      "size": 3304,
+      "analysis": "This JavaScript file handles the interactive elements of a user dashboard after login. It implements modal functionality for displaying startup details, including opening and closing mechanisms. Additionally, it manages dropdown menus for notifications, settings, and profile information with hover and click behaviors, as well as a separate popup for viewing profile details.",
+      "linesOfCode": 94
+    },
+    {
+      "file": "Team_Thunders_Soc\\investors.js",
+      "name": "investors.js",
+      "type": "code",
+      "size": 0,
+      "analysis": "The provided code snippet is empty. Therefore, it's impossible to analyze the `investors.js` file or its contents. To provide an analysis, the file needs to contain JavaScript code that defines how investors are managed or represented.",
+      "linesOfCode": 1
+    },
+    {
+      "file": "Team_Thunders_Soc\\login.js",
+      "name": "login.js",
+      "type": "code",
+      "size": 10088,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 24.704060161s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"24s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    },
+    {
+      "file": "Team_Thunders_Soc\\my_ideas.js",
+      "name": "my_ideas.js",
+      "type": "code",
+      "size": 4402,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 24.504867143s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"24s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    },
+    {
+      "file": "Team_Thunders_Soc\\my_investments.js",
+      "name": "my_investments.js",
+      "type": "code",
+      "size": 4402,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 24.336812994s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"24s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    },
+    {
+      "file": "Team_Thunders_Soc\\script.js",
+      "name": "script.js",
+      "type": "code",
+      "size": 0,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 23.884611808s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"23s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    },
+    {
+      "file": "Team_Thunders_Soc\\user_profile.js",
+      "name": "user_profile.js",
+      "type": "code",
+      "size": 3304,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 23.617846508s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"23s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    },
+    {
+      "file": "todos\\script.js",
+      "name": "script.js",
+      "type": "code",
+      "size": 0,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 23.444063836s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"23s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    },
+    {
+      "file": "Web Development Practise\\Small_Projects\\Calculator\\script.js",
+      "name": "script.js",
+      "type": "code",
+      "size": 0,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/usage?tab=rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash-lite\nPlease retry in 23.236419571s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-2.5-flash-lite\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"23s\"}]",
+      "analysis": "Analysis failed. If you see quota errors, wait 24 hours or reduce maxFilesToAnalyze to 3.",
+      "linesOfCode": 0
+    }
+  ],
+  "projectOverview": "Project overview could not be generated due to API limits.",
+  "workflow": "Workflow analysis could not be generated due to API limits.",
+  "dependencies": {
+    "internal": [],
+    "external": [],
+    "graph": {
+      "Langtons_Ant\\v2\\script.js": [],
+      "Team_Thunders_Soc\\dashboard_afterlogin.js": [],
+      "Team_Thunders_Soc\\investors.js": [],
+      "Team_Thunders_Soc\\login.js": [],
+      "Team_Thunders_Soc\\my_ideas.js": [],
+      "Team_Thunders_Soc\\my_investments.js": [],
+      "Team_Thunders_Soc\\script.js": [],
+      "Team_Thunders_Soc\\user_profile.js": [],
+      "todos\\script.js": [],
+      "Web Development Practise\\Small_Projects\\Calculator\\script.js": []
+    }
+  },
+  "timestamp": "2025-12-12T06:25:35.465Z"
+}

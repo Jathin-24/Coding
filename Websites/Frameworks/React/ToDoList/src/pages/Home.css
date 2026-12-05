@@ -1,0 +1,23 @@
+/* .home-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  margin: auto;
+}
+
+.new-task-btn{
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 20px;
+    font-size: 20px;
+    border:0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    width: 100%;
+    background-color: rgb(74, 148, 245);
+    color: white;
+} */

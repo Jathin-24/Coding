@@ -1,0 +1,15 @@
+UNIT IN CSS
+
+px
+pixels are fixed and depends on the screen size of a device and it is different for different devices
+
+%
+percentage depends on the parent 
+
+vw - viewport width (the value will be changed based on the width of the screen)
+
+vh - viewport height (the value will be changed based on the height of the screen)
+em - parent ko fontsize ki value do or saare childs ko em me value dedo or parent ki value change karenge to saare childs ki bhi change ho jayegi
+
+1rem = 16px (it depends on root)
+

@@ -1,0 +1,46 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>{{x}}Welcome to my website!</h1>
+    <table border="2">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Show</th>
+        </tr>
+        {% for x in y %}
+
+        <!-- {% if x.show == 1 %} -->
+       <tr>
+            <td>{{x.name}}</td>
+            <td>{{x.age}}</td>
+            <td>{{x.city}}</td>
+            <td>{{x.show}}</td> 
+        </tr>
+        <!-- {% endif %} -->
+        {% endfor %}
+    </table>
+
+    <form action="/main/update/" method="post">
+        {% csrf_token %}
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name">
+        <label for="age">Age</label>
+        <input type="number" name="age" id="age">
+        <input type="submit" value="Update">
+    </form>
+    <img src="{% static 'img/image.jpg' %}" />
+
+</body>
+
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Langton's Ant Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+</head>
+<body>
+
+  <!-- Canvas container -->
+  <div id="canvas-container">
+    <canvas id="antCanvas" width="900" height="700"></canvas>
+  </div>
+
+  <!-- Floating Panels -->
+  <div class="panel" id="simulationPanel">
+    <h3>Simulation Controls</h3>
+    <button id="startPauseBtn">▶️ Start</button>
+    <button id="stepBtn">⏭️ Step</button>
+    <button id="resetBtn">🔁 Reset</button>
+
+    <label>Speed (ms per step):</label>
+    <input type="range" id="speedRange" min="10" max="1000" value="200" />
+
+    <label>Zoom (px per cell):</label>
+    <input type="range" id="zoom" min="5" max="40" value="15" />
+  </div>
+
+  <div class="panel" id="antsPanel">
+    <h3>Ants Management</h3>
+    <button id="addAntBtn">➕ Add Ant</button>
+    <div id="antsList"></div>
+  </div>
+
+  <div class="panel" id="rulesPanel">
+    <h3>Custom Rules</h3>
+    <p>Define states with color and turn direction.</p>
+    <div id="rulesList"></div>
+    <button id="addRuleBtn">➕ Add Rule</button>
+  </div>
+
+  <div class="panel" id="appearancePanel">
+    <h3>Appearance</h3>
+    <label>Show Grid Lines <input type="checkbox" id="showGrid" checked /></label>
+    <label>Show Coordinates <input type="checkbox" id="showCoords" /></label>
+  </div>
+
+  <div class="panel" id="saveLoadPanel">
+    <h3>Save / Load / Export</h3>
+    <button id="saveStateBtn">💾 Save State</button>
+    <button id="loadStateBtn">📂 Load State</button>
+    <button id="exportImageBtn">📷 Export as Image</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

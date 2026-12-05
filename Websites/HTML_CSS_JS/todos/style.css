@@ -1,0 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1,h2 {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    min-height: auto;
+}
+
+h1{
+    text-align: center;
+
+}
+
+form, section
+{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+
+}
+
+form textarea{
+    resize: none;
+    min-height: 60px;
+    padding: 14px;
+    width: 100%;
+}
+
+
+form button{
+    padding: 4px;
+    cursor:pointer;
+}
+
+
+.todoContainer, .todo{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.todo{
+    padding: 14px;
+    border: 1px solid lightgrey;
+    border-radius: 5px;
+}
+
+.btnContainer{
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+}
+
+.icons{
+        background: transparent;
+        outline: none;
+        border: none;
+        cursor: pointer;
+        display: grid;
+        padding: 4px;
+        place-items: center;
+        border-radius: 50%;
+}
+
+.icons:hover{
+    background-color: aqua;
+    scale: 1.1;   
+}

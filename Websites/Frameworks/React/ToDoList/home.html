@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Traffic Management System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+        }
+
+        .speed-slider {
+            width: 100px;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn.primary {
+            background: #4CAF50;
+        }
+
+        .btn.danger {
+            background: #f44336;
+        }
+
+        .btn.warning {
+            background: #ff9800;
+        }
+
+        .btn.info {
+            background: #2196F3;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: auto auto 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            min-height: calc(100vh - 120px);
+        }
+
+        .scenario-info {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #2196F3;
+        }
+
+        .network-view {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .network-canvas {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .train {
+            position: absolute;
+            width: 70px;
+            height: 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            transition: all 0.8s ease;
+            z-index: 10;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .train.express { 
+            background: linear-gradient(45deg, #e74c3c, #c0392b); 
+        }
+        .train.local { 
+            background: linear-gradient(45deg, #3498db, #2980b9); 
+        }
+        .train.freight { 
+            background: linear-gradient(45deg, #f39c12, #e67e22); 
+        }
+        .train.delayed { 
+            animation: blink 1s infinite;
+            border: 2px solid #8e44ad;
+        }
+        .train.stopped {
+            animation: none;
+            opacity: 0.7;
+            border: 2px dashed #e74c3c;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.6; }
+        }
+
+        .track {
+            position: absolute;
+            height: 4px;
+            background: #34495e;
+            border-radius: 2px;
+        }
+
+        .track.blocked {
+            background: #e74c3c;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .station {
+            position: absolute;
+            width: 100px;
+            height: 35px;
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .signal {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid #34495e;
+        }
+
+        .signal.green { background: #27ae60; }
+        .signal.red { background: #e74c3c; }
+        .signal.yellow { background: #f1c40f; }
+
+        .recommendations {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .recommendation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f1c40f;
+        }
+
+        .recommendation-item:last-child {
+            border-bottom: none;
+        }
+
+        .recommendation-text {
+            flex: 1;
+            margin-right: 1rem;
+        }
+
+        .recommendation-impact {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .alert {
+            background: #ffe6e6;
+            border-left: 4px solid #e74c3c;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 5px 5px 0;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert.success {
+            background: #e8f5e8;
+            border-left-color: #27ae60;
+        }
+
+        .alert.warning {
+            background: #fff3cd;
+            border-left-color: #f1c40f;
+        }
+
+        .chart-container {
+            margin-top: 2rem;
+            height: 250px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-indicator.green { background: #27ae60; }
+        .status-indicator.yellow { background: #f1c40f; }
+        .status-indicator.red { background: #e74c3c; }
+
+        .train-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .train-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .train-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .train-item.express { border-left-color: #e74c3c; }
+        .train-item.local { border-left-color: #3498db; }
+        .train-item.freight { border-left-color: #f39c12; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .scenario-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .scenario-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .scenario-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .scenario-card h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .scenario-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .optimization-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        select, input[type="range"] {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 12px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            🚂 Railway Traffic Management System - Mumbai Division
+        </div>
+        <div class="controls">
+            <div class="speed-control">
+                <label for="speedSlider">Speed:</label>
+                <input type="range" id="speedSlider" class="speed-slider" min="0.5" max="5" step="0.5" value="1">
+                <span id="speedValue">1x</span>
+            </div>
+            <span id="simulationTime">Simulation Time: 08:00</span>
+            <button class="btn primary" id="simulationBtn" onclick="toggleSimulation()">Start Simulation</button>
+            <button class="btn info" onclick="runOptimization()">Run AI Optimization</button>
+            <button class="btn" onclick="showScenarios()">What-If Analysis</button>
+            <button class="btn warning" onclick="createIncident()">Emergency Incident</button>
+            <button class="btn danger" onclick="resetSimulation()">Reset</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="scenario-info">
+            <h2>🎯 Current Scenario: Morning Peak Hour Rush (8:00 AM - 12:00 PM)</h2>
+            <p><strong>Situation:</strong> It's 8:00 AM on a busy Monday morning. Five trains are approaching the critical Mumbai-Lonavala-Pune section simultaneously. Two high-priority Shatabdi Express trains (T101, T150) are running slightly behind schedule due to earlier station delays. Three suburban locals (T205, T420) and one freight train (T308) are also in the section. A track maintenance window is scheduled from 10:30-11:00 AM on Track 2.</p>
+            
+            <p><strong>Challenge:</strong> The section controller must efficiently manage train precedence to minimize passenger delays while maintaining safety. Wrong decisions could cascade into 2-3 hour delays affecting thousands of passengers.</p>
+            
+            <p><strong>AI Solution:</strong> Our system continuously analyzes train positions, speeds, delays, and priorities to suggest optimal hold/proceed decisions, track allocations, and conflict resolutions in real-time.</p>
+        </div>
+
+        <div class="network-view">
+            <h2>Live Network Status - Section A1 (Mumbai-Pune)</h2>
+            <div class="network-canvas" id="networkCanvas">
+                <!-- Tracks -->
+                <div class="track" id="track1" style="top: 120px; left: 50px; width: 800px;"></div>
+                <div class="track" id="track2" style="top: 200px; left: 50px; width: 800px;"></div>
+                <div class="track" id="track3" style="top: 280px; left: 50px; width: 800px;"></div>
+                
+                <!-- Stations -->
+                <div class="station" style="top: 80px; left: 50px;">MUMBAI CST</div>
+                <div class="station" style="top: 80px; left: 350px;">LONAVALA</div>
+                <div class="station" style="top: 80px; left: 650px;">PUNE JN</div>
+                
+                <!-- Signals -->
+                <div class="signal green" id="signal1" style="top: 110px; left: 200px;"></div>
+                <div class="signal green" id="signal2" style="top: 190px; left: 200px;"></div>
+                <div class="signal green" id="signal3" style="top: 270px; left: 200px;"></div>
+                <div class="signal green" id="signal4" style="top: 110px; left: 500px;"></div>
+                <div class="signal green" id="signal5" style="top: 190px; left: 500px;"></div>
+                <div class="signal green" id="signal6" style="top: 270px; left: 500px;"></div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(45deg, #e74c3c, #c0392b);"></div>
+                    <span>Express Trains (Priority 1)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(45deg, #3498db, #2980b9);"></div>
+                    <span>Local Trains (Priority 3)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(45deg, #f39c12, #e67e22);"></div>
+                    <span>Freight Trains (Priority 4)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="signal green" style="position: static; margin-right: 0.3rem;"></div>
+                    <span>Clear Signal</span>
+                </div>
+                <div class="legend-item">
+                    <div class="signal red" style="position: static; margin-right: 0.3rem;"></div>
+                    <span>Stop Signal</span>
+                </div>
+            </div>
+            
+            <div class="recommendations">
+                <h3>🤖 AI Decision Support</h3>
+                <div id="recommendations">
+                    <div class="recommendation-item">
+                        <div class="recommendation-text">
+                            <strong>Analyzing current traffic patterns...</strong>
+                            <div class="recommendation-impact">Start simulation to receive AI recommendations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <h2>Control Dashboard</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-value" id="onTimePercentage">72%</div>
+                    <div class="kpi-label">On-Time Performance</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" id="avgDelay">8.3</div>
+                    <div class="kpi-label">Avg Delay (min)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" id="throughput">18</div>
+                    <div class="kpi-label">Trains/Hour</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value" id="utilization">89%</div>
+                    <div class="kpi-label">Track Utilization</div>
+                </div>
+            </div>
+
+            <div class="alert" id="alertPanel">
+                <strong>System Status:</strong> <span id="alertMessage">Peak hour operations - High traffic density</span>
+            </div>
+
+            <div class="optimization-controls">
+                <div class="control-group">
+                    <label for="optimizationMode">Strategy:</label>
+                    <select id="optimizationMode">
+                        <option value="balanced">Balanced (Recommended)</option>
+                        <option value="throughput">Maximize Throughput</option>
+                        <option value="delay">Minimize Passenger Delays</option>
+                        <option value="freight">Freight Priority</option>
+                    </select>
+                </div>
+                <button class="btn info" onclick="runWhatIfAnalysis()">Apply Strategy</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="optimizationProgress"></div>
+            </div>
+
+            <div class="train-list">
+                <h3>Active Trains</h3>
+                <div id="trainList">
+                    <!-- Train items will be populated here -->
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for scenarios -->
+    <div class="modal" id="scenarioModal">
+        <div class="modal-content">
+            <h2>What-If Scenario Analysis</h2>
+            <p>Test different operational scenarios to evaluate their impact on performance:</p>
+            
+            <div class="scenario-cards">
+                <div class="scenario-card">
+                    <h4>🔧 Track Maintenance</h4>
+                    <p>Simulate closing Track 2 from 10:30-11:00 AM for scheduled maintenance. Shows impact on traffic flow and suggests rerouting.</p>
+                    <button class="btn primary" onclick="runScenario('maintenance')">Run Scenario</button>
+                </div>
+                
+                <div class="scenario-card">
+                    <h4>🚛 Heavy Freight Day</h4>
+                    <p>Add 3 additional freight trains during peak hours. Tests system capacity and optimization under heavy load.</p>
+                    <button class="btn primary" onclick="runScenario('freight')">Run Scenario</button>
+                </div>
+                
+                <div class="scenario-card">
+                    <h4>🌧️ Monsoon Delays</h4>
+                    <p>Simulate speed restrictions due to heavy rainfall. All trains must reduce speed by 30% for safety.</p>
+                    <button class="btn primary" onclick="runScenario('weather')">Run Scenario</button>
+                </div>
+                
+                <div class="scenario-card">
+                    <h4>⚡ Signal Failure</h4>
+                    <p>Critical signal at Lonavala station fails. Tests emergency protocols and manual coordination.</p>
+                    <button class="btn primary" onclick="runScenario('signal_failure')">Run Scenario</button>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>🚨 Emergency Response</h4>
+                    <p>Priority medical emergency train needs immediate passage. All other trains must give way.</p>
+                    <button class="btn primary" onclick="runScenario('emergency')">Run Scenario</button>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>📈 Peak Hour Surge</h4>
+                    <p>Unexpected festival rush - 50% more passengers. Tests capacity management and crowd control.</p>
+                    <button class="btn primary" onclick="runScenario('rush')">Run Scenario</button>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="closeModal()" style="margin-top: 2rem;">Close</button>
+        </div>
+    </div>
+
+    <script>
+        class RailwayTrafficSystem {
+            constructor() {
+                this.trains = [];
+                this.isSimulationRunning = false;
+                this.simulationTime = 8 * 60; // 8:00 AM in minutes
+                this.simulationSpeed = 1;
+                this.kpis = {
+                    onTimePercentage: 72,
+                    avgDelay: 8.3,
+                    throughput: 18,
+                    utilization: 89
+                };
+                this.incidents = [];
+                this.optimizationResults = [];
+                this.recommendations = [];
+                this.maintenanceActive = false;
+                this.currentScenario = null;
+                this.conflictHistory = [];
+                
+                this.initializeScenarioTrains();
+                this.initializeCharts();
+                this.updateDisplay();
+                this.setupSpeedControl();
+                this.generateInitialRecommendations();
+            }
+
+            initializeScenarioTrains() {
+                // Morning peak hour scenario - 5 trains with realistic challenges
+                this.trains = [
+                    { 
+                        id: 'T101', 
+                        name: 'Shatabdi Express',
+                        type: 'express', 
+                        position: 80, 
+                        baseSpeed: 2.2, 
+                        currentSpeed: 2.2,
+                        delay: 5, 
+                        priority: 1, 
+                        track: 1,
+                        destination: 'PUNE',
+                        passengers: 850,
+                        maxSpeed: 2.5,
+                        status: 'running',
+                        nextStation: 'LONAVALA',
+                        eta: '08:45'
+                    },
+                    { 
+                        id: 'T205', 
+                        name: 'Mumbai Local',
+                        type: 'local', 
+                        position: 180, 
+                        baseSpeed: 1.8, 
+                        currentSpeed: 1.8,
+                        delay: 2, 
+                        priority: 3, 
+                        track: 2,
+                        destination: 'PUNE',
+                        passengers: 1200,
+                        maxSpeed: 2.0,
+                        status: 'running',
+                        nextStation: 'LONAVALA',
+                        eta: '08:52'
+                    },
+                    { 
+                        id: 'T308', 
+                        name: 'Freight Cargo',
+                        type: 'freight', 
+                        position: 320, 
+                        baseSpeed: 1.0, 
+                        currentSpeed: 1.0,
+                        delay: 12, 
+                        priority: 4, 
+                        track: 3,
+                        destination: 'PUNE',
+                        passengers: 0,
+                        maxSpeed: 1.2,
+                        status: 'running',
+                        nextStation: 'LONAVALA',
+                        eta: '09:35'
+                    },
+                    { 
+                        id: 'T150', 
+                        name: 'Rajdhani Express',
+                        type: 'express', 
+                        position: 520, 
+                        baseSpeed: 2.5, 
+                        currentSpeed: 2.5,
+                        delay: 3, 
+                        priority: 1, 
+                        track: 1,
+                        destination: 'PUNE',
+                        passengers: 920,
+                        maxSpeed: 2.8,
+                        status: 'running',
+                        nextStation: 'PUNE',
+                        eta: '08:38'
+                    },
+                    { 
+                        id: 'T420', 
+                        name: 'Suburban Local',
+                        type: 'local', 
+                        position: 120, 
+                        baseSpeed: 1.6, 
+                        currentSpeed: 1.6,
+                        delay: 1, 
+                        priority: 3, 
+                        track: 2,
+                        destination: 'LONAVALA',
+                        passengers: 1100,
+                        maxSpeed: 1.8,
+                        status: 'running',
+                        nextStation: 'LONAVALA',
+                        eta: '08:48'
+                    }
+                ];
+            }
+
+            setupSpeedControl() {
+                const speedSlider = document.getElementById('speedSlider');
+                const speedValue = document.getElementById('speedValue');
+                
+                speedSlider.addEventListener('input', (e) => {
+                    this.simulationSpeed = parseFloat(e.target.value);
+                    speedValue.textContent = this.simulationSpeed + 'x';
+                });
+            }
+
+            generateInitialRecommendations() {
+                this.recommendations = [
+                    {
+                        id: 1,
+                        text: "Hold T205 (Mumbai Local) at signal for 2 minutes to allow T101 (Shatabdi) precedence",
+                        impact: "Reduces T101 delay from 5min to 2min, affects 50 local passengers",
+                        type: "precedence",
+                        trainId: "T205",
+                        priority: "high",
+                        estimatedBenefit: "+12 min saved overall"
+                    },
+                    {
+                        id: 2,
+                        text: "Reroute T308 (Freight) to Track 2 after T420 passes Lonavala",
+                        impact: "Prevents freight blocking express services, improves track utilization",
+                        type: "reroute",
+                        trainId: "T308",
+                        priority: "medium",
+                        estimatedBenefit: "+8% track efficiency"
+                    },
+                    {
+                        id: 3,
+                        text: "Increase T101 speed to 2.5 km/h to recover schedule",
+                        impact: "Recovers 3 minutes, may increase fuel consumption by 8%",
+                        type: "speed_adjust",
+                        trainId: "T101",
+                        priority: "medium",
+                        estimatedBenefit: "85% on-time recovery"
+                    }
+                ];
+                this.updateRecommendations();
+            }
+
+            initializeCharts() {
+                const ctx = document.getElementById('performanceChart').getContext('2d');
+                this.performanceChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00'],
+                        datasets: [{
+                            label: 'On-Time Performance (%)',
+                            data: [72, 75, 78, 82, 85, 65, 58, 78, 85],
+                            borderColor: '#27ae60',
+                            backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }, {
+                            label: 'Average Delay (min)',
+                            data: [8.3, 7.1, 6.2, 5.1, 4.8, 9.2, 12.5, 7.8, 5.2],
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                            tension: 0.4,
+                            yAxisID: 'y1',
+                            fill: true
+                        }, {
+                            label: 'Track Utilization (%)',
+                            data: [89, 92, 94, 96, 98, 85, 82, 90, 87],
+                            borderColor: '#f39c12',
+                            backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                            tension: 0.4,
+                            fill: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                title: { display: true, text: 'Performance (%)' }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                max: 20,
+                                title: { display: true, text: 'Delay (min)' },
+                                grid: {
+                                    drawOnChartArea: false,
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Real-time Performance Metrics'
+                            }
+                        }
+                    }
+                });
+            }
+
+            updateDisplay() {
+                this.updateNetworkView();
+                this.updateTrainList();
+                this.updateKPIs();
+                this.updateTime();
+                this.updateSignals();
+            }
+
+            updateNetworkView() {
+                const canvas = document.getElementById('networkCanvas');
+                
+                // Remove existing trains
+                const existingTrains = canvas.querySelectorAll('.train');
+                existingTrains.forEach(train => train.remove());
+
+                // Add current trains
+                this.trains.forEach(train => {
+                    const trainElement = document.createElement('div');
+                    let className = `train ${train.type}`;
+                    
+                    if (train.delay > 5) className += ' delayed';
+                    if (train.status === 'stopped') className += ' stopped';
+                    
+                    trainElement.className = className;
+                    trainElement.style.left = train.position + 'px';
+                    trainElement.style.top = (100 + train.track * 80) + 'px';
+                    trainElement.innerHTML = `
+                        <div style="font-size: 0.7rem; line-height: 1;">${train.id}</div>
+                        <div style="font-size: 0.6rem; opacity: 0.9;">${train.delay > 0 ? '+' + train.delay : 'OT'}</div>
+                    `;
+                    trainElement.title = `${train.name}
+Type: ${train.type}
+Delay: ${train.delay} minutes
+Speed: ${train.currentSpeed.toFixed(1)} km/h
+Passengers: ${train.passengers}
+Next: ${train.nextStation}
+ETA: ${train.eta}
+Status: ${train.status}`;
+                    
+                    trainElement.onclick = () => this.selectTrain(train);
+                    canvas.appendChild(trainElement);
+                });
+
+                // Update track status for maintenance
+                const track2 = document.getElementById('track2');
+                if (this.maintenanceActive && this.simulationTime >= 10.5 * 60 && this.simulationTime <= 11 * 60) {
+                    track2.className = 'track blocked';
+                } else {
+                    track2.className = 'track';
+                }
+            }
+
+            updateSignals() {
+                // Update signal colors based on train positions and conflicts
+                const signals = ['signal1', 'signal2', 'signal3', 'signal4', 'signal5', 'signal6'];
+                
+                signals.forEach(signalId => {
+                    const signal = document.getElementById(signalId);
+                    if (this.hasConflictNearSignal(signalId)) {
+                        signal.className = 'signal red';
+                    } else if (this.hasApproachingTrain(signalId)) {
+                        signal.className = 'signal yellow';
+                    } else {
+                        signal.className = 'signal green';
+                    }
+                });
+            }
+
+            hasConflictNearSignal(signalId) {
+                // Simple conflict detection logic
+                const signalPositions = {
+                    'signal1': 200, 'signal2': 200, 'signal3': 200,
+                    'signal4': 500, 'signal5': 500, 'signal6': 500
+                };
+                
+                const position = signalPositions[signalId];
+                const trainsNearby = this.trains.filter(train => 
+                    Math.abs(train.position - position) < 80 && train.position < position
+                );
+                
+                return trainsNearby.length > 1;
+            }
+
+            hasApproachingTrain(signalId) {
+                const signalPositions = {
+                    'signal1': 200, 'signal2': 200, 'signal3': 200,
+                    'signal4': 500, 'signal5': 500, 'signal6': 500
+                };
+                
+                const position = signalPositions[signalId];
+                return this.trains.some(train => 
+                    train.position > position - 100 && train.position < position && train.currentSpeed > 0
+                );
+            }
+
+            updateTrainList() {
+                const trainList = document.getElementById('trainList');
+                trainList.innerHTML = '';
+
+                // Sort trains by delay (highest first)
+                const sortedTrains = [...this.trains].sort((a, b) => b.delay - a.delay);
+
+                sortedTrains.forEach(train => {
+                    const trainItem = document.createElement('div');
+                    trainItem.className = `train-item ${train.type}`;
+                    
+                    const statusColor = train.delay > 10 ? 'red' : train.delay > 3 ? 'yellow' : 'green';
+                    const delayText = train.delay > 0 ? `+${train.delay} min` : 'On Time';
+                    
+                    trainItem.innerHTML = `
+                        <div>
+                            <span class="status-indicator ${statusColor}"></span>
+                            <strong>${train.id}</strong> - ${train.name}
+                            <div style="font-size: 0.8rem; color: #666; margin-top: 0.2rem;">
+                                ${train.passengers} pax | Track ${train.track} | ${train.nextStation}
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: bold; color: ${statusColor === 'red' ? '#e74c3c' : statusColor === 'yellow' ? '#f39c12' : '#27ae60'}">
+                                ${delayText}
+                            </div>
+                            <div style="font-size: 0.8rem; color: #666;">
+                                ETA: ${train.eta}
+                            </div>
+                        </div>
+                    `;
+                    
+                    trainItem.onclick = () => this.selectTrain(train);
+                    trainList.appendChild(trainItem);
+                });
+            }
+
+            selectTrain(train) {
+                // Highlight selected train and show detailed info
+                const alert = document.getElementById('alertPanel');
+                const alertMessage = document.getElementById('alertMessage');
+                
+                alert.className = 'alert';
+                alertMessage.innerHTML = `
+                    <strong>Train ${train.id} Selected:</strong> ${train.name} | 
+                    ${train.passengers} passengers | 
+                    Current delay: ${train.delay} min | 
+                    Speed: ${train.currentSpeed.toFixed(1)} km/h | 
+                    Next: ${train.nextStation} (${train.eta})
+                `;
+            }
+
+            updateKPIs() {
+                // Dynamic KPI updates based on current simulation state
+                if (this.isSimulationRunning) {
+                    // Calculate real KPIs from train data
+                    const totalDelay = this.trains.reduce((sum, train) => sum + train.delay, 0);
+                    const avgDelay = totalDelay / this.trains.length;
+                    const onTimeTrains = this.trains.filter(train => train.delay <= 2).length;
+                    const onTimePercentage = (onTimeTrains / this.trains.length) * 100;
+                    
+                    // Smooth transitions
+                    this.kpis.avgDelay = this.smoothTransition(this.kpis.avgDelay, avgDelay, 0.1);
+                    this.kpis.onTimePercentage = this.smoothTransition(this.kpis.onTimePercentage, onTimePercentage, 0.1);
+                    
+                    // Calculate throughput based on trains passing key points
+                    this.kpis.throughput += (Math.random() - 0.5) * 2;
+                    this.kpis.utilization = Math.min(95, Math.max(60, this.kpis.utilization + (Math.random() - 0.5) * 3));
+                    
+                    // Bounds checking
+                    this.kpis.onTimePercentage = Math.max(30, Math.min(100, this.kpis.onTimePercentage));
+                    this.kpis.avgDelay = Math.max(0, Math.min(25, this.kpis.avgDelay));
+                    this.kpis.throughput = Math.max(8, Math.min(45, this.kpis.throughput));
+                }
+
+                document.getElementById('onTimePercentage').textContent = Math.round(this.kpis.onTimePercentage) + '%';
+                document.getElementById('avgDelay').textContent = this.kpis.avgDelay.toFixed(1);
+                document.getElementById('throughput').textContent = Math.round(this.kpis.throughput);
+                document.getElementById('utilization').textContent = Math.round(this.kpis.utilization) + '%';
+                
+                // Update chart with new data
+                this.updateChart();
+            }
+
+            smoothTransition(current, target, factor) {
+                return current + (target - current) * factor;
+            }
+
+            updateChart() {
+                if (this.performanceChart) {
+                    const currentTime = this.formatTime(this.simulationTime);
+                    const data = this.performanceChart.data;
+                    
+                    // Add new data point every 30 minutes of simulation time
+                    if (this.simulationTime % 30 === 0 && this.isSimulationRunning) {
+                        data.labels.push(currentTime);
+                        data.datasets[0].data.push(this.kpis.onTimePercentage);
+                        data.datasets[1].data.push(this.kpis.avgDelay);
+                        data.datasets[2].data.push(this.kpis.utilization);
+                        
+                        // Keep only last 10 data points
+                        if (data.labels.length > 10) {
+                            data.labels.shift();
+                            data.datasets.forEach(dataset => dataset.data.shift());
+                        }
+                        
+                        this.performanceChart.update('none');
+                    }
+                }
+            }
+
+            updateTime() {
+                const hours = Math.floor(this.simulationTime / 60);
+                const minutes = this.simulationTime % 60;
+                const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+                document.getElementById('simulationTime').textContent = `Simulation Time: ${timeString}`;
+            }
+
+            formatTime(totalMinutes) {
+                const hours = Math.floor(totalMinutes / 60);
+                const minutes = totalMinutes % 60;
+                return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+            }
+
+            startSimulation() {
+                this.isSimulationRunning = true;
+                const btn = document.getElementById('simulationBtn');
+                btn.textContent = 'Stop Simulation';
+                btn.className = 'btn danger';
+                
+                this.simulationInterval = setInterval(() => {
+                    this.simulationTime += 1;
+                    
+                    // Move trains and update their state
+                    this.trains.forEach(train => {
+                        if (train.status === 'running') {
+                            // Apply speed based on conditions
+                            let speedFactor = 1;
+                            
+                            // Check for maintenance window
+                            if (this.maintenanceActive && train.track === 2 && 
+                                this.simulationTime >= 10.5 * 60 && this.simulationTime <= 11 * 60) {
+                                train.status = 'stopped';
+                                train.currentSpeed = 0;
+                                speedFactor = 0;
+                            } else {
+                                train.currentSpeed = train.baseSpeed;
+                            }
+                            
+                            // Move train
+                            train.position += train.currentSpeed * speedFactor * this.simulationSpeed;
+                            
+                            // Update ETA and delay based on progress
+                            this.updateTrainETA(train);
+                            
+                            // Wrap around if train goes off screen
+                            if (train.position > 850) {
+                                train.position = 50;
+                                // Reduce delay slightly when completing circuit
+                                train.delay = Math.max(0, train.delay - 1);
+                            }
+
+                            // Random delay events (realistic scenarios)
+                            if (Math.random() < 0.008) { // 0.8% chance per tick
+                                const delayReasons = [
+                                    'Signal check', 'Passenger boarding', 'Track inspection',
+                                    'Preceding train delay', 'Weather caution'
+                                ];
+                                const additionalDelay = Math.floor(Math.random() * 3) + 1;
+                                train.delay += additionalDelay;
+                                
+                                this.showAlert(`${train.id}: ${delayReasons[Math.floor(Math.random() * delayReasons.length)]} (+${additionalDelay} min)`, 'warning');
+                            }
+                            
+                            // Recovery from delays (AI optimization effects)
+                            if (train.delay > 0 && Math.random() < 0.02) {
+                                train.delay = Math.max(0, train.delay - 0.5);
+                            }
+                        }
+                    });
+
+                    // Check for conflicts and generate recommendations
+                    this.detectAndResolveConflicts();
+                    this.generateDynamicRecommendations();
+                    
+                    this.updateDisplay();
+                    
+                    // Trigger maintenance window
+                    if (this.simulationTime === 10.5 * 60) {
+                        this.startMaintenance();
+                    }
+                    if (this.simulationTime === 11 * 60) {
+                        this.endMaintenance();
+                    }
+                    
+                }, Math.max(100, 1000 / this.simulationSpeed));
+            }
+
+            updateTrainETA(train) {
+                // Simple ETA calculation based on position and speed
+                const distanceToNext = this.calculateDistanceToNextStation(train);
+                const etaMinutes = distanceToNext / train.currentSpeed;
+                const etaTime = this.simulationTime + etaMinutes;
+                train.eta = this.formatTime(etaTime);
+            }
+
+            calculateDistanceToNextStation(train) {
+                // Simplified distance calculation
+                const stationPositions = { 'MUMBAI': 50, 'LONAVALA': 350, 'PUNE': 650 };
+                const nextStationPos = stationPositions[train.nextStation] || 650;
+                return Math.max(50, nextStationPos - train.position);
+            }
+
+            detectAndResolveConflicts() {
+                const conflicts = [];
+                
+                // Check for train conflicts (same track, close proximity)
+                for (let i = 0; i < this.trains.length; i++) {
+                    for (let j = i + 1; j < this.trains.length; j++) {
+                        const train1 = this.trains[i];
+                        const train2 = this.trains[j];
+                        
+                        if (train1.track === train2.track && 
+                            Math.abs(train1.position - train2.position) < 120 &&
+                            train1.status === 'running' && train2.status === 'running') {
+                            conflicts.push({
+                                type: 'proximity',
+                                trains: [train1.id, train2.id],
+                                track: train1.track,
+                                severity: this.calculateConflictSeverity(train1, train2)
+                            });
+                        }
+                    }
+                }
+                
+                this.conflictHistory = conflicts;
+                return conflicts;
+            }
+
+            calculateConflictSeverity(train1, train2) {
+                const distance = Math.abs(train1.position - train2.position);
+                const speedDiff = Math.abs(train1.currentSpeed - train2.currentSpeed);
+                const priorityDiff = Math.abs(train1.priority - train2.priority);
+                
+                return Math.max(1, Math.min(5, (120 - distance) / 24 + speedDiff + priorityDiff));
+            }
+
+            generateDynamicRecommendations() {
+                if (!this.isSimulationRunning) return;
+                
+                const newRecommendations = [];
+                const conflicts = this.conflictHistory;
+                
+                // Generate recommendations based on current state
+                conflicts.forEach((conflict, index) => {
+                    const train1 = this.trains.find(t => t.id === conflict.trains[0]);
+                    const train2 = this.trains.find(t => t.id === conflict.trains[1]);
+                    
+                    if (train1 && train2) {
+                        const higherPriorityTrain = train1.priority < train2.priority ? train1 : train2;
+                        const lowerPriorityTrain = train1.priority < train2.priority ? train2 : train1;
+                        
+                        newRecommendations.push({
+                            id: Date.now() + index,
+                            text: `Hold ${lowerPriorityTrain.id} (${lowerPriorityTrain.name}) to allow ${higherPriorityTrain.id} precedence`,
+                            impact: `Prevents conflict on Track ${conflict.track}, saves ${Math.round(conflict.severity * 2)} minutes overall`,
+                            type: "conflict_resolution",
+                            trainId: lowerPriorityTrain.id,
+                            priority: conflict.severity > 3 ? "high" : "medium",
+                            estimatedBenefit: `+${Math.round(conflict.severity * 1.5)} min saved`
+                        });
+                    }
+                });
+                
+                // Add optimization recommendations
+                const delayedTrains = this.trains.filter(t => t.delay > 5);
+                delayedTrains.forEach(train => {
+                    if (train.currentSpeed < train.maxSpeed && Math.random() < 0.3) {
+                        newRecommendations.push({
+                            id: Date.now() + Math.random(),
+                            text: `Increase ${train.id} speed to ${train.maxSpeed} km/h to recover schedule`,
+                            impact: `Can recover ${Math.round((train.maxSpeed - train.currentSpeed) * 2)} minutes, +15% fuel cost`,
+                            type: "speed_optimization",
+                            trainId: train.id,
+                            priority: train.delay > 10 ? "high" : "medium",
+                            estimatedBenefit: `${Math.round(((train.maxSpeed - train.currentSpeed) / train.currentSpeed) * 100)}% time recovery`
+                        });
+                    }
+                });
+
+                // Track utilization recommendations
+                if (this.kpis.utilization > 90) {
+                    newRecommendations.push({
+                        id: Date.now() + Math.random() * 1000,
+                        text: "Consider freight train holding pattern to reduce track congestion",
+                        impact: "Reduces utilization by 12-15%, may delay freight by 8-10 minutes",
+                        type: "capacity_management",
+                        trainId: "ALL_FREIGHT",
+                        priority: "medium",
+                        estimatedBenefit: "+18% operational efficiency"
+                    });
+                }
+                
+                // Update recommendations if different from current
+                if (newRecommendations.length > 0 || this.recommendations.length !== newRecommendations.length) {
+                    this.recommendations = newRecommendations.slice(0, 4); // Keep top 4
+                    this.updateRecommendations();
+                }
+            }
+
+            updateRecommendations() {
+                const container = document.getElementById('recommendations');
+                container.innerHTML = '';
+                
+                if (this.recommendations.length === 0) {
+                    container.innerHTML = `
+                        <div class="recommendation-item">
+                            <div class="recommendation-text">
+                                <strong>🟢 All Clear</strong>
+                                <div class="recommendation-impact">No conflicts detected - optimal traffic flow maintained</div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                this.recommendations.forEach((rec, index) => {
+                    const priorityIcon = rec.priority === 'high' ? '🔴' : rec.priority === 'medium' ? '🟡' : '🟢';
+                    const item = document.createElement('div');
+                    item.className = 'recommendation-item';
+                    item.innerHTML = `
+                        <div class="recommendation-text">
+                            <strong>${priorityIcon} ${rec.text}</strong>
+                            <div class="recommendation-impact">${rec.impact}</div>
+                            <div style="font-size: 0.75rem; color: #27ae60; margin-top: 0.3rem;">
+                                💡 ${rec.estimatedBenefit}
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn primary" onclick="acceptRecommendation(${rec.id})">Accept</button>
+                            <button class="btn" onclick="rejectRecommendation(${rec.id})">Ignore</button>
+                        </div>
+                    `;
+                    container.appendChild(item);
+                });
+            }
+
+            startMaintenance() {
+                this.maintenanceActive = true;
+                this.showAlert('Track 2 maintenance window started (10:30-11:00). Rerouting trains to available tracks.', 'warning');
+                
+                // Move trains from track 2 to other tracks
+                this.trains.forEach(train => {
+                    if (train.track === 2 && train.position > 300 && train.position < 500) {
+                        train.status = 'stopped';
+                        train.delay += 5; // Add delay for maintenance stop
+                    }
+                });
+            }
+
+            endMaintenance() {
+                this.maintenanceActive = false;
+                this.showAlert('Track 2 maintenance completed. Normal operations resumed.', 'success');
+                
+                // Resume stopped trains
+                this.trains.forEach(train => {
+                    if (train.status === 'stopped' && train.track === 2) {
+                        train.status = 'running';
+                    }
+                });
+            }
+
+            showAlert(message, type = 'info') {
+                const alertPanel = document.getElementById('alertPanel');
+                const alertMessage = document.getElementById('alertMessage');
+                
+                alertPanel.className = `alert ${type}`;
+                alertMessage.textContent = message;
+                
+                // Auto-clear after 8 seconds
+                setTimeout(() => {
+                    if (alertMessage.textContent === message) {
+                        alertMessage.textContent = 'All systems operational';
+                        alertPanel.className = 'alert';
+                    }
+                }, 8000);
+            }
+
+            stopSimulation() {
+                this.isSimulationRunning = false;
+                clearInterval(this.simulationInterval);
+                const btn = document.getElementById('simulationBtn');
+                btn.textContent = 'Start Simulation';
+                btn.className = 'btn primary';
+            }
+
+            resetSimulation() {
+                this.stopSimulation();
+                this.simulationTime = 8 * 60;
+                this.maintenanceActive = false;
+                this.currentScenario = null;
+                this.conflictHistory = [];
+                
+                // Reset KPIs to initial values
+                this.kpis = {
+                    onTimePercentage: 72,
+                    avgDelay: 8.3,
+                    throughput: 18,
+                    utilization: 89
+                };
+                
+                this.initializeScenarioTrains();
+                this.generateInitialRecommendations();
+                this.updateDisplay();
+                
+                this.showAlert('Simulation reset to 08:00 AM baseline scenario', 'info');
+            }
+
+            runOptimization() {
+                if (!this.isSimulationRunning) {
+                    this.showAlert('Start simulation first to run AI optimization', 'warning');
+                    return;
+                }
+
+                const progress = document.getElementById('optimizationProgress');
+                let progressValue = 0;
+                
+                const progressInterval = setInterval(() => {
+                    progressValue += 20;
+                    progress.style.width = progressValue + '%';
+                    
+                    if (progressValue >= 100) {
+                        clearInterval(progressInterval);
+                        this.applyOptimization();
+                    }
+                }, 200);
+                
+                this.showAlert('AI optimization in progress...', 'info');
+            }
+
+            applyOptimization() {
+                // Apply optimization improvements
+                const improvements = {
+                    onTimePerformance: Math.random() * 8 + 3, // 3-11% improvement
+                    delayReduction: Math.random() * 3 + 1.5, // 1.5-4.5 min reduction
+                    throughputIncrease: Math.random() * 6 + 2, // 2-8 trains/hour
+                    utilizationImprovement: Math.random() * 5 + 2 // 2-7% improvement
+                };
+
+                // Apply improvements to trains
+                this.trains.forEach(train => {
+                    if (train.delay > 0) {
+                        train.delay = Math.max(0, train.delay - improvements.delayReduction * 0.5);
+                    }
+                    if (train.currentSpeed < train.maxSpeed) {
+                        train.currentSpeed = Math.min(train.maxSpeed, train.currentSpeed + 0.2);
+                    }
+                });
+
+                // Update KPIs
+                this.kpis.onTimePercentage = Math.min(100, this.kpis.onTimePercentage + improvements.onTimePerformance);
+                this.kpis.avgDelay = Math.max(0, this.kpis.avgDelay - improvements.delayReduction);
+                this.kpis.throughput = Math.min(50, this.kpis.throughput + improvements.throughputIncrease);
+                this.kpis.utilization = Math.min(98, this.kpis.utilization + improvements.utilizationImprovement);
+
+                this.updateDisplay();
+                
+                // Reset progress bar
+                setTimeout(() => {
+                    document.getElementById('optimizationProgress').style.width = '0%';
+                }, 2000);
+
+                this.showAlert(`Optimization complete! Improved OTP by ${improvements.onTimePerformance.toFixed(1)}%, reduced delays by ${improvements.delayReduction.toFixed(1)} min`, 'success');
+            }
+
+            createIncident() {
+                const incidentTypes = [
+                    {
+                        type: 'breakdown',
+                        message: 'Engine failure',
+                        impact: { delay: [8, 15], speed: 0.3 }
+                    },
+                    {
+                        type: 'weather',
+                        message: 'Heavy rainfall - speed restrictions',
+                        impact: { delay: [3, 8], speed: 0.6 }
+                    },
+                    {
+                        type: 'signal',
+                        message: 'Signal system malfunction',
+                        impact: { delay: [5, 12], speed: 0.4 }
+                    },
+                    {
+                        type: 'medical',
+                        message: 'Medical emergency - passenger assistance',
+                        impact: { delay: [2, 6], speed: 0.8 }
+                    },
+                    {
+                        type: 'security',
+                        message: 'Security check - suspicious object',
+                        impact: { delay: [10, 20], speed: 0.2 }
+                    }
+                ];
+
+                const incident = incidentTypes[Math.floor(Math.random() * incidentTypes.length)];
+                const affectedTrain = this.trains[Math.floor(Math.random() * this.trains.length)];
+                
+                const delayIncrease = incident.impact.delay[0] + 
+                    Math.random() * (incident.impact.delay[1] - incident.impact.delay[0]);
+                
+                affectedTrain.delay += delayIncrease;
+                affectedTrain.currentSpeed *= incident.impact.speed;
+                
+                if (incident.impact.speed < 0.3) {
+                    affectedTrain.status = 'stopped';
+                    setTimeout(() => {
+                        if (affectedTrain.status === 'stopped') {
+                            affectedTrain.status = 'running';
+                            affectedTrain.currentSpeed = affectedTrain.baseSpeed;
+                        }
+                    }, 5000 + Math.random() * 10000); // 5-15 seconds recovery
+                }
+
+                this.showAlert(`🚨 ${incident.message} affecting ${affectedTrain.id} (${affectedTrain.name}) - ${delayIncrease.toFixed(1)} min delay added`, 'warning');
+                
+                // Generate emergency recommendations
+                this.generateEmergencyRecommendations(affectedTrain, incident);
+            }
+
+            generateEmergencyRecommendations(affectedTrain, incident) {
+                const emergencyRecs = [];
+                
+                // Rerouting recommendations
+                const availableTracks = [1, 2, 3].filter(track => track !== affectedTrain.track);
+                if (availableTracks.length > 0) {
+                    emergencyRecs.push({
+                        id: Date.now(),
+                        text: `Emergency reroute ${affectedTrain.id} to Track ${availableTracks[0]} when operational`,
+                        impact: `Minimizes cascade delays to other services`,
+                        type: "emergency_reroute",
+                        trainId: affectedTrain.id,
+                        priority: "high",
+                        estimatedBenefit: "Prevents 15-20 min delays to following trains"
+                    });
+                }
+
+                // Following train recommendations
+                const followingTrains = this.trains.filter(train => 
+                    train.track === affectedTrain.track && 
+                    train.position < affectedTrain.position &&
+                    train.id !== affectedTrain.id
+                );
+                
+                if (followingTrains.length > 0) {
+                    emergencyRecs.push({
+                        id: Date.now() + 1,
+                        text: `Hold following trains (${followingTrains.map(t => t.id).join(', ')}) at previous station`,
+                        impact: `Prevents congestion buildup behind incident`,
+                        type: "preventive_hold",
+                        trainId: followingTrains[0].id,
+                        priority: "high",
+                        estimatedBenefit: "Saves 8-12 min per following train"
+                    });
+                }
+
+                this.recommendations = [...emergencyRecs, ...this.recommendations.slice(0, 2)];
+                this.updateRecommendations();
+            }
+
+            runWhatIfScenario(scenario) {
+                if (!this.isSimulationRunning) {
+                    this.showAlert('Start simulation first to run scenarios', 'warning');
+                    return;
+                }
+
+                this.currentScenario = scenario;
+                const originalKPIs = { ...this.kpis };
+                const originalTrains = this.trains.map(t => ({ ...t }));
+                
+                switch (scenario) {
+                    case 'maintenance':
+                        this.simulateMaintenanceScenario();
+                        break;
+                    case 'freight':
+                        this.simulateFreightScenario();
+                        break;
+                    case 'weather':
+                        this.simulateWeatherScenario();
+                        break;
+                    case 'signal_failure':
+                        this.simulateSignalFailureScenario();
+                        break;
+                    case 'emergency':
+                        this.simulateEmergencyScenario();
+                        break;
+                    case 'rush':
+                        this.simulateRushScenario();
+                        break;
+                }
+
+                // Revert changes after 15 seconds
+                setTimeout(() => {
+                    this.kpis = originalKPIs;
+                    this.trains = originalTrains;
+                    this.currentScenario = null;
+                    this.updateDisplay();
+                    this.showAlert('Scenario analysis completed - returned to normal operations', 'info');
+                }, 15000);
+            }
+
+            simulateMaintenanceScenario() {
+                this.maintenanceActive = true;
+                this.kpis.throughput *= 0.65;
+                this.kpis.avgDelay *= 2.1;
+                this.kpis.onTimePercentage *= 0.78;
+                this.kpis.utilization = Math.min(95, this.kpis.utilization * 1.25);
+                
+                // Affect trains on track 2
+                this.trains.forEach(train => {
+                    if (train.track === 2) {
+                        train.delay += 8;
+                        train.currentSpeed *= 0.6;
+                    }
+                });
+                
+                this.showAlert('What-If: Track 2 maintenance - 35% throughput reduction, 78% OTP impact', 'warning');
+            }
+
+            simulateFreightScenario() {
+                // Add virtual freight trains
+                const newFreight = [
+                    { id: 'F501', name: 'Coal Freight', type: 'freight', position: 100, baseSpeed: 0.8, currentSpeed: 0.8, delay: 2, priority: 4, track: 3, destination: 'PUNE', passengers: 0, status: 'running', nextStation: 'LONAVALA', eta: '10:15' },
+                    { id: 'F502', name: 'Container Freight', type: 'freight', position: 300, baseSpeed: 0.9, currentSpeed: 0.9, delay: 5, priority: 4, track: 1, destination: 'PUNE', passengers: 0, status: 'running', nextStation: 'PUNE', eta: '10:45' },
+                    { id: 'F503', name: 'Steel Freight', type: 'freight', position: 600, baseSpeed: 0.7, currentSpeed: 0.7, delay: 1, priority: 4, track: 2, destination: 'MUMBAI', passengers: 0, status: 'running', nextStation: 'MUMBAI', eta: '11:20' }
+                ];
+                
+                this.trains.push(...newFreight);
+                this.kpis.throughput *= 1.4;
+                this.kpis.avgDelay *= 1.6;
+                this.kpis.utilization = Math.min(98, this.kpis.utilization * 1.35);
+                this.kpis.onTimePercentage *= 0.85;
+                
+                this.showAlert('What-If: Heavy freight day - 3 additional freight trains added, 40% throughput increase', 'info');
+            }
+
+            simulateWeatherScenario() {
+                // All trains reduce speed by 40%
+                this.trains.forEach(train => {
+                    train.currentSpeed *= 0.6;
+                    train.delay += Math.random() * 4 + 2; // 2-6 min additional delay
+                });
+                
+                this.kpis.avgDelay *= 1.8;
+                this.kpis.onTimePercentage *= 0.7;
+                this.kpis.throughput *= 0.75;
+                
+                this.showAlert('What-If: Monsoon conditions - 40% speed reduction, 30% OTP impact', 'warning');
+            }
+
+            simulateSignalFailureScenario() {
+                // Stop all trains at Lonavala
+                this.trains.forEach(train => {
+                    if (train.position > 250 && train.position < 450) {
+                        train.status = 'stopped';
+                        train.currentSpeed = 0;
+                        train.delay += 12;
+                    }
+                });
+                
+                this.kpis.throughput *= 0.45;
+                this.kpis.avgDelay *= 2.5;
+                this.kpis.onTimePercentage *= 0.6;
+                
+                this.showAlert('What-If: Signal failure at Lonavala - Manual coordination required, 55% throughput loss', 'warning');
+            }
+
+            simulateEmergencyScenario() {
+                // Priority medical train gets absolute precedence
+                const emergencyTrain = {
+                    id: 'EMR1', name: 'Medical Emergency', type: 'express', position: 50, 
+                    baseSpeed: 3.0, currentSpeed: 3.0, delay: 0, priority: 0, track: 1,
+                    destination: 'PUNE', passengers: 50, status: 'running', 
+                    nextStation: 'PUNE', eta: '08:25', maxSpeed: 3.5
+                };
+                
+                this.trains.unshift(emergencyTrain);
+                
+                // All other trains must give way
+                this.trains.slice(1).forEach(train => {
+                    if (train.track === 1) {
+                        train.delay += 8;
+                        train.currentSpeed *= 0.7;
+                    }
+                });
+                
+                this.showAlert('What-If: Medical emergency - Priority train dispatched, all traffic held', 'warning');
+            }
+
+            simulateRushScenario() {
+                // Increase passenger load and frequency
+                this.trains.forEach(train => {
+                    if (train.type === 'local') {
+                        train.passengers = Math.floor(train.passengers * 1.5);
+                        train.delay += 3; // Longer boarding times
+                        train.currentSpeed *= 0.85; // Slower due to crowding
+                    }
+                });
+                
+                this.kpis.utilization = Math.min(98, this.kpis.utilization * 1.25);
+                this.kpis.avgDelay *= 1.3;
+                this.kpis.throughput *= 1.15;
+                
+                this.showAlert('What-If: Festival rush - 50% passenger increase, boarding delays increased', 'info');
+            }
+
+            runWhatIfAnalysis() {
+                const mode = document.getElementById('optimizationMode').value;
+                
+                if (!this.isSimulationRunning) {
+                    this.showAlert('Start simulation first to apply optimization strategies', 'warning');
+                    return;
+                }
+                
+                const strategies = {
+                    balanced: {
+                        description: "Balanced optimization focusing on overall system efficiency",
+                        improvements: { onTimePercentage: 4, avgDelay: -2.1, throughput: 3, utilization: 2 },
+                        trainActions: (trains) => {
+                            trains.forEach(train => {
+                                if (train.delay > 5) train.currentSpeed = Math.min(train.maxSpeed, train.currentSpeed + 0.3);
+                                if (train.delay > 0) train.delay = Math.max(0, train.delay - 1);
+                            });
+                        }
+                    },
+                    throughput: {
+                        description: "Maximize trains per hour - aggressive scheduling",
+                        improvements: { throughput: 8, utilization: 12, avgDelay: 0.8, onTimePercentage: -2 },
+                        trainActions: (trains) => {
+                            trains.forEach(train => {
+                                train.currentSpeed = train.maxSpeed;
+                                if (train.type === 'freight') train.delay += 2; // Freight deprioritized
+                            });
+                        }
+                    },
+                    delay: {
+                        description: "Minimize passenger delays - passenger-first approach",
+                        improvements: { avgDelay: -4.2, onTimePercentage: 7, throughput: -1, utilization: -3 },
+                        trainActions: (trains) => {
+                            trains.forEach(train => {
+                                if (train.passengers > 0) {
+                                    train.delay = Math.max(0, train.delay - 2);
+                                    if (train.type === 'express') train.currentSpeed = train.maxSpeed;
+                                }
+                            });
+                        }
+                    },
+                    freight: {
+                        description: "Freight priority - maximize cargo movement",
+                        improvements: { throughput: 5, utilization: 8, avgDelay: 2.1, onTimePercentage: -4 },
+                        trainActions: (trains) => {
+                            trains.forEach(train => {
+                                if (train.type === 'freight') {
+                                    train.currentSpeed = train.maxSpeed;
+                                    train.delay = Math.max(0, train.delay - 3);
+                                } else if (train.type === 'local') {
+                                    train.delay += 1.5;
+                                }
+                            });
+                        }
+                    }
+                };
+
+                const strategy = strategies[mode];
+                
+                // Apply train-level changes
+                strategy.trainActions(this.trains);
+                
+                // Apply KPI improvements
+                Object.keys(strategy.improvements).forEach(key => {
+                    this.kpis[key] += strategy.improvements[key];
+                });
+
+                // Bounds checking
+                this.kpis.onTimePercentage = Math.max(30, Math.min(100, this.kpis.onTimePercentage));
+                this.kpis.avgDelay = Math.max(0, Math.min(30, this.kpis.avgDelay));
+                this.kpis.throughput = Math.max(10, Math.min(50, this.kpis.throughput));
+                this.kpis.utilization = Math.max(40, Math.min(98, this.kpis.utilization));
+
+                this.updateDisplay();
+                this.showAlert(`Applied ${strategy.description}`, 'success');
+            }
+        }
+
+        // Global instance
+        const railwaySystem = new RailwayTrafficSystem();
+
+        // Global functions for UI interactions
+        function toggleSimulation() {
+            if (railwaySystem.isSimulationRunning) {
+                railwaySystem.stopSimulation();
+            } else {
+                railwaySystem.startSimulation();
+            }
+        }
+
+        function runOptimization() {
+            railwaySystem.runOptimization();
+        }
+
+        function showScenarios() {
+            document.getElementById('scenarioModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('scenarioModal').style.display = 'none';
+        }
+
+        function runScenario(scenario) {
+            railwaySystem.runWhatIfScenario(scenario);
+            closeModal();
+        }
+
+        function acceptRecommendation(recId) {
+            const rec = railwaySystem.recommendations.find(r => r.id === recId);
+            if (!rec) return;
+
+            // Apply the recommendation effect
+            const train = railwaySystem.trains.find(t => t.id === rec.trainId);
+            
+            switch (rec.type) {
+                case 'precedence':
+                case 'conflict_resolution':
+                case 'preventive_hold':
+                    if (train) {
+                        train.status = 'stopped';
+                        setTimeout(() => {
+                            train.status = 'running';
+                            train.delay = Math.max(0, train.delay - 1.5);
+                        }, 3000);
+                    }
+                    railwaySystem.kpis.onTimePercentage += 2;
+                    railwaySystem.kpis.avgDelay -= 0.8;
+                    break;
+                    
+                case 'reroute':
+                case 'emergency_reroute':
+                    if (train) {
+                        const availableTracks = [1, 2, 3].filter(t => t !== train.track);
+                        if (availableTracks.length > 0) {
+                            train.track = availableTracks[0];
+                        }
+                    }
+                    railwaySystem.kpis.utilization += 3;
+                    break;
+                    
+                case 'speed_adjust':
+                case 'speed_optimization':
+                    if (train) {
+                        train.currentSpeed = train.maxSpeed;
+                        train.delay = Math.max(0, train.delay - 2);
+                    }
+                    railwaySystem.kpis.throughput += 1;
+                    break;
+            }
+
+            // Remove accepted recommendation
+            railwaySystem.recommendations = railwaySystem.recommendations.filter(r => r.id !== recId);
+            railwaySystem.updateRecommendations();
+            railwaySystem.updateDisplay();
+            
+            railwaySystem.showAlert(`Recommendation accepted: ${rec.type} for ${rec.trainId}`, 'success');
+        }
+
+        function rejectRecommendation(recId) {
+            railwaySystem.recommendations = railwaySystem.recommendations.filter(r => r.id !== recId);
+            railwaySystem.updateRecommendations();
+            railwaySystem.showAlert('Recommendation ignored - monitoring situation', 'info');
+        }
+
+        function createIncident() {
+            railwaySystem.createIncident();
+        }
+
+        function runWhatIfAnalysis() {
+            railwaySystem.runWhatIfAnalysis();
+        }
+
+        function resetSimulation() {
+            railwaySystem.resetSimulation();
+        }
+
+        // Initialize the system
+        window.addEventListener('load', () => {
+            console.log('Railway Traffic Management System Initialized');
+            console.log('Current Scenario: Morning Peak Hour Rush with 5 active trains');
+        });
+    </script>
+</body>
+</html>

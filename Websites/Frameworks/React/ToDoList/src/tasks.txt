@@ -1,0 +1,6 @@
+// Logo text
+// Button to create new todos
+// stats 4/10 todos completed
+// search bar
+// category filter (All, completed, in progress, archived)
+// todo cards with 3 buttons (archive, edit, delete)

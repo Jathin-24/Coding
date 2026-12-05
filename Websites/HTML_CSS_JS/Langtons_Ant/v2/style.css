@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #111;
+  color: #eee;
+  user-select: none;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0; bottom: 0; left: 0; right: 0;
+  overflow: hidden;
+  background: #ddd;
+  cursor: grab;
+}
+
+#antCanvas {
+  background: #f9f9f9;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.panel {
+  position: absolute;
+  width: 250px;
+  background: #222;
+  border-radius: 8px;
+  box-shadow: 0 0 20px #0008;
+  padding: 15px;
+  top: 20px;
+  left: 20px;
+  color: #eee;
+  font-size: 14px;
+  z-index: 10;
+  user-select: none;
+  cursor: grab;
+}
+
+.panel h3 {
+  margin-top: 0;
+  cursor: grab;
+  user-select: none;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+}
+
+.panel label {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+.panel button {
+  width: 100%;
+  padding: 7px;
+  margin-top: 8px;
+  border: none;
+  background: #007acc;
+  color: white;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+.panel button:hover {
+  background: #005fa3;
+}
+
+#antsList, #rulesList {
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 8px;
+  border: 1px solid #444;
+  background: #111;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.ant-item, .rule-item {
+  background: #333;
+  margin-bottom: 6px;
+  padding: 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.ant-item input[type="color"],
+.rule-item input[type="color"] {
+  cursor: pointer;
+  border-radius: 4px;
+  border: none;
+  width: 24px;
+  height: 24px;
+}
+
+.ant-item button, .rule-item button {
+  background: #cc3300;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  user-select: none;
+}
+
+.ant-item button:hover, .rule-item button:hover {
+  background: #aa0000;
+}
+
+.rule-item select, .rule-item input[type="text"] {
+  background: #444;
+  border: none;
+  color: #eee;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 13px;
+  width: 70px;
+  text-align: center;
+}
