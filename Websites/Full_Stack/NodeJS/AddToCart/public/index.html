@@ -1,0 +1,25 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add to Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Add to Cart</h1>
+    <input type="text" id="itemName" placeholder="Item Name">
+    <input type="number" id="itemQty" placeholder="Quantity">
+    <input type="number" id="itemPrice" placeholder="Price">
+    <button onclick="addItem()">Add</button>
+
+    <ul id="cartList"></ul>
+    <button onclick="calculateTotal()">Calculate Total</button>
+    <h3 id="totalDisplay">Total: ₹0</h3>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

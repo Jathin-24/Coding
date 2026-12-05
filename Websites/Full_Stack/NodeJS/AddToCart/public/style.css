@@ -1,0 +1,54 @@
+/* public/style.css */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin: auto;
+}
+
+.input-section input {
+  padding: 10px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  width: 120px;
+}
+
+.input-section button {
+  padding: 10px 15px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-section {
+  margin-top: 20px;
+}
+
+#cart-list {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+#cart-list li {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+#calc-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}

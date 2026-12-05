@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Your Files{% endblock %}
+{% block content %}
+  <h2>Uploaded Files</h2>
+  <ul>
+    {% for file in files %}
+      <li>{{ file.filename }} -
+        <a href="{{ url_for('download', file_id=file.id) }}">Download</a>
+      </li>
+    {% else %}
+      <li>No files uploaded yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

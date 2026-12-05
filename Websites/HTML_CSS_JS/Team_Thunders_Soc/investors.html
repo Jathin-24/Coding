@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Dashboard</title>
+    <link rel="stylesheet" href="investors.css" />
+  </head>
+  <body>
+    <div class="container" id="jathin">
+      <!-- Top Navbar -->
+      <div class="navbar">
+        <!-- Logo -->
+        <div class="logo">
+          <img src="Images/logo1.jpeg" alt="Logo" />
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <input type="text" placeholder="Search..." />
+        </div>
+
+        <!-- Nav Links (My Investments, Notifications, Settings) -->
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="my_ideas.html">My Ideas</a>
+          <a href="investors.html">Investors</a>
+          <a href="#" id="notifications-link">Notifications</a>
+          <a href="#" id="settings-link">Settings</a>
+        </div>
+        <!-- Notification Link -->
+        <!-- Dropdown Content for Notifications -->
+        <div id="notifications-dropdown" class="dropdown-content">
+          <div class="notification-item">
+            <h3>New Investment Opportunity</h3>
+            <p><strong>Details:</strong> Check out the new startup in AI that just got funded. It's an early-stage investment.</p>
+            <span class="timestamp">10 minutes ago</span>
+          </div>
+          <div class="notification-item">
+            <h3>Profile Updated</h3>
+            <p><strong>Details:</strong> Your profile has been successfully updated with new information.</p>
+            <span class="timestamp">2 hours ago</span>
+          </div>
+          <div class="notification-item">
+            <h3>New Message</h3>
+            <p><strong>Details:</strong> You've received a new message from an investor regarding your startup idea.</p>
+            <span class="timestamp">1 day ago</span>
+          </div>
+          <a href="#" class="view-all">View All Notifications</a>
+        </div>
+
+        <!-- Dropdown Content for Settings -->
+<div id="settings-dropdown" class="dropdown-content">
+  <div class="settings-item">
+      <h3>Investment Preferences</h3>
+      <p><strong>Details:</strong> Customize how you receive investment suggestions, view your portfolio, and set alerts for your investments.</p>
+      <span class="timestamp">Last updated: 1 week ago</span>
+      <a href="#" class="manage-btn">Manage Preferences</a>
+  </div>
+  <div class="settings-item">
+      <h3>Notification Preferences</h3>
+      <p><strong>Details:</strong> Choose the type and frequency of notifications you'd like to receive for your investments, market news, and account activity.</p>
+      <span class="timestamp">Last updated: 2 days ago</span>
+      <a href="#" class="manage-btn">Manage Notifications</a>
+  </div>
+  <div class="settings-item">
+      <h3>Profile Privacy</h3>
+      <p><strong>Details:</strong> Control who can see your investment portfolio, account details, and activity on the platform.</p>
+      <span class="timestamp">Last updated: 3 days ago</span>
+      <a href="#" class="manage-btn">Manage Privacy</a>
+  </div>
+  <div class="settings-item">
+      <h3>Security Settings</h3>
+      <p><strong>Details:</strong> Enable two-factor authentication (2FA), change your password, or review your login history.</p>
+      <span class="timestamp">Last updated: 1 month ago</span>
+      <a href="#" class="manage-btn">Manage Security</a>
+  </div>
+  <div class="settings-item">
+      <h3>Theme Settings</h3>
+      <p><strong>Details:</strong> Switch between light or dark themes for a more personalized experience.</p>
+      <span class="timestamp">Last updated: 1 day ago</span>
+      <a href="#" class="manage-btn">Manage Theme</a>
+  </div>
+  <div class="settings-item">
+      <h3>Email Preferences</h3>
+      <p><strong>Details:</strong> Set your email preferences for receiving investment reports, market updates, and newsletters.</p>
+      <span class="timestamp">Last updated: 2 days ago</span>
+      <a href="#" class="manage-btn">Manage Emails</a>
+  </div>
+  <a href="#" class="view-all">View All Settings</a>
+</div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+          <div class="profile-pic">
+            <img src="Images/profile_itachi.jpeg" alt="Profile Picture" />
+          </div>
+          <div class="profile-name">
+            <div class="dropdown">
+              <span>John Doe</span>
+              <span>▼</span>
+              <div class="dropdown-content">
+                <a id="view-profile-btn">View Profile</a>
+                <a href="#" id="edit-profile">Edit Profile</a>
+                <a href="index.html">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- Investors Section -->
+    <section id="investors" class="investor-section">
+      <a href="user_profile.html" id="back"><button  class="cta-btn">Back</button></a>
+        <h2>Meet Our Investors</h2>
+                <div class="container">
+            <!-- Investor Card 1 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.41.18 PM.jpeg" alt="Investor 1">
+                <h3>John Doe</h3>
+                <p>John is a venture capitalist with over 20 years of experience in tech investments.</p>
+            </div>
+            
+            <!-- Investor Card 2 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.43.52 PM.jpeg" alt="Investor 2">
+                <h3>Jane Smith</h3>
+                <p>Jane is a philanthropist and angel investor who supports social impact ventures.</p>
+            </div>
+            
+            <!-- Investor Card 3 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.44.17 PM.jpeg" alt="Investor 3">
+                <h3>Michael Johnson</h3>
+                <p>Michael has a background in finance and invests in sustainable business ventures.</p>
+            </div>
+            
+            <!-- Investor Card 4 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 3.03.08 PM.jpeg" alt="Investor 4">
+                <h3>Amy Lee</h3>
+                <p>Amy is a serial entrepreneur who also invests in startups within the health tech space.</p>
+            </div>
+
+            <!-- Investor Card 5 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.45.04 PM.jpeg" alt="Investor 5">
+                <h3>David Kim</h3>
+                <p>David specializes in real estate investments and has a keen eye for high-value properties.</p>
+            </div>
+
+            <!-- Investor Card 6 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.47.01 PM.jpeg" alt="Investor 6">
+                <h3>Linda O'Connor</h3>
+                <p>Linda is a strategic investor focused on early-stage technology companies.</p>
+            </div>
+
+            <!-- Investor Card 7 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.51.56 PM.jpeg" alt="Investor 7">
+                <h3>Robert White</h3>
+                <p>Robert has a strong background in corporate law and advises on investments in the tech and biotech sectors.</p>
+            </div>
+
+            <!-- Investor Card 8 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.58.47 PM.jpeg" alt="Investor 8">
+                <h3>Charlotte Miller</h3>
+                <p>Charlotte has invested in over 50 startups, primarily focusing on AI and machine learning technologies.</p>
+            </div>
+
+            <!-- Investor Card 9 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.51.48 PM.jpeg" alt="Investor 9">
+                <h3>James Brown</h3>
+                <p>James focuses on sustainable investments, with a passion for clean energy and environmental impact.</p>
+            </div>
+
+            <!-- Investor Card 10 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.58.47 PM.jpeg" alt="Investor 10">
+                <h3>Rebecca Adams</h3>
+                <p>Rebecca specializes in healthcare investments, focusing on digital health and biotechnology innovations.</p>
+            </div>
+
+            <!-- Investor Card 11 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.41.18 PM.jpeg" alt="Investor 11">
+                <h3>Victor Garcia</h3>
+                <p>Victor invests in emerging markets and is passionate about increasing financial inclusion globally.</p>
+            </div>
+
+            <!-- Investor Card 12 -->
+            <div class="investor-card">
+                <img src="Images/WhatsApp Image 2024-11-15 at 2.51.48 PM.jpeg" alt="Investor 12">
+                <h3>Olivia Johnson</h3>
+                <p>Olivia is an angel investor focusing on fintech and disruptive technologies within the finance sector.</p>
+            </div>
+
+        </div>
+    </section>
+    
+    <div id="popup" class="popup-overlay">
+        <div id="popup-content">
+            <span id="close-popup" class="close-btn">&times;</span>
+            <div class="profile-info">
+                <h2 id="name">John Doe</h2>
+                <p><strong>Date of Birth:</strong> <span id="dob">January 1, 1980</span></p>
+                <p><strong>Location:</strong> <span id="location">San Francisco, CA</span></p>
+                <p><strong>Email:</strong> <span id="email">johndoe@example.com</span></p>
+                <p><strong>Job Title:</strong> <span id="job-title">Venture Capitalist</span></p>
+                <p><strong>Company:</strong> <span id="company">ABC Ventures</span></p>
+                <p><strong>Investments:</strong> <span id="investments">Technology Startups, FinTech</span></p>
+                <p><strong>Biography:</strong> <span id="bio">John is an experienced investor focusing on early-stage tech startups. He has a passion for supporting innovative businesses and helping them grow.</span></p>
+            </div>
+
+            <!-- Profile Image Section -->
+            <div class="profile-image">
+                <img id="profile-pic" src="Images/profile_itachi.jpeg" alt="Investor Photo">
+                <!--<input type="file" id="image-upload" accept="image/*" onchange="previewImage()" />-->
+            </div>
+        </div>
+    </div>
+
+    <script src="investors.js"></script>
+  </body>
+</html>

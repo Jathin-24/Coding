@@ -1,0 +1,33 @@
+.quote-box {
+  max-width: 600px;
+  margin: 0 auto;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 2px solid #fff;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+  color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.quote-content p {
+  margin: 10px 0;
+}
+
+.btns button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btns button:hover {
+  opacity: 0.8;
+}
+
+.author {
+  font-style: italic;
+  margin-top: 10px;
+}

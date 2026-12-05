@@ -1,0 +1,15 @@
+Flask
+Flask-Cors
+Pillow
+pypdf
+reportlab
+img2pdf
+pikepdf
+python-docx
+pytesseract
+pdf2image
+python-pptx
+pdfplumber
+openpyxl
+deep-translator
+xhtml2pdf

@@ -1,0 +1,346 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  background: radial-gradient(
+    circle at top,
+    #3f5bff 0%,
+    #091229 35%,
+    #050914 100%
+  );
+  color: #eef2ff;
+}
+
+html {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+section {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.create-post-section,
+.feed-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  min-height: calc(100vh - 40px);
+}
+
+.create-post-section {
+  justify-content: center;
+}
+
+.create-post-section h1,
+.feed-section p,
+.feed-section h3 {
+  color: #f4f7ff;
+}
+
+.create-post-section h1 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  letter-spacing: -0.05em;
+  text-align: center;
+}
+
+.create-post-section form {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 90px rgba(6, 15, 44, 0.42);
+  backdrop-filter: blur(20px);
+}
+
+.create-post-section input[type="file"] {
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+}
+
+.create-post-section input[type="text"] {
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+}
+
+.create-post-section input[type="text"]::placeholder {
+  color: rgba(238, 242, 255, 0.55);
+}
+
+.create-post-section button {
+  padding: 16px 24px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #091229;
+  background: linear-gradient(135deg, #7e9dff, #42d3ff);
+  box-shadow: 0 18px 40px rgba(66, 211, 255, 0.28);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.create-post-section button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 52px rgba(66, 211, 255, 0.34);
+}
+
+.feed-section {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.feed-section > p {
+  margin: auto;
+  padding: 36px 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  max-width: 520px;
+  text-align: center;
+  color: #d7e1ff;
+  font-size: 1.1rem;
+}
+
+.feed-section .post {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 54px rgba(1, 12, 35, 0.2);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.feed-section .post:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 66px rgba(1, 12, 35, 0.28);
+}
+
+.feed-section .post img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 16 / 10;
+  background: #0b1020;
+}
+
+.feed-section .post h3 {
+  margin: 18px;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #f8fbff;
+}
+
+@media (max-width: 860px) {
+  section {
+    padding: 32px 18px;
+  }
+
+  .create-post-section,
+  .feed-section {
+    min-height: auto;
+  }
+
+  .create-post-section form,
+  .feed-section .post {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .create-post-section {
+    gap: 20px;
+  }
+
+  .create-post-section h1 {
+    font-size: 2rem;
+  }
+
+  .create-post-section form {
+    padding: 24px;
+  }
+
+  .feed-section .post h3 {
+    margin: 16px;
+    font-size: 1rem;
+  }
+}
+
+.file-input-label span {
+  display: inline-block;
+  font-weight: 600;
+}
+
+.file-input-label input {
+  display: none;
+}
+
+.form-card input[type="text"] {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(13, 22, 47, 0.9);
+  color: #eef2ff;
+}
+
+.form-card input[type="text"]::placeholder {
+  color: rgba(238, 242, 255, 0.5);
+}
+
+.primary-button {
+  border: none;
+  cursor: pointer;
+}
+
+.feed-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.post-card {
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 50px rgba(1, 12, 35, 0.18);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 38px 72px rgba(1, 12, 35, 0.22);
+}
+
+.post-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.post-content {
+  padding: 22px;
+}
+
+.post-content h3 {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #f8fbff;
+}
+
+.empty-state-card {
+  padding: 42px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.empty-state-card h3 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+}
+
+.empty-state-card p {
+  color: rgba(238, 242, 255, 0.72);
+  line-height: 1.85;
+}
+
+@media (max-width: 880px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-card {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .hero-copy h1,
+  .page-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .app-main {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,700 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+} */
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* display: flex; */
+    background-color: #f4f4f9;
+}
+
+/* Top Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: #2c3e50;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Logo Section */
+.navbar .logo img {
+    width: 40px; /* Adjust based on your logo's dimensions */
+    height: 40px;
+}
+
+/* Search Bar */
+.navbar .search-bar input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    background-color: #34495e;
+    color: white;
+    width: 400px; /* Elongated width for the search bar */
+    transition: width 0.3s ease-in-out;
+    z-index: 2;
+}
+
+/* General Styles for Notifications Dropdown */
+#notifications-dropdown {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 60px; /* Adjust as per the navbar height */
+    right: 45px; /* Right-align the dropdown */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1001;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease;
+}
+
+#notifications-dropdown.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Styling for individual notification items */
+.notification-item {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s ease;
+}
+
+.notification-item:hover {
+    background-color: #f1f1f1;
+}
+
+.notification-item h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.notification-item p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.timestamp {
+    font-size: 12px;
+    color: #999;
+    display: block;
+    margin-top: 5px;
+}
+
+/* View All Link */
+.view-all {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #3498db;
+    text-decoration: none;
+    border-top: 1px solid #ddd;
+}
+
+.view-all:hover {
+    background-color: #ecf5fd;
+    color: #2980b9;
+}
+
+/* Notification Bell Icon (Optional) */
+#notifications-link {
+    color: white;
+    /* font-size: 18px; */
+    position: relative;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Optional: Bell Icon for Notifications */
+#notifications-link::after {
+    content: "\1F514"; /* Unicode bell icon */
+    /* font-size: 22px; */
+    margin-left: 10px;
+}
+
+
+/* General Styles for Settings Dropdown */
+#settings-dropdown {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 60px; /* Adjust according to navbar height */
+    right: 10px; /* Right-aligned dropdown */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1001;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease;
+}
+
+#settings-dropdown.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Styling for individual settings items */
+.settings-item {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s ease;
+}
+
+.settings-item:hover {
+    background-color: #f4f4f9;
+}
+
+.settings-item h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.settings-item p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.timestamp {
+    font-size: 12px;
+    color: #999;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Button for managing settings */
+.manage-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #3498db;
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.manage-btn:hover {
+    background-color: #2980b9;
+}
+
+/* View All Link */
+.view-all {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #3498db;
+    text-decoration: none;
+    border-top: 1px solid #ddd;
+}
+
+.view-all:hover {
+    background-color: #ecf5fd;
+    color: #2980b9;
+}
+
+/* Settings Icon (Optional) */
+#settings-link {
+    color: white;
+    /* font-size: 18px; */
+    position: relative;
+    cursor: pointer;
+}
+
+/* Optional: Gear Icon for Settings */
+#settings-link::after {
+    content: "\2699"; /* Unicode gear icon */
+    /* font-size: 22px; */
+    margin-left: 10px;
+}
+
+
+/* When the screen width is small (responsive), shrink the search bar */
+@media screen and (max-width: 768px) {
+    .navbar .search-bar input {
+        width: 250px; /* Shrink the search bar on smaller screens */
+    }
+}
+
+/* Nav Links (My Investments, Notifications, Settings) */
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+    background-color: #34495e;
+}
+
+/* Profile Section */
+.navbar .profile-section {
+    display: flex;
+    align-items: center;
+    /* position: relative; */
+}
+
+.navbar .profile-pic img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Profile Name */
+.navbar .profile-name {
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative; /* Needed for absolute positioning of the dropdown */
+}
+
+/* Dropdown Menu */
+.navbar .profile-name .dropdown-content {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 100%; /* Position it below the profile name */
+    left: 0;
+    background-color: #34495e;
+    min-width: 160px;
+    z-index: 1;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(66, 0, 164, 0.2);
+    opacity: 0; /* Initially hidden */
+    visibility: hidden; /* Ensure dropdown is hidden initially */
+    transition: opacity 0.3s ease, visibility 0s 0.3s; /* Smooth opacity and visibility transitions */
+}
+
+/* Dropdown Links */
+.navbar .profile-name .dropdown-content a {
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Dropdown Hover Effect */
+.navbar .profile-name .dropdown-content a:hover {
+    background-color: #1abc9c;
+}
+
+/* Show Dropdown (On Hover or Click) */
+.navbar .profile-name.show .dropdown-content {
+    display: block;
+    opacity: 1; /* Fade in */
+    visibility: visible; /* Make the dropdown visible */
+    transition: opacity 0.3s ease, visibility 0s 0s; /* Smooth fade in */
+}
+
+/* To make the dropdown wait some time before hiding */
+.navbar .profile-name.hide .dropdown-content {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s 0.3s; /* Wait for the transition before hiding */
+}
+
+/* Show the dropdown when hovered */
+.navbar .profile-name .dropdown:hover .dropdown-content {
+    display: block;
+    margin: 10px;
+}
+
+/* Global Styles */
+h1, h2, h3 {
+    font-weight: 700;
+    color: #333;
+}
+
+p {
+    font-size: 1rem;
+    color: #555;
+}
+/* Heading styling */
+h1 {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+color: #FF6347;
+  }
+
+/* Color Palette */
+:root {
+    --primary-color: #FF6347; /* Tomato */
+    --secondary-color: #4CAF50; /* Green */
+    --accent-color: #1E90FF; /* Dodger Blue */
+    --light-gray: #f4f6f9;
+    --dark-gray: #333;
+    --button-hover-color: #FF4500; /* Orange Red */
+    --footer-bg: #333;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, rgba(255, 99, 71, 0.8), rgba(30, 144, 255, 0.8)), url('https://storage.googleapis.com/a1aa/image/G1K8zjU5gzZUJJeDA968uQs6N80BgPdrimcK6pAPHJwoym3JA.jpg') center center/cover no-repeat;
+    color: #fff;
+    margin-top: 64px;
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    background-position: center center; /* Ensure the image is centered */
+}
+
+
+/* .hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+} */
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary-color);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    line-height: 1.7;
+    color: #fff;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    z-index: 1;
+}
+
+.cta-btn {
+    padding: 14px 40px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.cta-btn:hover {
+    background-color: var(--primary-color); /* Tomato color */
+    transform: translateY(-3px);
+}
+
+
+.cta-btn:focus {
+    outline: none;
+    box-shadow: 0 0 5px 3px rgba(255, 99, 71, 0.6); /* More pronounced focus outline */
+}
+
+
+/* How It Works Section */
+.how-it-works {
+    background-color: #fff;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+.video-container {
+    max-width: 100%;
+    margin: 0 auto 40px;
+}
+
+.video-container iframe {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.step {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--light-gray);
+    border-left: 5px solid var(--secondary-color);
+}
+
+.step h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.step p {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    background-color: rgb(164, 219, 164); /* Green */
+    color: #fff; /* White text on hover */
+}
+
+    /* General styling for the body */
+  
+      /* Container for the investor list */
+      .investor-list-container {
+        margin-top: 50px;
+        overflow-x: hidden;
+        white-space: nowrap;
+        width: 100%;
+        height: 500px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background-color: #fff;
+        position: relative;
+      }
+  
+      /* Wrapper for the investor items to make it scrollable */
+      .scrolling-wrapper {
+        display: inline-flex;
+        gap: 20px;
+        animation: scroll 24s linear infinite;
+      }
+  
+      /* Style each investor card */
+      .investor-card {
+        display: inline-block;
+        text-align: center;
+        width: 300px;
+        height: 300px;
+        margin-right: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: rgb(238, 238, 238);
+        padding: 20px;
+      }
+  
+      /* Style for investor images */
+      .investor-card img {
+        padding-top: 10px;
+        width: 100px;
+        height: 111px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 8px;
+      }
+  
+      /* Investor name styling */
+      .investor-name {
+        font-size: 1em;
+        color: #333;
+        font-weight: bold;
+      }
+  
+      /* Investor role styling */
+      .investor-role {
+        font-size: 0.9em;
+        color: #666;
+        margin-bottom: 4px;
+      }
+  
+      /* Investor description styling */
+      .investor-description {
+        font-size: 0.8em;
+        color: #777;
+      }
+  
+      /* Keyframes for continuous scrolling */
+      @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+
+/* Testimonials Section */
+.testimonials {
+    background-color: var(--light-gray);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.testimonials h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+.testimonial {
+    background-color: #fff;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--light-gray);
+}
+
+.testimonial blockquote {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.testimonial p {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.testimonial:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    background-color: rgb(246, 186, 175); /* Tomato color */
+    color: #fff; /* White text on hover */
+}
+
+.testimonial:hover blockquote {
+    color: #fff; /* Ensure quote text is white on hover */
+}
+
+
+
+/* Footer */
+footer {
+    background-color: var(--footer-bg);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    font-size: 1rem;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    color: var(--primary-color); /* Tomato color */
+}
+
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .cta-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .step {
+        padding: 20px;
+    }
+
+    .testimonial {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .cta-btn {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .steps {
+        grid-template-columns: 1fr;
+        padding: 0 10px; /* Add padding for small screens */
+    }
+}
+

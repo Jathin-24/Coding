@@ -1,0 +1,40 @@
+body {
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f8f8f8;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+header {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  box-shadow: 0 0 15px #222;
+}
+main {
+  padding: 2rem;
+}
+a, button {
+  background-color: #a67c52;
+  color: #fff;
+  padding: 10px 20px;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  margin: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+a:hover, button:hover {
+  background-color: #8b5e3c;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  padding: 10px;
+}
+.error {
+  color: red;
+}

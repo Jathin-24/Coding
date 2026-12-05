@@ -1,0 +1,776 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* display: flex; */
+    background-color: #f4f4f9;
+}
+
+/* Top Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: #2c3e50;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Logo Section */
+.navbar .logo img {
+    width: 40px; /* Adjust based on your logo's dimensions */
+    height: 40px;
+}
+
+/* Search Bar */
+.navbar .search-bar input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    background-color: #34495e;
+    color: white;
+    width: 400px; /* Elongated width for the search bar */
+    transition: width 0.3s ease-in-out;
+}
+
+/* General Styles for Notifications Dropdown */
+#notifications-dropdown {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 60px; /* Adjust as per the navbar height */
+    right: 45px; /* Right-align the dropdown */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1001;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease;
+}
+
+#notifications-dropdown.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Styling for individual notification items */
+.notification-item {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s ease;
+}
+
+.notification-item:hover {
+    background-color: #f1f1f1;
+}
+
+.notification-item h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.notification-item p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.timestamp {
+    font-size: 12px;
+    color: #999;
+    display: block;
+    margin-top: 5px;
+}
+
+/* View All Link */
+.view-all {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #3498db;
+    text-decoration: none;
+    border-top: 1px solid #ddd;
+}
+
+.view-all:hover {
+    background-color: #ecf5fd;
+    color: #2980b9;
+}
+
+/* Notification Bell Icon (Optional) */
+#notifications-link {
+    color: white;
+    /* font-size: 18px; */
+    position: relative;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Optional: Bell Icon for Notifications */
+#notifications-link::after {
+    content: "\1F514"; /* Unicode bell icon */
+    /* font-size: 22px; */
+    margin-left: 10px;
+}
+
+
+/* General Styles for Settings Dropdown */
+#settings-dropdown {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 60px; /* Adjust according to navbar height */
+    right: 10px; /* Right-aligned dropdown */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1001;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease;
+}
+
+#settings-dropdown.show {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Styling for individual settings items */
+.settings-item {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s ease;
+}
+
+.settings-item:hover {
+    background-color: #f4f4f9;
+}
+
+.settings-item h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.settings-item p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.timestamp {
+    font-size: 12px;
+    color: #999;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Button for managing settings */
+.manage-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #3498db;
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.manage-btn:hover {
+    background-color: #2980b9;
+}
+
+/* View All Link */
+.view-all {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    color: #3498db;
+    text-decoration: none;
+    border-top: 1px solid #ddd;
+}
+
+.view-all:hover {
+    background-color: #ecf5fd;
+    color: #2980b9;
+}
+
+/* Settings Icon (Optional) */
+#settings-link {
+    color: white;
+    /* font-size: 18px; */
+    position: relative;
+    cursor: pointer;
+}
+
+/* Optional: Gear Icon for Settings */
+#settings-link::after {
+    content: "\2699"; /* Unicode gear icon */
+    /* font-size: 22px; */
+    margin-left: 10px;
+}
+
+
+/* When the screen width is small (responsive), shrink the search bar */
+@media screen and (max-width: 768px) {
+    .navbar .search-bar input {
+        width: 250px; /* Shrink the search bar on smaller screens */
+    }
+}
+
+/* Nav Links (My Investments, Notifications, Settings) */
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+    background-color: #34495e;
+}
+
+/* Profile Section */
+.navbar .profile-section {
+    display: flex;
+    align-items: center;
+    /* position: relative; */
+}
+
+.navbar .profile-pic img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+/* Profile Name */
+.navbar .profile-name {
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative; /* Needed for absolute positioning of the dropdown */
+}
+
+/* Dropdown Menu */
+.navbar .profile-name .dropdown-content {
+    display: none; /* Initially hidden */
+    position: absolute;
+    top: 100%; /* Position it below the profile name */
+    left: 0;
+    background-color: #34495e;
+    min-width: 160px;
+    z-index: 1;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(66, 0, 164, 0.2);
+    opacity: 0; /* Initially hidden */
+    visibility: hidden; /* Ensure dropdown is hidden initially */
+    transition: opacity 0.3s ease, visibility 0s 0.3s; /* Smooth opacity and visibility transitions */
+}
+
+/* Dropdown Links */
+.navbar .profile-name .dropdown-content a {
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Dropdown Hover Effect */
+.navbar .profile-name .dropdown-content a:hover {
+    background-color: #1abc9c;
+}
+
+/* Show Dropdown (On Hover or Click) */
+.navbar .profile-name.show .dropdown-content {
+    display: block;
+    opacity: 1; /* Fade in */
+    visibility: visible; /* Make the dropdown visible */
+    transition: opacity 0.3s ease, visibility 0s 0s; /* Smooth fade in */
+}
+
+/* To make the dropdown wait some time before hiding */
+.navbar .profile-name.hide .dropdown-content {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s 0.3s; /* Wait for the transition before hiding */
+}
+
+/* Show the dropdown when hovered */
+.navbar .profile-name .dropdown:hover .dropdown-content {
+    display: block;
+    margin: 10px;
+}
+
+/* Main Feed Area */
+.main-feed {
+    margin-top: 80px; /* Space for navbar */
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    max-width: 1200px; /* Max width to limit the width of the feed */
+    width: 100%;
+}
+
+/* Post Card Styles */
+.post-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.post-card h2 {
+    margin-top: 0;
+}
+
+/* Hover Effect for Post Cards */
+.post-card:hover {
+    transform: translateY(-5px);
+    transform: translateX(10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* CTA Button */
+.cta-btn {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.like {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.like:hover{
+    background-color: #2980b9;
+}
+
+.cta-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    overflow: auto;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    /* background-color: violet; */
+}
+
+.modal.show {
+    display: block;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    margin: 10% auto;
+    width: 80%;
+    border-radius: 5px;
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+    .navbar .search-bar input {
+        width: 250px; /* Shrink the search bar on smaller screens */
+    }
+    
+    .navbar .nav-links a {
+        font-size: 12px; /* Adjust nav link size */
+    }
+    
+    .main-feed {
+        padding: 15px; /* Adjust feed padding for mobile */
+    }
+
+    .post-card, .creative-card {
+        margin-bottom: 15px; /* Reduce margin on mobile */
+    }
+}
+
+/* Post Card Styles with Image */
+.post-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Ensure no content overflows */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Image Section */
+.post-card .image-background img {
+    width: 100%; /* Full width of the container */
+    height: 200px; /* Set a fixed height */
+    object-fit: cover; /* Ensure the image covers the area without distorting */
+    border-radius: 5px;
+    margin-bottom: 15px; /* Space between the image and text */
+}
+
+/* Title */
+.post-card h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+/* Description and Status */
+.post-card p {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin: 5px 0;
+}
+
+/* CTA Button */
+.cta-btn {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Hover Effect for Post Cards */
+.post-card:hover {
+    transform: translateY(-5px);
+    transform: translateX(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Creative Card Styles */
+.creative-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Tagline Section */
+.creative-card .tagline {
+    background-color: #f39c12;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.creative-card .tagline-text {
+    font-weight: bold;
+}
+
+/* Quote Box */
+.creative-card .quote-box {
+    border-left: 5px solid #3498db;
+    padding-left: 15px;
+    font-style: italic;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+}
+
+/* Highlight Box for Special Mentions */
+.creative-card .highlight-box {
+    background-color: #ecf0f1;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* Buttons for Creative Cards */
+.creative-card .cta-btn.primary-btn {
+    background-color: #3498db;
+}
+
+.creative-card .cta-btn.primary-btn:hover {
+    background-color: #2980b9;
+}
+
+.creative-card .cta-btn.secondary-btn {
+    background-color: #e67e22;
+}
+
+.creative-card .cta-btn.secondary-btn:hover {
+    background-color: #d35400;
+}
+
+.creative-card .cta-btn {
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover Effects for Creative Cards */
+.creative-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Profile Modal Styles */
+/* .modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); semi-transparent background
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 8px;
+}
+
+.close {
+  color: red;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close-profile:hover,
+.close-profile:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+*/
+#profile-modal .modal-content {
+  transition: transform 0.3s ease-in-out;
+} 
+
+
+/* Popup overlay
+.popup-overlay {
+    display: none; Initially hidden
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); Semi-transparent background
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+Popup content box
+#popup-content {
+    background-color: white;
+    padding: 40px;
+    margin: 10% auto;
+    width: 80%;
+    border-radius: 5px;
+    position: relative;
+}
+
+Close button
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    color: black;
+}
+
+Close button hover effect
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+} */
+
+
+
+/* Popup overlay */
+.popup-overlay {
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup content box */
+#popup-content {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    width: 80%; /* 70% width for a more spacious look */
+    max-width: 1000px; /* Limit maximum width for large screens */
+    display: flex; /* Use flexbox for layout */
+    flex-direction: row; /* Row direction: Image on the right */
+    align-items: center; /* Center content vertically */
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for 3D effect */
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    color: black;
+}
+
+/* Close button hover effect */
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Profile container (flexbox layout) */
+.profile-container {
+    display: flex;
+    flex-direction: row; /* Image on the right, content on the left */
+    width: 100%;
+}
+
+/* Profile image container */
+.profile-image {
+    margin-left: 30px; /* Space between content and image */
+    text-align: center;
+    flex-shrink: 0; /* Prevent the image section from shrinking */
+    display: flex;
+    justify-content: center; /* Center the image horizontally */
+    align-items: center; /* Center the image vertically */
+    flex-basis: 200px; /* Set a fixed width for the image container */
+}
+
+/* Profile image style */
+.profile-image img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid #ddd; /* Border around the image */
+}
+
+/* File input for image upload */
+#image-upload {
+    margin-top: 10px;
+    font-size: 14px;
+    padding: 5px;
+}
+
+/* Profile information text */
+.profile-info {
+    width: 100%; /* Take up the remaining space */
+    padding-right: 30px; /* Space between the text and the image */
+}
+
+.profile-info h2 {
+    text-align: left;
+    font-size: 26px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.profile-info p {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+/* Adding space and styling for different info items */
+.profile-info p strong {
+    font-weight: bold;
+    color: #333;
+}
+
+

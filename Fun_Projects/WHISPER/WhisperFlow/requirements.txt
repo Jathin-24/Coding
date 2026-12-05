@@ -1,0 +1,6 @@
+sounddevice==0.4.6
+numpy==1.24.3
+pynput==1.7.6
+pystray==0.19.5
+pillow==10.1.0
+pyinstaller==6.3.0

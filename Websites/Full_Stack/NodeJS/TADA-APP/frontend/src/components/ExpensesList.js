@@ -1,0 +1,3 @@
+<ul>
+    {expenses.}
+</ul>

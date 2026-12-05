@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocTools — Your Local iLovePDF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #1a1a24;
+      --surface3: #22222f;
+      --border: #2a2a3a;
+      --accent: #ff4f6d;
+      --accent2: #7c6cff;
+      --accent3: #00d4aa;
+      --text: #f0f0f8;
+      --text-dim: #8888aa;
+      --text-muted: #555570;
+      --success: #00d4aa;
+      --warning: #ffb347;
+      --radius: 12px;
+      --radius-lg: 20px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── LAYOUT ─── */
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 40px;
+      min-height: 100vh;
+    }
+
+    /* ─── LOGO ─── */
+    .logo {
+      padding: 24px 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      background: linear-gradient(135deg, #fff 0%, var(--text-dim) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      padding: 16px 12px;
+      flex: 1;
+    }
+
+    .nav-section {
+      margin-bottom: 24px;
+    }
+
+    .nav-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(255, 79, 109, 0.15), rgba(124, 108, 255, 0.1));
+      color: var(--text);
+      border: 1px solid rgba(255, 79, 109, 0.2);
+    }
+
+    .nav-item .icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ─── PANEL ─── */
+    .panel {
+      display: none;
+      max-width: 760px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      margin-bottom: 32px;
+    }
+
+    .panel-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ─── DROP ZONE ─── */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--surface2);
+      position: relative;
+    }
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+      border-color: var(--accent);
+      background: rgba(255, 79, 109, 0.05);
+    }
+
+    .dropzone input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .dropzone-text {
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    .dropzone-text strong {
+      color: var(--accent);
+    }
+
+    .file-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .file-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface3);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .file-chip .fname {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-chip .fsize {
+      color: var(--text-muted);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .file-chip .remove {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .file-chip .remove:hover {
+      color: var(--accent);
+    }
+
+    /* ─── FORM CONTROLS ─── */
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: flex-end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.flex-1 {
+      flex: 1;
+      min-width: 100px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 500;
+      letter-spacing: 0.4px;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=password],
+    select,
+    textarea {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 9px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent2);
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--surface3);
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: white;
+      top: 3px;
+      left: 3px;
+      transition: left 0.2s;
+    }
+
+    .toggle input:checked+.toggle-track {
+      background: var(--accent2);
+    }
+
+    .toggle input:checked+.toggle-track::after {
+      left: 21px;
+    }
+
+    /* ─── RANGE ─── */
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type=range] {
+      flex: 1;
+      height: 4px;
+      -webkit-appearance: none;
+      background: var(--surface3);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 79, 109, 0.5);
+    }
+
+    .range-val {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      min-width: 32px;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e03050);
+      color: white;
+      box-shadow: 0 4px 16px rgba(255, 79, 109, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 79, 109, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface3);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--success), #00b894);
+      color: #001a14;
+    }
+
+    .btn-success:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    /* ─── RESULT BOX ─── */
+    .result {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid;
+      display: none;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result.success {
+      background: rgba(0, 212, 170, 0.08);
+      border-color: rgba(0, 212, 170, 0.3);
+    }
+
+    .result.error {
+      background: rgba(255, 79, 109, 0.08);
+      border-color: rgba(255, 79, 109, 0.3);
+    }
+
+    .result-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result.success .result-title {
+      color: var(--success);
+    }
+
+    .result.error .result-title {
+      color: var(--accent);
+    }
+
+    .result-body {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    .result-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── STATS ROW ─── */
+    .stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--surface3);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .stat-val.green {
+      color: var(--success);
+    }
+
+    .stat-val.red {
+      color: var(--accent);
+    }
+
+    /* ─── HOME GRID ─── */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .tool-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(255, 79, 109, 0.15);
+    }
+
+    .tool-card-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .tool-card-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .tool-card-desc {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .badge-pdf {
+      background: rgba(255, 79, 109, 0.15);
+      color: var(--accent);
+    }
+
+    .badge-img {
+      background: rgba(124, 108, 255, 0.15);
+      color: var(--accent2);
+    }
+
+    /* ─── SPINNER ─── */
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .spinner.show {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ─── PROGRESS ─── */
+    .progress-bar {
+      height: 3px;
+      background: var(--surface3);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .progress-bar.show {
+      display: block;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.3s;
+      animation: indeterminate 1.5s infinite;
+    }
+
+    @keyframes indeterminate {
+      0% {
+        margin-left: -100%;
+        width: 60%;
+      }
+
+      100% {
+        margin-left: 110%;
+        width: 60%;
+      }
+    }
+
+    /* ─── TABS ─── */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .tab:hover {
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    .tab.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface3);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .app {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- ─── SIDEBAR ─── -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">DocTools</span>
+      </div>
+      <nav class="nav">
+        <div class="nav-section">
+          <div class="nav-label">Home</div>
+          <button class="nav-item active" onclick="showPanel('home')">
+            <span class="icon">🏠</span> All Tools
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Images</div>
+          <button class="nav-item" onclick="showPanel('img-resize')">
+            <span class="icon">⤡</span> Resize Image
+          </button>
+          <button class="nav-item" onclick="showPanel('img-compress')">
+            <span class="icon">🗜</span> Compress Image
+          </button>
+          <button class="nav-item" onclick="showPanel('img-convert')">
+            <span class="icon">🔄</span> Convert Format
+          </button>
+          <button class="nav-item" onclick="showPanel('img-crop')">
+            <span class="icon">✂️</span> Crop Image
+          </button>
+          <button class="nav-item" onclick="showPanel('img-rotate')">
+            <span class="icon">↻</span> Rotate / Flip
+          </button>
+          <button class="nav-item" onclick="showPanel('img-to-pdf')">
+            <span class="icon">📄</span> Image → PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('img-batch')">
+            <span class="icon">⚡</span> Batch Resize
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">PDF</div>
+          <button class="nav-item" onclick="showPanel('pdf-merge')">
+            <span class="icon">🔗</span> Merge PDFs
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-split')">
+            <span class="icon">✂️</span> Split PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-organize')">
+            <span class="icon">🧩</span> Organize PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-compress')">
+            <span class="icon">🗜</span> Compress PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-rotate')">
+            <span class="icon">↻</span> Rotate Pages
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-extract')">
+            <span class="icon">📑</span> Extract Pages
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-watermark')">
+            <span class="icon">💧</span> Watermark
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-pagenums')">
+            <span class="icon">#</span> Page Numbers
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-protect')">
+            <span class="icon">🔒</span> Protect PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-unlock')">
+            <span class="icon">🔓</span> Unlock PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-info')">
+            <span class="icon">ℹ️</span> PDF Info
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-word-to-pdf')">
+            <span class="icon">📄</span> Word → PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-pptx-to-pdf')">
+            <span class="icon">📽️</span> PowerPoint → PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-excel-to-pdf')">
+            <span class="icon">📊</span> Excel → PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-html-to-pdf')">
+            <span class="icon">🌐</span> HTML → PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-pdfa')">
+            <span class="icon">🧾</span> PDF/A
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-repair')">
+            <span class="icon">🔧</span> Repair PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-compare')">
+            <span class="icon">⚖️</span> Compare PDFs
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-redact')">
+            <span class="icon">🛑</span> Redact PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-forms')">
+            <span class="icon">📝</span> PDF Forms
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-translate')">
+            <span class="icon">🔤</span> Translate PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-sign')">
+            <span class="icon">✍️</span> Sign PDF
+          </button>
+          <button class="nav-item" onclick="showPanel('pdf-scan')">
+            <span class="icon">🖨️</span> Scan to PDF
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ─── MAIN ─── -->
+    <main class="main">
+
+      <!-- HOME -->
+      <div id="panel-home" class="panel active">
+        <div class="panel-header">
+          <div class="panel-title">⚡ DocTools</div>
+          <div class="panel-sub">Your local, private, fully-offline document & image toolkit</div>
+        </div>
+        <div class="tool-grid">
+          <div class="tool-card" onclick="showPanel('img-resize')">
+            <span class="tool-card-icon">⤡</span>
+            <div class="tool-card-name">Resize Image <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">Resize to exact px, %, or maintain ratio</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('img-compress')">
+            <span class="tool-card-icon">🗜</span>
+            <div class="tool-card-name">Compress Image <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">Reduce file size while keeping quality</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('img-convert')">
+            <span class="tool-card-icon">🔄</span>
+            <div class="tool-card-name">Convert Format <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">JPG, PNG, WebP, BMP, GIF, TIFF, ICO</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('img-crop')">
+            <span class="tool-card-icon">✂️</span>
+            <div class="tool-card-name">Crop Image <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">Crop to specific region or dimensions</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('img-rotate')">
+            <span class="tool-card-icon">↻</span>
+            <div class="tool-card-name">Rotate / Flip <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">Rotate any angle, flip horizontal/vertical</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('img-to-pdf')">
+            <span class="tool-card-icon">📄</span>
+            <div class="tool-card-name">Image → PDF <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">Combine multiple images into one PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('img-batch')">
+            <span class="tool-card-icon">⚡</span>
+            <div class="tool-card-name">Batch Resize <span class="badge badge-img">IMG</span></div>
+            <div class="tool-card-desc">Resize multiple images at once</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-merge')">
+            <span class="tool-card-icon">🔗</span>
+            <div class="tool-card-name">Merge PDFs <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Combine multiple PDFs into one</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-split')">
+            <span class="tool-card-icon">✂️</span>
+            <div class="tool-card-name">Split PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Split into individual pages or ranges</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-organize')">
+            <span class="tool-card-icon">🧩</span>
+            <div class="tool-card-name">Organize PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Reorder and remove pages with a custom sequence</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-compress')">
+            <span class="tool-card-icon">🗜</span>
+            <div class="tool-card-name">Compress PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Reduce PDF file size significantly</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-to-jpg')">
+            <span class="tool-card-icon">🖼️</span>
+            <div class="tool-card-name">PDF → JPG <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Extract images or render pages as JPG</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-to-word')">
+            <span class="tool-card-icon">📄</span>
+            <div class="tool-card-name">PDF → Word <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Extract text into a DOCX file</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-ocr')">
+            <span class="tool-card-icon">🔎</span>
+            <div class="tool-card-name">OCR PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Run OCR on scanned PDFs (requires tesseract)</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-rotate')">
+            <span class="tool-card-icon">↻</span>
+            <div class="tool-card-name">Rotate Pages <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Rotate specific or all PDF pages</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-extract')">
+            <span class="tool-card-icon">📑</span>
+            <div class="tool-card-name">Extract Pages <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Pull out specific pages into a new PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-watermark')">
+            <span class="tool-card-icon">💧</span>
+            <div class="tool-card-name">Watermark <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Add custom text watermark to pages</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-pagenums')">
+            <span class="tool-card-icon">#</span>
+            <div class="tool-card-name">Page Numbers <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Add page numbers to any PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-protect')">
+            <span class="tool-card-icon">🔒</span>
+            <div class="tool-card-name">Protect PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Encrypt with password protection</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-unlock')">
+            <span class="tool-card-icon">🔓</span>
+            <div class="tool-card-name">Unlock PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Remove password from PDF files</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-info')">
+            <span class="tool-card-icon">ℹ️</span>
+            <div class="tool-card-name">PDF Info <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Inspect metadata, pages, file size</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-to-pptx')">
+            <span class="tool-card-icon">📽️</span>
+            <div class="tool-card-name">PDF → PowerPoint <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Create PPTX with one slide per page</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-to-excel')">
+            <span class="tool-card-icon">📊</span>
+            <div class="tool-card-name">PDF → Excel <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Extract tables into an XLSX workbook</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-word-to-pdf')">
+            <span class="tool-card-icon">📄</span>
+            <div class="tool-card-name">Word → PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Convert DOCX files to PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-pptx-to-pdf')">
+            <span class="tool-card-icon">🎞️</span>
+            <div class="tool-card-name">PowerPoint → PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Convert PPTX files to PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-excel-to-pdf')">
+            <span class="tool-card-icon">📈</span>
+            <div class="tool-card-name">Excel → PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Convert XLSX files to PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-html-to-pdf')">
+            <span class="tool-card-icon">🌐</span>
+            <div class="tool-card-name">HTML → PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Render HTML directly to PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-scan')">
+            <span class="tool-card-icon">🖨️</span>
+            <div class="tool-card-name">Scan to PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Turn images into a single scanned PDF</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-pdfa')">
+            <span class="tool-card-icon">🧾</span>
+            <div class="tool-card-name">PDF/A <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Create archival PDF/A output</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-repair')">
+            <span class="tool-card-icon">🔧</span>
+            <div class="tool-card-name">Repair PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Fix corrupted or damaged PDFs</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-compare')">
+            <span class="tool-card-icon">⚖️</span>
+            <div class="tool-card-name">Compare PDFs <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Compare text between two PDFs</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-redact')">
+            <span class="tool-card-icon">🛑</span>
+            <div class="tool-card-name">Redact PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Black out sensitive text and areas</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-forms')">
+            <span class="tool-card-icon">📝</span>
+            <div class="tool-card-name">PDF Forms <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Extract or fill form fields</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-translate')">
+            <span class="tool-card-icon">🔤</span>
+            <div class="tool-card-name">Translate PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Translate text inside PDFs</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-sign')">
+            <span class="tool-card-icon">✍️</span>
+            <div class="tool-card-name">Sign PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Add a visual signature to PDF pages</div>
+          </div>
+          <div class="tool-card" onclick="showPanel('pdf-summarize')">
+            <span class="tool-card-icon">✂️</span>
+            <div class="tool-card-name">Summarize PDF <span class="badge badge-pdf">PDF</span></div>
+            <div class="tool-card-desc">Extract and summarize PDF text locally</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGE RESIZE -->
+      <div id="panel-img-resize" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⤡ Resize Image</div>
+          <div class="panel-sub">Change image dimensions to exact pixels or percentage</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Image</div>
+          <div class="dropzone" id="dz-resize" onclick="document.getElementById('f-resize').click()">
+            <input type="file" id="f-resize" accept="image/*" multiple onchange="setFiles(this,'fl-resize')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop images here or <strong>click to browse</strong></div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:4px">JPG, PNG, WebP, BMP supported. Select one
+              or more files.</div>
+          </div>
+          <div class="file-list" id="fl-resize"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Unit</label>
+              <select id="resize-unit" onchange="toggleResizeUnit()">
+                <option value="px">Pixels (px)</option>
+                <option value="percent">Percentage (%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label id="resize-w-label">Width (px)</label>
+              <input type="number" id="resize-w" placeholder="e.g. 1920" min="1">
+            </div>
+            <div class="form-group flex-1">
+              <label id="resize-h-label">Height (px)</label>
+              <input type="number" id="resize-h" placeholder="e.g. 1080" min="1">
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="resize-ratio" checked>
+              <span class="toggle-track"></span></label>
+            <span style="font-size:13px;color:var(--text-dim)">Maintain aspect ratio</span>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="resize-zip">
+              <span class="toggle-track"></span></label>
+            <span style="font-size:13px;color:var(--text-dim)">Package results into ZIP when multiple files are
+              selected</span>
+          </div>
+          <button class="btn btn-primary" onclick="doResize()">
+            <span class="spinner" id="sp-resize"></span> Resize Image
+          </button>
+        </div>
+        <div class="result" id="res-resize"></div>
+      </div>
+
+      <!-- IMAGE COMPRESS -->
+      <div id="panel-img-compress" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🗜 Compress Image</div>
+          <div class="panel-sub">Reduce image file size while preserving quality</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Image</div>
+          <div class="dropzone" onclick="document.getElementById('f-compress').click()">
+            <input type="file" id="f-compress" accept="image/*" multiple onchange="setFiles(this,'fl-compress')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop images or <strong>click to browse</strong></div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:4px">Select one or more images for
+              compression.</div>
+          </div>
+          <div class="file-list" id="fl-compress"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Quality</label>
+            <div class="range-wrap">
+              <input type="range" id="compress-q" min="1" max="100" value="75"
+                oninput="document.getElementById('compress-qv').textContent=this.value+'%'">
+              <span class="range-val" id="compress-qv">75%</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Output Format</label>
+              <select id="compress-fmt">
+                <option value="same">Same as input</option>
+                <option value="jpg">JPEG (best compression)</option>
+                <option value="png">PNG (lossless)</option>
+                <option value="webp">WebP (modern, smallest)</option>
+              </select>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="compress-zip">
+              <span class="toggle-track"></span></label>
+            <span style="font-size:13px;color:var(--text-dim)">Package results into ZIP when multiple files are
+              selected</span>
+          </div>
+          <button class="btn btn-primary" onclick="doCompress()">
+            <span class="spinner" id="sp-compress"></span> Compress Image
+          </button>
+        </div>
+        <div class="result" id="res-compress"></div>
+      </div>
+
+      <!-- IMAGE CONVERT -->
+      <div id="panel-img-convert" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔄 Convert Image Format</div>
+          <div class="panel-sub">Convert between JPG, PNG, WebP, BMP, GIF, TIFF, ICO</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Image</div>
+          <div class="dropzone" onclick="document.getElementById('f-imgconv').click()">
+            <input type="file" id="f-imgconv" accept="image/*" multiple onchange="setFiles(this,'fl-imgconv')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop images or <strong>click to browse</strong></div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:4px">Select one or more images to convert.
+            </div>
+          </div>
+          <div class="file-list" id="fl-imgconv"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Convert To</label>
+              <select id="imgconv-fmt">
+                <option value="jpg">JPEG (.jpg)</option>
+                <option value="png">PNG (.png)</option>
+                <option value="webp">WebP (.webp)</option>
+                <option value="bmp">BMP (.bmp)</option>
+                <option value="gif">GIF (.gif)</option>
+                <option value="tiff">TIFF (.tiff)</option>
+                <option value="ico">ICO (.ico)</option>
+              </select>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="imgconv-zip">
+              <span class="toggle-track"></span></label>
+            <span style="font-size:13px;color:var(--text-dim)">Package results into ZIP when multiple files are
+              selected</span>
+          </div>
+          <button class="btn btn-primary" onclick="doImgConvert()">
+            <span class="spinner" id="sp-imgconv"></span> Convert Image
+          </button>
+        </div>
+        <div class="result" id="res-imgconv"></div>
+      </div>
+
+      <!-- IMAGE CROP -->
+      <div id="panel-img-crop" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">✂️ Crop Image</div>
+          <div class="panel-sub">Crop to a specific region using pixel coordinates</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Image</div>
+          <div class="dropzone" onclick="document.getElementById('f-crop').click()">
+            <input type="file" id="f-crop" accept="image/*"
+              onchange="setFile(this,'dz-crop','fl-crop'); previewForCrop(this)">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop image or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-crop"></div>
+          <div id="crop-preview-wrap" style="display:none;margin-top:12px">
+            <img id="crop-preview" style="max-width:100%;border-radius:8px;opacity:0.8">
+            <div style="font-size:12px;color:var(--text-muted);margin-top:6px" id="crop-img-dims"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Crop Region</div>
+          <div class="form-row">
+            <div class="form-group flex-1"><label>X (left offset)</label><input type="number" id="crop-x" value="0"
+                min="0"></div>
+            <div class="form-group flex-1"><label>Y (top offset)</label><input type="number" id="crop-y" value="0"
+                min="0"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1"><label>Width (0 = to edge)</label><input type="number" id="crop-w" value="0"
+                min="0"></div>
+            <div class="form-group flex-1"><label>Height (0 = to edge)</label><input type="number" id="crop-h" value="0"
+                min="0"></div>
+          </div>
+          <button class="btn btn-primary" onclick="doCrop()">
+            <span class="spinner" id="sp-crop"></span> Crop Image
+          </button>
+        </div>
+        <div class="result" id="res-crop"></div>
+      </div>
+
+      <!-- IMAGE ROTATE -->
+      <div id="panel-img-rotate" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">↻ Rotate / Flip Image</div>
+          <div class="panel-sub">Rotate by any angle or flip horizontally/vertically</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Image</div>
+          <div class="dropzone" onclick="document.getElementById('f-rotate').click()">
+            <input type="file" id="f-rotate" accept="image/*" onchange="setFile(this,'dz-rotate','fl-rotate')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop image or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-rotate"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Rotation Angle</label>
+              <select id="rotate-angle">
+                <option value="0">No rotation</option>
+                <option value="90" selected>90° clockwise</option>
+                <option value="180">180°</option>
+                <option value="270">270° clockwise</option>
+                <option value="custom">Custom angle</option>
+              </select>
+            </div>
+            <div class="form-group flex-1" id="rotate-custom-wrap" style="display:none">
+              <label>Custom Angle</label>
+              <input type="number" id="rotate-custom" value="45" min="-360" max="360">
+            </div>
+            <div class="form-group flex-1">
+              <label>Flip</label>
+              <select id="rotate-flip">
+                <option value="none">No flip</option>
+                <option value="horizontal">Horizontal</option>
+                <option value="vertical">Vertical</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="doRotate()">
+            <span class="spinner" id="sp-rotate"></span> Apply
+          </button>
+        </div>
+        <div class="result" id="res-rotate"></div>
+      </div>
+
+      <!-- IMAGE TO PDF -->
+      <div id="panel-img-to-pdf" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📄 Images → PDF</div>
+          <div class="panel-sub">Combine multiple images into a single PDF document</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Images</div>
+          <div class="dropzone" onclick="document.getElementById('f-imgtopdf').click()">
+            <input type="file" id="f-imgtopdf" accept="image/*" multiple onchange="setFiles(this,'fl-imgtopdf')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop multiple images or <strong>click to browse</strong></div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:4px">Images will appear in PDF in order
+              selected</div>
+          </div>
+          <div class="file-list" id="fl-imgtopdf"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doImgToPdf()">
+            <span class="spinner" id="sp-imgtopdf"></span> Create PDF
+          </button>
+        </div>
+        <div class="result" id="res-imgtopdf"></div>
+      </div>
+
+      <!-- BATCH RESIZE -->
+      <div id="panel-img-batch" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⚡ Batch Image Resize</div>
+          <div class="panel-sub">Resize multiple images at once to the same size</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Images</div>
+          <div class="dropzone" onclick="document.getElementById('f-batch').click()">
+            <input type="file" id="f-batch" accept="image/*" multiple onchange="setFiles(this,'fl-batch')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop multiple images or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-batch"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1"><label>Width (px)</label><input type="number" id="batch-w"
+                placeholder="Width" min="1"></div>
+            <div class="form-group flex-1"><label>Height (px)</label><input type="number" id="batch-h"
+                placeholder="Height" min="1"></div>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle"><input type="checkbox" id="batch-ratio" checked>
+              <span class="toggle-track"></span></label>
+            <span style="font-size:13px;color:var(--text-dim)">Maintain aspect ratio</span>
+          </div>
+          <button class="btn btn-primary" onclick="doBatchResize()">
+            <span class="spinner" id="sp-batch"></span> Resize All Images
+          </button>
+        </div>
+        <div class="result" id="res-batch"></div>
+      </div>
+
+      <!-- PDF MERGE -->
+      <div id="panel-pdf-merge" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔗 Merge PDFs</div>
+          <div class="panel-sub">Combine multiple PDF files into one document</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDFs (select 2 or more)</div>
+          <div class="dropzone" onclick="document.getElementById('f-merge').click()">
+            <input type="file" id="f-merge" accept=".pdf" multiple onchange="setFiles(this,'fl-merge')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF files or <strong>click to browse</strong></div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:4px">Files will be merged in the order you
+              select them</div>
+          </div>
+          <div class="file-list" id="fl-merge"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfMerge()">
+            <span class="spinner" id="sp-merge"></span> Merge PDFs
+          </button>
+        </div>
+        <div class="result" id="res-merge"></div>
+      </div>
+
+      <!-- PDF SPLIT -->
+      <div id="panel-pdf-split" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">✂️ Split PDF</div>
+          <div class="panel-sub">Split a PDF into individual pages, page ranges, or equal parts</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-split').click()">
+            <input type="file" id="f-split" accept=".pdf" onchange="setFile(this,'dz-split','fl-split')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-split"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Split Mode</div>
+          <div class="tabs">
+            <div class="tab active" onclick="switchTab(this,'split-tab')">All Pages</div>
+            <div class="tab" onclick="switchTab(this,'split-tab')">Page Ranges</div>
+            <div class="tab" onclick="switchTab(this,'split-tab')">Every N Pages</div>
+          </div>
+          <div id="split-tab-0" class="tab-panel active">
+            <p style="color:var(--text-dim);font-size:13px">Each page will be saved as a separate PDF file, zipped
+              together.</p>
+          </div>
+          <div id="split-tab-1" class="tab-panel">
+            <div class="form-group">
+              <label>Page ranges (e.g. 1-3, 5, 7-10)</label>
+              <input type="text" id="split-ranges" placeholder="1-3, 5, 7-10">
+            </div>
+          </div>
+          <div id="split-tab-2" class="tab-panel">
+            <div class="form-group">
+              <label>Every N pages</label>
+              <input type="number" id="split-n" value="1" min="1">
+            </div>
+          </div>
+          <br>
+          <button class="btn btn-primary" onclick="doPdfSplit()">
+            <span class="spinner" id="sp-split"></span> Split PDF
+          </button>
+        </div>
+        <div class="result" id="res-split"></div>
+      </div>
+
+      <!-- PDF ORGANIZE -->
+      <div id="panel-pdf-organize" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🧩 Organize PDF</div>
+          <div class="panel-sub">Reorder, remove, or duplicate pages by entering a page sequence.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-organize').click()">
+            <input type="file" id="f-organize" accept=".pdf" onchange="setFile(this,'dz-organize','fl-organize')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-organize"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Page Order</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Page sequence (e.g. 3,1,4-5,2)</label>
+            <input type="text" id="organize-pages" placeholder="Enter page numbers in the order you want">
+          </div>
+          <button class="btn btn-primary" onclick="doPdfOrganize()">
+            <span class="spinner" id="sp-organize"></span> Organize PDF
+          </button>
+        </div>
+        <div class="result" id="res-organize"></div>
+      </div>
+
+      <!-- PDF → JPG / TO WORD / OCR PANELS -->
+      <div id="panel-pdf-to-jpg" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🖼️ PDF → JPG</div>
+          <div class="panel-sub">Extract embedded images or render pages as JPG images.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdftojpg').click()">
+            <input type="file" id="f-pdftojpg" accept=".pdf" onchange="setFile(this,'dz-pdftojpg','fl-pdftojpg')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdftojpg"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfToJpg()">
+            <span class="spinner" id="sp-pdftojpg"></span> Convert to JPG
+          </button>
+        </div>
+        <div class="result" id="res-pdftojpg"></div>
+      </div>
+
+      <div id="panel-pdf-to-word" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📄 PDF → Word</div>
+          <div class="panel-sub">Extract text and save as a DOCX file (best-effort).</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdftoword').click()">
+            <input type="file" id="f-pdftoword" accept=".pdf" onchange="setFile(this,'dz-pdftoword','fl-pdftoword')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdftoword"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfToWord()">
+            <span class="spinner" id="sp-pdftoword"></span> Convert to DOCX
+          </button>
+        </div>
+        <div class="result" id="res-pdftoword"></div>
+      </div>
+
+      <div id="panel-pdf-ocr" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔎 OCR PDF</div>
+          <div class="panel-sub">Run OCR on scanned PDFs (requires Tesseract).</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdfocr').click()">
+            <input type="file" id="f-pdfocr" accept=".pdf" onchange="setFile(this,'dz-pdfocr','fl-pdfocr')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdfocr"></div>
+        </div>
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group flex-1"><label>Language (Tesseract)</label><input type="text" id="ocr-lang"
+                value="eng" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfOcr()">
+            <span class="spinner" id="sp-pdfocr"></span> Run OCR
+          </button>
+        </div>
+        <div class="result" id="res-pdfocr"></div>
+      </div>
+      <div id="panel-pdf-to-pptx" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📽️ PDF → PowerPoint</div>
+          <div class="panel-sub">Create a PPTX file with one slide per PDF page (image-based).</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdftopptx').click()">
+            <input type="file" id="f-pdftopptx" accept=".pdf" onchange="setFile(this,'dz-pdftopptx','fl-pdftopptx')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdftopptx"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfToPptx()">
+            <span class="spinner" id="sp-pdftopptx"></span> Convert to PPTX
+          </button>
+        </div>
+        <div class="result" id="res-pdftopptx"></div>
+      </div>
+
+      <div id="panel-pdf-to-excel" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📊 PDF → Excel</div>
+          <div class="panel-sub">Extract tables from PDF pages into an XLSX workbook.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdftoxlsx').click()">
+            <input type="file" id="f-pdftoxlsx" accept=".pdf" onchange="setFile(this,'dz-pdftoxlsx','fl-pdftoxlsx')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdftoxlsx"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfToExcel()">
+            <span class="spinner" id="sp-pdftoxlsx"></span> Extract to XLSX
+          </button>
+        </div>
+        <div class="result" id="res-pdftoxlsx"></div>
+      </div>
+
+      <div id="panel-pdf-summarize" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">✂️ Summarize PDF</div>
+          <div class="panel-sub">Extract text and produce a short summary locally.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdfsumm').click()">
+            <input type="file" id="f-pdfsumm" accept=".pdf" onchange="setFile(this,'dz-pdfsumm','fl-pdfsumm')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdfsumm"></div>
+        </div>
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group flex-1"><label>Max sentences</label><input type="number" id="summ-max" value="5"
+                min="1" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfSummarize()">
+            <span class="spinner" id="sp-pdfsumm"></span> Summarize
+          </button>
+        </div>
+        <div class="result" id="res-pdfsumm"></div>
+      </div>
+
+      <div id="panel-pdf-word-to-pdf" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📄 Word → PDF</div>
+          <div class="panel-sub">Convert DOCX files to PDF using LibreOffice if installed.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload DOCX</div>
+          <div class="dropzone" onclick="document.getElementById('f-wordtopdf').click()">
+            <input type="file" id="f-wordtopdf" accept=".docx,.doc"
+              onchange="setFile(this,'dz-wordtopdf','fl-wordtopdf')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop Word document or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-wordtopdf"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doWordToPdf()">
+            <span class="spinner" id="sp-wordtopdf"></span> Convert to PDF
+          </button>
+        </div>
+        <div class="result" id="res-wordtopdf"></div>
+      </div>
+
+      <div id="panel-pdf-pptx-to-pdf" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🎞️ PowerPoint → PDF</div>
+          <div class="panel-sub">Convert PPTX files to PDF with LibreOffice.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PPTX</div>
+          <div class="dropzone" onclick="document.getElementById('f-pptxtopdf').click()">
+            <input type="file" id="f-pptxtopdf" accept=".pptx,.ppt"
+              onchange="setFile(this,'dz-pptxtopdf','fl-pptxtopdf')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop a presentation or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pptxtopdf"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPptxToPdf()">
+            <span class="spinner" id="sp-pptxtopdf"></span> Convert to PDF
+          </button>
+        </div>
+        <div class="result" id="res-pptxtopdf"></div>
+      </div>
+
+      <div id="panel-pdf-excel-to-pdf" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📈 Excel → PDF</div>
+          <div class="panel-sub">Convert XLSX files to PDF using LibreOffice.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Excel</div>
+          <div class="dropzone" onclick="document.getElementById('f-exceltopdf').click()">
+            <input type="file" id="f-exceltopdf" accept=".xlsx,.xls"
+              onchange="setFile(this,'dz-exceltopdf','fl-exceltopdf')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop a workbook or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-exceltopdf"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doExcelToPdf()">
+            <span class="spinner" id="sp-exceltopdf"></span> Convert to PDF
+          </button>
+        </div>
+        <div class="result" id="res-exceltopdf"></div>
+      </div>
+
+      <div id="panel-pdf-html-to-pdf" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🌐 HTML → PDF</div>
+          <div class="panel-sub">Render HTML content or file to PDF.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload HTML</div>
+          <div class="dropzone" onclick="document.getElementById('f-htmltopdf').click()">
+            <input type="file" id="f-htmltopdf" accept=".html,.htm"
+              onchange="setFile(this,'dz-htmltopdf','fl-htmltopdf')">
+            <span class="dropzone-icon">🌐</span>
+            <div class="dropzone-text">Drop an HTML file or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-htmltopdf"></div>
+        </div>
+        <div class="card">
+          <div class="form-group">
+            <label>Or paste HTML content</label>
+            <textarea id="html-content" rows="6" style="min-height:120px"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="doHtmlToPdf()">
+            <span class="spinner" id="sp-htmltopdf"></span> Convert to PDF
+          </button>
+        </div>
+        <div class="result" id="res-htmltopdf"></div>
+      </div>
+
+      <div id="panel-pdf-scan" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🖨️ Scan to PDF</div>
+          <div class="panel-sub">Create a scanned PDF from one or more images.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload Images</div>
+          <div class="dropzone" onclick="document.getElementById('f-scantopdf').click()">
+            <input type="file" id="f-scantopdf" accept="image/*" multiple onchange="setFiles(this,'fl-scantopdf')">
+            <span class="dropzone-icon">🖼️</span>
+            <div class="dropzone-text">Drop images or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-scantopdf"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doScanToPdf()">
+            <span class="spinner" id="sp-scantopdf"></span> Create PDF
+          </button>
+        </div>
+        <div class="result" id="res-scantopdf"></div>
+      </div>
+
+      <div id="panel-pdf-pdfa" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🧾 PDF/A</div>
+          <div class="panel-sub">Generate a PDF/A-compatible file for archive use.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdfa').click()">
+            <input type="file" id="f-pdfa" accept=".pdf" onchange="setFile(this,'dz-pdfa','fl-pdfa')">
+            <span class="dropzone-icon">📝</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdfa"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfToPdfa()">
+            <span class="spinner" id="sp-pdfa"></span> Convert to PDF/A
+          </button>
+        </div>
+        <div class="result" id="res-pdfa"></div>
+      </div>
+
+      <div id="panel-pdf-repair" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔧 Repair PDF</div>
+          <div class="panel-sub">Attempt to recover and rewrite a damaged PDF.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-repairpdf').click()">
+            <input type="file" id="f-repairpdf" accept=".pdf" onchange="setFile(this,'dz-repairpdf','fl-repairpdf')">
+            <span class="dropzone-icon">🛠️</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-repairpdf"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doRepairPdf()">
+            <span class="spinner" id="sp-repairpdf"></span> Repair PDF
+          </button>
+        </div>
+        <div class="result" id="res-repairpdf"></div>
+      </div>
+
+      <div id="panel-pdf-compare" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⚖️ Compare PDFs</div>
+          <div class="panel-sub">Compare extracted text from two PDFs and download the diff.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDFs</div>
+          <div class="dropzone" onclick="document.getElementById('f-compare1').click()">
+            <input type="file" id="f-compare1" accept=".pdf" onchange="setFile(this,'dz-compare','fl-compare1')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop first PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-compare1"></div>
+          <div class="dropzone" style="margin-top:14px" onclick="document.getElementById('f-compare2').click()">
+            <input type="file" id="f-compare2" accept=".pdf" onchange="setFile(this,'dz-compare','fl-compare2')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop second PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-compare2"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfCompare()">
+            <span class="spinner" id="sp-comparepdf"></span> Compare PDFs
+          </button>
+        </div>
+        <div class="result" id="res-comparepdf"></div>
+      </div>
+
+      <div id="panel-pdf-redact" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🛑 Redact PDF</div>
+          <div class="panel-sub">Black out sensitive regions inside a PDF.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-redactpdf').click()">
+            <input type="file" id="f-redactpdf" accept=".pdf" onchange="setFile(this,'dz-redactpdf','fl-redactpdf')">
+            <span class="dropzone-icon">🛑</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-redactpdf"></div>
+        </div>
+        <div class="card">
+          <div class="form-group">
+            <label>Redactions JSON</label>
+            <textarea id="redact-json" rows="5" style="min-height:120px"
+              placeholder='[{"page":1,"rect":[50,50,200,120]}]'></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfRedact()">
+            <span class="spinner" id="sp-redactpdf"></span> Redact PDF
+          </button>
+        </div>
+        <div class="result" id="res-redactpdf"></div>
+      </div>
+
+      <div id="panel-pdf-forms" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📝 PDF Forms</div>
+          <div class="panel-sub">Extract or fill PDF form fields.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-formspdf').click()">
+            <input type="file" id="f-formspdf" accept=".pdf" onchange="setFile(this,'dz-formspdf','fl-formspdf')">
+            <span class="dropzone-icon">📝</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-formspdf"></div>
+        </div>
+        <div class="card">
+          <div class="form-row">
+            <button class="btn btn-secondary" onclick="doPdfExtractForms()">Extract Fields</button>
+          </div>
+          <div class="form-group">
+            <label>Fill fields JSON</label>
+            <textarea id="form-fill-json" rows="5" style="min-height:120px"
+              placeholder='{"Name":"John Doe","Email":"john@example.com"}'></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfFillForm()">
+            <span class="spinner" id="sp-fillform"></span> Fill and Save
+          </button>
+        </div>
+        <div class="result" id="res-formspdf"></div>
+      </div>
+
+      <div id="panel-pdf-translate" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔤 Translate PDF</div>
+          <div class="panel-sub">Translate PDF text into another language.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-translatepdf').click()">
+            <input type="file" id="f-translatepdf" accept=".pdf"
+              onchange="setFile(this,'dz-translatepdf','fl-translatepdf')">
+            <span class="dropzone-icon">🌍</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-translatepdf"></div>
+        </div>
+        <div class="card">
+          <div class="form-group flex-1"><label>Target Language</label><input type="text" id="translate-target"
+              value="en" /></div>
+          <button class="btn btn-primary" onclick="doPdfTranslate()">
+            <span class="spinner" id="sp-translatepdf"></span> Translate PDF
+          </button>
+        </div>
+        <div class="result" id="res-translatepdf"></div>
+      </div>
+
+      <div id="panel-pdf-sign" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">✍️ Sign PDF</div>
+          <div class="panel-sub">Add a signature text or image overlay to PDF pages.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-signpdf').click()">
+            <input type="file" id="f-signpdf" accept=".pdf" onchange="setFile(this,'dz-signpdf','fl-signpdf')">
+            <span class="dropzone-icon">✍️</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-signpdf"></div>
+        </div>
+        <div class="card">
+          <div class="form-row">
+            <div class="form-group flex-1"><label>Signature Text</label><input type="text" id="signature-text"
+                value="Signed" /></div>
+            <div class="form-group flex-1"><label>Signature Image</label><input type="file" id="f-signature-image"
+                accept="image/*" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfSign()">
+            <span class="spinner" id="sp-signpdf"></span> Sign PDF
+          </button>
+        </div>
+        <div class="result" id="res-signpdf"></div>
+      </div>
+
+      <!-- PDF COMPRESS -->
+      <div id="panel-pdf-compress" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🗜 Compress PDF</div>
+          <div class="panel-sub">Reduce PDF file size by compressing content streams and images</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdfcomp').click()">
+            <input type="file" id="f-pdfcomp" accept=".pdf" onchange="setFile(this,'dz-pdfcomp','fl-pdfcomp')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdfcomp"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Compression Level</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Level</label>
+            <select id="pdfcomp-level">
+              <option value="low">Low — slight compression, best quality</option>
+              <option value="medium" selected>Medium — balanced (recommended)</option>
+              <option value="high">High — maximum compression, lower quality</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfCompress()">
+            <span class="spinner" id="sp-pdfcomp"></span> Compress PDF
+          </button>
+        </div>
+        <div class="result" id="res-pdfcomp"></div>
+      </div>
+
+      <!-- PDF ROTATE -->
+      <div id="panel-pdf-rotate" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">↻ Rotate PDF Pages</div>
+          <div class="panel-sub">Rotate specific pages or all pages in a PDF</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdfrot').click()">
+            <input type="file" id="f-pdfrot" accept=".pdf" onchange="setFile(this,'dz-pdfrot','fl-pdfrot')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdfrot"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Rotation</label>
+              <select id="pdfrot-angle">
+                <option value="90">90° clockwise</option>
+                <option value="180">180°</option>
+                <option value="270">270° clockwise</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label>Pages (leave blank for all)</label>
+              <input type="text" id="pdfrot-pages" placeholder="all or e.g. 1,3,5-8">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfRotate()">
+            <span class="spinner" id="sp-pdfrot"></span> Rotate Pages
+          </button>
+        </div>
+        <div class="result" id="res-pdfrot"></div>
+      </div>
+
+      <!-- PDF EXTRACT -->
+      <div id="panel-pdf-extract" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📑 Extract PDF Pages</div>
+          <div class="panel-sub">Pull out specific pages into a new PDF</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pdfext').click()">
+            <input type="file" id="f-pdfext" accept=".pdf" onchange="setFile(this,'dz-pdfext','fl-pdfext')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pdfext"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Pages to Extract</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Page numbers (e.g. 1,3,5-8)</label>
+            <input type="text" id="pdfext-pages" placeholder="e.g. 1-5, 8, 10-12">
+          </div>
+          <button class="btn btn-primary" onclick="doPdfExtract()">
+            <span class="spinner" id="sp-pdfext"></span> Extract Pages
+          </button>
+        </div>
+        <div class="result" id="res-pdfext"></div>
+      </div>
+
+      <!-- PDF WATERMARK -->
+      <div id="panel-pdf-watermark" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">💧 Watermark PDF</div>
+          <div class="panel-sub">Add a text watermark to every page of your PDF</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-wm').click()">
+            <input type="file" id="f-wm" accept=".pdf" onchange="setFile(this,'dz-wm','fl-wm')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-wm"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Watermark Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Watermark Text</label>
+              <input type="text" id="wm-text" value="CONFIDENTIAL" placeholder="Watermark text">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Color</label>
+              <select id="wm-color">
+                <option value="gray">Gray</option>
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label>Font Size</label>
+              <input type="number" id="wm-size" value="48" min="8" max="200">
+            </div>
+            <div class="form-group flex-1">
+              <label>Angle (degrees)</label>
+              <input type="number" id="wm-angle" value="45" min="-90" max="90">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Opacity</label>
+            <div class="range-wrap">
+              <input type="range" id="wm-opacity" min="5" max="80" value="30"
+                oninput="document.getElementById('wm-opv').textContent=this.value+'%'">
+              <span class="range-val" id="wm-opv">30%</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfWatermark()">
+            <span class="spinner" id="sp-wm"></span> Add Watermark
+          </button>
+        </div>
+        <div class="result" id="res-wm"></div>
+      </div>
+
+      <!-- PDF PAGE NUMBERS -->
+      <div id="panel-pdf-pagenums" class="panel">
+        <div class="panel-header">
+          <div class="panel-title"># Add Page Numbers</div>
+          <div class="panel-sub">Stamp page numbers onto every page of your PDF</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-pn').click()">
+            <input type="file" id="f-pn" accept=".pdf" onchange="setFile(this,'dz-pn','fl-pn')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-pn"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Options</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Position</label>
+              <select id="pn-pos">
+                <option value="bottom-center">Bottom Center</option>
+                <option value="bottom-left">Bottom Left</option>
+                <option value="bottom-right">Bottom Right</option>
+                <option value="top-center">Top Center</option>
+                <option value="top-left">Top Left</option>
+                <option value="top-right">Top Right</option>
+              </select>
+            </div>
+            <div class="form-group flex-1">
+              <label>Start Number</label>
+              <input type="number" id="pn-start" value="1" min="1">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfPageNumbers()">
+            <span class="spinner" id="sp-pn"></span> Add Page Numbers
+          </button>
+        </div>
+        <div class="result" id="res-pn"></div>
+      </div>
+
+      <!-- PDF PROTECT -->
+      <div id="panel-pdf-protect" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔒 Protect PDF</div>
+          <div class="panel-sub">Add password encryption to your PDF file</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-prot').click()">
+            <input type="file" id="f-prot" accept=".pdf" onchange="setFile(this,'dz-prot','fl-prot')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-prot"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Password</div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>User Password (to open)</label>
+              <input type="password" id="prot-pass" placeholder="Enter password">
+            </div>
+            <div class="form-group flex-1">
+              <label>Owner Password (optional)</label>
+              <input type="password" id="prot-owner" placeholder="Defaults to user password">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="doPdfProtect()">
+            <span class="spinner" id="sp-prot"></span> Protect PDF
+          </button>
+        </div>
+        <div class="result" id="res-prot"></div>
+      </div>
+
+      <!-- PDF UNLOCK -->
+      <div id="panel-pdf-unlock" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔓 Unlock PDF</div>
+          <div class="panel-sub">Remove password protection from a PDF you own</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-unlock').click()">
+            <input type="file" id="f-unlock" accept=".pdf" onchange="setFile(this,'dz-unlock','fl-unlock')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-unlock"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ Password</div>
+          <div class="form-group" style="margin-bottom:14px">
+            <label>Current Password</label>
+            <input type="password" id="unlock-pass" placeholder="Enter the PDF password">
+          </div>
+          <button class="btn btn-primary" onclick="doPdfUnlock()">
+            <span class="spinner" id="sp-unlock"></span> Unlock PDF
+          </button>
+        </div>
+        <div class="result" id="res-unlock"></div>
+      </div>
+
+      <!-- PDF INFO -->
+      <div id="panel-pdf-info" class="panel">
+        <div class="panel-header">
+          <div class="panel-title">ℹ️ PDF Info</div>
+          <div class="panel-sub">Inspect metadata, page count, dimensions and file size</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 Upload PDF</div>
+          <div class="dropzone" onclick="document.getElementById('f-info').click()">
+            <input type="file" id="f-info" accept=".pdf" onchange="setFile(this,'dz-info','fl-info')">
+            <span class="dropzone-icon">📄</span>
+            <div class="dropzone-text">Drop PDF or <strong>click to browse</strong></div>
+          </div>
+          <div class="file-list" id="fl-info"></div>
+        </div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="doPdfInfo()">
+            <span class="spinner" id="sp-info"></span> Get Info
+          </button>
+        </div>
+        <div class="result" id="res-info"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // ─── PANEL NAVIGATION ─────────────────────────────────────────────────────────
+    function showPanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      event.currentTarget && event.currentTarget.classList.add('active');
+    }
+
+    // ─── FILE HANDLING ────────────────────────────────────────────────────────────
+    function fmtSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function setFile(input, dzId, listId) {
+      const f = input.files[0]; if (!f) return;
+      document.getElementById(listId).innerHTML = `
+    <div class="file-chip">
+      <span>📄</span>
+      <span class="fname">${f.name}</span>
+      <span class="fsize">${fmtSize(f.size)}</span>
+    </div>`;
+    }
+
+    function setFiles(input, listId) {
+      const files = Array.from(input.files); if (!files.length) return;
+      document.getElementById(listId).innerHTML = files.map(f => `
+    <div class="file-chip">
+      <span>📄</span>
+      <span class="fname">${f.name}</span>
+      <span class="fsize">${fmtSize(f.size)}</span>
+    </div>`).join('');
+    }
+
+    document.querySelectorAll('.dropzone input[type=file]').forEach(input => {
+      input.addEventListener('click', event => event.stopPropagation());
+    });
+
+    function previewForCrop(input) {
+      const f = input.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f);
+      const img = document.getElementById('crop-preview');
+      img.onload = () => {
+        document.getElementById('crop-img-dims').textContent = `Original: ${img.naturalWidth} × ${img.naturalHeight} px`;
+      };
+      img.src = url;
+      document.getElementById('crop-preview-wrap').style.display = 'block';
+    }
+
+    // ─── RESULT HELPERS ───────────────────────────────────────────────────────────
+    function showResult(id, type, title, body, fileUrl, fileName) {
+      const el = document.getElementById(id);
+      el.className = `result show ${type}`;
+      let actions = '';
+      if (Array.isArray(fileUrl)) {
+        const links = fileUrl.map(file => `<a href="${file.url}" download="${file.name}" class="btn btn-success btn-sm">⬇ ${file.name}</a>`).join(' ');
+        actions = `<div class="result-actions">${links}</div>`;
+      } else if (fileUrl) {
+        actions = `<div class="result-actions">
+      <a href="${fileUrl}" download="${fileName}" class="btn btn-success btn-sm">⬇ Download ${fileName}</a>
+    </div>`;
+      }
+      el.innerHTML = `<div class="result-title">${type === 'success' ? '✅' : '❌'} ${title}</div>
+    <div class="result-body">${body}</div>${actions}`;
+    }
+
+    function spin(id, on) {
+      const sp = document.getElementById(id);
+      if (sp) sp.className = `spinner${on ? ' show' : ''}`;
+    }
+
+    async function postForm(url, formData) {
+      const res = await fetch(url, { method: 'POST', body: formData });
+      return res.json();
+    }
+
+    // ─── TABS ─────────────────────────────────────────────────────────────────────
+    let splitTabIdx = 0;
+    function switchTab(el, group) {
+      const tabs = el.parentElement.querySelectorAll('.tab');
+      tabs.forEach((t, i) => {
+        t.classList.toggle('active', t === el);
+        if (t === el) splitTabIdx = i;
+      });
+      const panels = document.querySelectorAll(`[id^="${group}-"]`);
+      panels.forEach((p, i) => p.classList.toggle('active', i === splitTabIdx));
+    }
+
+    // ─── IMAGE: RESIZE ────────────────────────────────────────────────────────────
+    function toggleResizeUnit() {
+      const unit = document.getElementById('resize-unit').value;
+      const isPercent = unit === 'percent';
+      document.getElementById('resize-w-label').textContent = isPercent ? 'Width (%)' : 'Width (px)';
+      document.getElementById('resize-h-label').textContent = isPercent ? 'Height (%)' : 'Height (px)';
+    }
+
+    async function doResize() {
+      const files = Array.from(document.getElementById('f-resize').files);
+      if (!files.length) { alert('Please select at least one image'); return; }
+      const w = document.getElementById('resize-w').value;
+      const h = document.getElementById('resize-h').value;
+      if (!w && !h) { alert('Please enter width or height'); return; }
+
+      spin('sp-resize', true);
+      const fd = new FormData();
+      files.forEach(file => fd.append('files', file));
+      fd.append('width', w || 0);
+      fd.append('height', h || 0);
+      fd.append('unit', document.getElementById('resize-unit').value);
+      fd.append('maintain_ratio', document.getElementById('resize-ratio').checked);
+      fd.append('package_zip', document.getElementById('resize-zip').checked);
+
+      try {
+        const data = await postForm('/api/image/resize', fd);
+        if (data.success) {
+          if (data.file && data.package) {
+            showResult('res-resize', 'success', 'Images Resized',
+              `Resized ${data.files.length} images and packaged them into a ZIP file.`,
+              `/download/${data.file}`, data.file);
+          } else if (data.file) {
+            showResult('res-resize', 'success', 'Image Resized',
+              `Output: <strong>${data.width} × ${data.height} px</strong> (original: ${data.original_width} × ${data.original_height} px)`,
+              `/download/${data.file}`, data.file);
+          } else {
+            showResult('res-resize', 'success', 'Images Resized',
+              `Resized ${data.files.length} images. Download each one below.`,
+              data.files.map(name => ({ url: `/download/${name}`, name })));
+          }
+        } else {
+          showResult('res-resize', 'error', 'Error', data.error || 'Unknown error');
+        }
+      } catch (e) { showResult('res-resize', 'error', 'Error', e.message); }
+      spin('sp-resize', false);
+    }
+
+    async function doCompress() {
+      const files = Array.from(document.getElementById('f-compress').files);
+      if (!files.length) { alert('Please select at least one image'); return; }
+      spin('sp-compress', true);
+      const fd = new FormData();
+      files.forEach(file => fd.append('files', file));
+      fd.append('quality', document.getElementById('compress-q').value);
+      fd.append('format', document.getElementById('compress-fmt').value);
+      fd.append('package_zip', document.getElementById('compress-zip').checked);
+      try {
+        const data = await postForm('/api/image/compress', fd);
+        if (data.success) {
+          if (data.file && data.package) {
+            showResult('res-compress', 'success', 'Images Compressed',
+              `Compressed ${data.files.length} images and packaged them into a ZIP file.`,
+              `/download/${data.file}`, data.file);
+          } else if (data.file) {
+            showResult('res-compress', 'success', 'Image Compressed',
+              `New size: <strong>${data.new_size_kb} KB</strong>`,
+              `/download/${data.file}`, data.file);
+          } else {
+            showResult('res-compress', 'success', 'Images Compressed',
+              `Compressed ${data.files.length} images. Download each one below.`,
+              data.files.map(name => ({ url: `/download/${name}`, name })));
+          }
+        } else showResult('res-compress', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-compress', 'error', 'Error', e.message); }
+      spin('sp-compress', false);
+    }
+
+    async function doImgConvert() {
+      const files = Array.from(document.getElementById('f-imgconv').files);
+      if (!files.length) { alert('Please select at least one image'); return; }
+      spin('sp-imgconv', true);
+      const fd = new FormData();
+      files.forEach(file => fd.append('files', file));
+      fd.append('format', document.getElementById('imgconv-fmt').value);
+      fd.append('package_zip', document.getElementById('imgconv-zip').checked);
+      try {
+        const data = await postForm('/api/image/convert', fd);
+        if (data.success) {
+          if (data.file && data.package) {
+            showResult('res-imgconv', 'success', 'Images Converted',
+              `Converted ${data.files.length} images and packaged them into a ZIP file.`,
+              `/download/${data.file}`, data.file);
+          } else if (data.file) {
+            showResult('res-imgconv', 'success', 'Image Converted', 'Format converted successfully.',
+              `/download/${data.file}`, data.file);
+          } else {
+            showResult('res-imgconv', 'success', 'Images Converted',
+              `Converted ${data.files.length} images. Download each one below.`,
+              data.files.map(name => ({ url: `/download/${name}`, name })));
+          }
+        } else showResult('res-imgconv', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-imgconv', 'error', 'Error', e.message); }
+      spin('sp-imgconv', false);
+    }
+
+    async function doCrop() {
+      const file = document.getElementById('f-crop').files[0];
+      if (!file) { alert('Please select an image'); return; }
+      spin('sp-crop', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('x', document.getElementById('crop-x').value || 0);
+      fd.append('y', document.getElementById('crop-y').value || 0);
+      fd.append('w', document.getElementById('crop-w').value || 0);
+      fd.append('h', document.getElementById('crop-h').value || 0);
+      try {
+        const data = await postForm('/api/image/crop', fd);
+        if (data.success) {
+          showResult('res-crop', 'success', 'Image Cropped',
+            `Result: <strong>${data.width} × ${data.height} px</strong>`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-crop', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-crop', 'error', 'Error', e.message); }
+      spin('sp-crop', false);
+    }
+
+    async function doRotate() {
+      const file = document.getElementById('f-rotate').files[0];
+      if (!file) { alert('Please select an image'); return; }
+      spin('sp-rotate', true);
+      const angleSelect = document.getElementById('rotate-angle').value;
+      const angle = angleSelect === 'custom' ? document.getElementById('rotate-custom').value : angleSelect;
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('angle', angle);
+      fd.append('flip', document.getElementById('rotate-flip').value);
+      try {
+        const data = await postForm('/api/image/rotate', fd);
+        if (data.success) {
+          showResult('res-rotate', 'success', 'Applied', 'Rotation/flip applied successfully.',
+            `/download/${data.file}`, data.file);
+        } else showResult('res-rotate', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-rotate', 'error', 'Error', e.message); }
+      spin('sp-rotate', false);
+    }
+
+    document.addEventListener('change', e => {
+      if (e.target.id === 'rotate-angle') {
+        document.getElementById('rotate-custom-wrap').style.display =
+          e.target.value === 'custom' ? 'flex' : 'none';
+      }
+    });
+
+    async function doImgToPdf() {
+      const files = document.getElementById('f-imgtopdf').files;
+      if (!files.length) { alert('Please select images'); return; }
+      spin('sp-imgtopdf', true);
+      const fd = new FormData();
+      for (const f of files) fd.append('files', f);
+      try {
+        const data = await postForm('/api/image/to-pdf', fd);
+        if (data.success) {
+          showResult('res-imgtopdf', 'success', 'PDF Created',
+            `Created PDF from ${files.length} image(s).`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-imgtopdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-imgtopdf', 'error', 'Error', e.message); }
+      spin('sp-imgtopdf', false);
+    }
+
+    async function doBatchResize() {
+      const files = document.getElementById('f-batch').files;
+      if (!files.length) { alert('Please select images'); return; }
+      const w = document.getElementById('batch-w').value;
+      const h = document.getElementById('batch-h').value;
+      if (!w && !h) { alert('Enter at least width or height'); return; }
+      spin('sp-batch', true);
+      const fd = new FormData();
+      for (const f of files) fd.append('files', f);
+      fd.append('width', w || 0);
+      fd.append('height', h || 0);
+      fd.append('maintain_ratio', document.getElementById('batch-ratio').checked);
+      try {
+        const data = await postForm('/api/image/batch-resize', fd);
+        if (data.success) {
+          const ok = data.results.filter(r => r.success).length;
+          showResult('res-batch', 'success', 'Batch Complete',
+            `${ok} of ${files.length} images resized. Download the ZIP to get all files.`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-batch', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-batch', 'error', 'Error', e.message); }
+      spin('sp-batch', false);
+    }
+
+    // ─── PDF TOOLS ────────────────────────────────────────────────────────────────
+    async function doPdfMerge() {
+      const files = document.getElementById('f-merge').files;
+      if (files.length < 2) { alert('Select at least 2 PDFs'); return; }
+      spin('sp-merge', true);
+      const fd = new FormData();
+      for (const f of files) fd.append('files', f);
+      try {
+        const data = await postForm('/api/pdf/merge', fd);
+        if (data.success) {
+          showResult('res-merge', 'success', 'PDFs Merged',
+            `Merged ${files.length} PDFs into one document with <strong>${data.pages} pages</strong>.`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-merge', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-merge', 'error', 'Error', e.message); }
+      spin('sp-merge', false);
+    }
+
+    async function doPdfSplit() {
+      const file = document.getElementById('f-split').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-split', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      const modes = ['all', 'range', 'every_n'];
+      fd.append('mode', modes[splitTabIdx]);
+      if (splitTabIdx === 1) fd.append('ranges', document.getElementById('split-ranges').value);
+      if (splitTabIdx === 2) fd.append('every_n', document.getElementById('split-n').value);
+      try {
+        const data = await postForm('/api/pdf/split', fd);
+        if (data.success) {
+          showResult('res-split', 'success', 'PDF Split',
+            `Split into <strong>${data.output_files.length} files</strong> from ${data.total_pages} total pages. All files are in a ZIP archive.`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-split', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-split', 'error', 'Error', e.message); }
+      spin('sp-split', false);
+    }
+
+    async function doPdfOrganize() {
+      const file = document.getElementById('f-organize').files[0];
+      const pages = document.getElementById('organize-pages').value.trim();
+      if (!file) { alert('Please select a PDF'); return; }
+      if (!pages) { alert('Enter a page order like 3,1,2-4'); return; }
+      spin('sp-organize', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('pages', pages);
+      try {
+        const data = await postForm('/api/pdf/organize', fd);
+        if (data.success) {
+          showResult('res-organize', 'success', 'PDF Organized',
+            `Created a new PDF with <strong>${data.selected_pages}</strong> pages from the original ${data.total_pages}.`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-organize', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-organize', 'error', 'Error', e.message); }
+      spin('sp-organize', false);
+    }
+
+    async function doPdfToJpg() {
+      const file = document.getElementById('f-pdftojpg').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdftojpg', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/to-jpg', fd);
+        if (data.success) {
+          showResult('res-pdftojpg', 'success', 'PDF → JPG', `Extracted ${data.pages} image(s).`, `/download/${data.file}`, data.file);
+        } else showResult('res-pdftojpg', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdftojpg', 'error', 'Error', e.message); }
+      spin('sp-pdftojpg', false);
+    }
+
+    async function doPdfToWord() {
+      const file = document.getElementById('f-pdftoword').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdftoword', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/to-word', fd);
+        if (data.success) {
+          showResult('res-pdftoword', 'success', 'PDF → DOCX', 'Converted to DOCX (text extraction).', `/download/${data.file}`, data.file);
+        } else showResult('res-pdftoword', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdftoword', 'error', 'Error', e.message); }
+      spin('sp-pdftoword', false);
+    }
+
+    async function doPdfOcr() {
+      const file = document.getElementById('f-pdfocr').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdfocr', true);
+      const fd = new FormData(); fd.append('file', file);
+      fd.append('lang', document.getElementById('ocr-lang').value || 'eng');
+      try {
+        const data = await postForm('/api/pdf/ocr', fd);
+        if (data.success) {
+          showResult('res-pdfocr', 'success', 'OCR Complete', `OCR output saved (${data.pages} pages).`, `/download/${data.file}`, data.file);
+        } else showResult('res-pdfocr', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdfocr', 'error', 'Error', e.message); }
+      spin('sp-pdfocr', false);
+    }
+
+    async function doPdfToPptx() {
+      const file = document.getElementById('f-pdftopptx').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdftopptx', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/to-pptx', fd);
+        if (data.success) showResult('res-pdftopptx', 'success', 'Converted to PPTX', '', `/download/${data.file}`, data.file);
+        else showResult('res-pdftopptx', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdftopptx', 'error', 'Error', e.message); }
+      spin('sp-pdftopptx', false);
+    }
+
+    async function doPdfToExcel() {
+      const file = document.getElementById('f-pdftoxlsx').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdftoxlsx', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/to-excel', fd);
+        if (data.success) showResult('res-pdftoxlsx', 'success', 'Extracted to XLSX', '', `/download/${data.file}`, data.file);
+        else showResult('res-pdftoxlsx', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdftoxlsx', 'error', 'Error', e.message); }
+      spin('sp-pdftoxlsx', false);
+    }
+
+    async function doPdfSummarize() {
+      const file = document.getElementById('f-pdfsumm').files[0];
+      const max = document.getElementById('summ-max').value || 5;
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdfsumm', true);
+      const fd = new FormData(); fd.append('file', file); fd.append('max_sentences', max);
+      try {
+        const data = await postForm('/api/pdf/summarize', fd);
+        if (data.success) showResult('res-pdfsumm', 'success', 'Summary', `<pre style="white-space:pre-wrap">${data.summary}</pre>`, `/download/${data.file}`, data.file);
+        else showResult('res-pdfsumm', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdfsumm', 'error', 'Error', e.message); }
+      spin('sp-pdfsumm', false);
+    }
+
+    async function doWordToPdf() {
+      const file = document.getElementById('f-wordtopdf').files[0];
+      if (!file) { alert('Please select a Word document'); return; }
+      spin('sp-wordtopdf', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/word-to-pdf', fd);
+        if (data.success) showResult('res-wordtopdf', 'success', 'Converted to PDF', '', `/download/${data.file}`, data.file);
+        else showResult('res-wordtopdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-wordtopdf', 'error', 'Error', e.message); }
+      spin('sp-wordtopdf', false);
+    }
+
+    async function doPptxToPdf() {
+      const file = document.getElementById('f-pptxtopdf').files[0];
+      if (!file) { alert('Please select a PowerPoint file'); return; }
+      spin('sp-pptxtopdf', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/pptx-to-pdf', fd);
+        if (data.success) showResult('res-pptxtopdf', 'success', 'Converted to PDF', '', `/download/${data.file}`, data.file);
+        else showResult('res-pptxtopdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pptxtopdf', 'error', 'Error', e.message); }
+      spin('sp-pptxtopdf', false);
+    }
+
+    async function doExcelToPdf() {
+      const file = document.getElementById('f-exceltopdf').files[0];
+      if (!file) { alert('Please select an Excel file'); return; }
+      spin('sp-exceltopdf', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/excel-to-pdf', fd);
+        if (data.success) showResult('res-exceltopdf', 'success', 'Converted to PDF', '', `/download/${data.file}`, data.file);
+        else showResult('res-exceltopdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-exceltopdf', 'error', 'Error', e.message); }
+      spin('sp-exceltopdf', false);
+    }
+
+    async function doHtmlToPdf() {
+      const file = document.getElementById('f-htmltopdf').files[0];
+      const content = document.getElementById('html-content').value.trim();
+      if (!file && !content) { alert('Please provide HTML content or file'); return; }
+      spin('sp-htmltopdf', true);
+      const fd = new FormData();
+      if (file) fd.append('file', file);
+      fd.append('html', content);
+      try {
+        const data = await postForm('/api/pdf/html-to-pdf', fd);
+        if (data.success) showResult('res-htmltopdf', 'success', 'Converted to PDF', '', `/download/${data.file}`, data.file);
+        else showResult('res-htmltopdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-htmltopdf', 'error', 'Error', e.message); }
+      spin('sp-htmltopdf', false);
+    }
+
+    async function doScanToPdf() {
+      const files = document.getElementById('f-scantopdf').files;
+      if (!files.length) { alert('Please select one or more images'); return; }
+      spin('sp-scantopdf', true);
+      const fd = new FormData();
+      for (const file of files) fd.append('files', file);
+      try {
+        const data = await postForm('/api/pdf/scan-to-pdf', fd);
+        if (data.success) showResult('res-scantopdf', 'success', 'Scan PDF Created', '', `/download/${data.file}`, data.file);
+        else showResult('res-scantopdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-scantopdf', 'error', 'Error', e.message); }
+      spin('sp-scantopdf', false);
+    }
+
+    async function doPdfToPdfa() {
+      const file = document.getElementById('f-pdfa').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdfa', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/to-pdfa', fd);
+        if (data.success) showResult('res-pdfa', 'success', 'Converted to PDF/A', '', `/download/${data.file}`, data.file);
+        else showResult('res-pdfa', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdfa', 'error', 'Error', e.message); }
+      spin('sp-pdfa', false);
+    }
+
+    async function doRepairPdf() {
+      const file = document.getElementById('f-repairpdf').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-repairpdf', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/repair', fd);
+        if (data.success) showResult('res-repairpdf', 'success', 'PDF Repaired', '', `/download/${data.file}`, data.file);
+        else showResult('res-repairpdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-repairpdf', 'error', 'Error', e.message); }
+      spin('sp-repairpdf', false);
+    }
+
+    async function doPdfCompare() {
+      const file1 = document.getElementById('f-compare1').files[0];
+      const file2 = document.getElementById('f-compare2').files[0];
+      if (!file1 || !file2) { alert('Please select both PDF files'); return; }
+      spin('sp-comparepdf', true);
+      const fd = new FormData(); fd.append('file1', file1); fd.append('file2', file2);
+      try {
+        const data = await postForm('/api/pdf/compare', fd);
+        if (data.success) showResult('res-comparepdf', 'success', 'PDF Compare', `<div>Diff lines: <strong>${data.diff_lines}</strong></div>`, `/download/${data.file}`, data.file);
+        else showResult('res-comparepdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-comparepdf', 'error', 'Error', e.message); }
+      spin('sp-comparepdf', false);
+    }
+
+    async function doPdfRedact() {
+      const file = document.getElementById('f-redactpdf').files[0];
+      const redactions = document.getElementById('redact-json').value.trim();
+      if (!file) { alert('Please select a PDF'); return; }
+      if (!redactions) { alert('Enter redactions JSON'); return; }
+      spin('sp-redactpdf', true);
+      const fd = new FormData(); fd.append('file', file); fd.append('redactions', redactions);
+      try {
+        const data = await postForm('/api/pdf/redact', fd);
+        if (data.success) showResult('res-redactpdf', 'success', 'PDF Redacted', '', `/download/${data.file}`, data.file);
+        else showResult('res-redactpdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-redactpdf', 'error', 'Error', e.message); }
+      spin('sp-redactpdf', false);
+    }
+
+    async function doPdfExtractForms() {
+      const file = document.getElementById('f-formspdf').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-fillform', true);
+      const fd = new FormData(); fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/forms', fd);
+        if (data.success) showResult('res-formspdf', 'success', 'Fields Extracted', `<pre style="white-space:pre-wrap">${JSON.stringify(data.fields, null, 2)}</pre>`);
+        else showResult('res-formspdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-formspdf', 'error', 'Error', e.message); }
+      spin('sp-fillform', false);
+    }
+
+    async function doPdfFillForm() {
+      const file = document.getElementById('f-formspdf').files[0];
+      const values = document.getElementById('form-fill-json').value.trim();
+      if (!file) { alert('Please select a PDF'); return; }
+      if (!values) { alert('Enter values JSON'); return; }
+      spin('sp-fillform', true);
+      const fd = new FormData(); fd.append('file', file); fd.append('values', values);
+      try {
+        const data = await postForm('/api/pdf/fill-form', fd);
+        if (data.success) showResult('res-formspdf', 'success', 'Form Filled', '', `/download/${data.file}`, data.file);
+        else showResult('res-formspdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-formspdf', 'error', 'Error', e.message); }
+      spin('sp-fillform', false);
+    }
+
+    async function doPdfTranslate() {
+      const file = document.getElementById('f-translatepdf').files[0];
+      const target = document.getElementById('translate-target').value.trim() || 'en';
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-translatepdf', true);
+      const fd = new FormData(); fd.append('file', file); fd.append('target', target);
+      try {
+        const data = await postForm('/api/pdf/translate', fd);
+        if (data.success) showResult('res-translatepdf', 'success', 'Translated', `Target: <strong>${data.target}</strong>`, `/download/${data.file}`, data.file);
+        else showResult('res-translatepdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-translatepdf', 'error', 'Error', e.message); }
+      spin('sp-translatepdf', false);
+    }
+
+    async function doPdfSign() {
+      const file = document.getElementById('f-signpdf').files[0];
+      const image = document.getElementById('f-signature-image').files[0];
+      const text = document.getElementById('signature-text').value.trim() || 'Signed';
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-signpdf', true);
+      const fd = new FormData(); fd.append('file', file); fd.append('signature_text', text);
+      if (image) fd.append('signature_image', image);
+      try {
+        const data = await postForm('/api/pdf/sign', fd);
+        if (data.success) showResult('res-signpdf', 'success', 'Signed', '', `/download/${data.file}`, data.file);
+        else showResult('res-signpdf', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-signpdf', 'error', 'Error', e.message); }
+      spin('sp-signpdf', false);
+    }
+
+    async function doPdfCompress() {
+      const file = document.getElementById('f-pdfcomp').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdfcomp', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('level', document.getElementById('pdfcomp-level').value);
+      try {
+        const data = await postForm('/api/pdf/compress', fd);
+        if (data.success) {
+          const saved = data.savings_pct;
+          showResult('res-pdfcomp', 'success', 'PDF Compressed',
+            `Original: <strong>${data.original_kb} KB</strong> → Compressed: <strong>${data.new_kb} KB</strong><br>
+         Space saved: <strong style="color:var(--success)">${saved > 0 ? saved + '%' : 'already optimal'}</strong>`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-pdfcomp', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdfcomp', 'error', 'Error', e.message); }
+      spin('sp-pdfcomp', false);
+    }
+
+    async function doPdfRotate() {
+      const file = document.getElementById('f-pdfrot').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pdfrot', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('angle', document.getElementById('pdfrot-angle').value);
+      const pages = document.getElementById('pdfrot-pages').value.trim();
+      fd.append('pages', pages || 'all');
+      try {
+        const data = await postForm('/api/pdf/rotate', fd);
+        if (data.success) {
+          showResult('res-pdfrot', 'success', 'Pages Rotated',
+            `Rotated pages in a ${data.pages}-page PDF.`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-pdfrot', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdfrot', 'error', 'Error', e.message); }
+      spin('sp-pdfrot', false);
+    }
+
+    async function doPdfExtract() {
+      const file = document.getElementById('f-pdfext').files[0];
+      const pages = document.getElementById('pdfext-pages').value;
+      if (!file) { alert('Please select a PDF'); return; }
+      if (!pages) { alert('Enter page numbers to extract'); return; }
+      spin('sp-pdfext', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('pages', pages);
+      try {
+        const data = await postForm('/api/pdf/extract', fd);
+        if (data.success) {
+          showResult('res-pdfext', 'success', 'Pages Extracted',
+            `Extracted <strong>${data.extracted_pages} pages</strong> into a new PDF.`,
+            `/download/${data.file}`, data.file);
+        } else showResult('res-pdfext', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pdfext', 'error', 'Error', e.message); }
+      spin('sp-pdfext', false);
+    }
+
+    async function doPdfWatermark() {
+      const file = document.getElementById('f-wm').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-wm', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('text', document.getElementById('wm-text').value);
+      fd.append('color', document.getElementById('wm-color').value);
+      fd.append('size', document.getElementById('wm-size').value);
+      fd.append('angle', document.getElementById('wm-angle').value);
+      fd.append('opacity', document.getElementById('wm-opacity').value / 100);
+      try {
+        const data = await postForm('/api/pdf/watermark', fd);
+        if (data.success) {
+          showResult('res-wm', 'success', 'Watermark Added', 'Watermark applied to all pages.',
+            `/download/${data.file}`, data.file);
+        } else showResult('res-wm', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-wm', 'error', 'Error', e.message); }
+      spin('sp-wm', false);
+    }
+
+    async function doPdfPageNumbers() {
+      const file = document.getElementById('f-pn').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-pn', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('position', document.getElementById('pn-pos').value);
+      fd.append('start', document.getElementById('pn-start').value);
+      try {
+        const data = await postForm('/api/pdf/page-numbers', fd);
+        if (data.success) {
+          showResult('res-pn', 'success', 'Page Numbers Added', 'Page numbers stamped on all pages.',
+            `/download/${data.file}`, data.file);
+        } else showResult('res-pn', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-pn', 'error', 'Error', e.message); }
+      spin('sp-pn', false);
+    }
+
+    async function doPdfProtect() {
+      const file = document.getElementById('f-prot').files[0];
+      const pass = document.getElementById('prot-pass').value;
+      if (!file) { alert('Please select a PDF'); return; }
+      if (!pass) { alert('Enter a password'); return; }
+      spin('sp-prot', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('password', pass);
+      fd.append('owner_password', document.getElementById('prot-owner').value || pass);
+      try {
+        const data = await postForm('/api/pdf/protect', fd);
+        if (data.success) {
+          showResult('res-prot', 'success', 'PDF Protected', 'Password protection applied.',
+            `/download/${data.file}`, data.file);
+        } else showResult('res-prot', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-prot', 'error', 'Error', e.message); }
+      spin('sp-prot', false);
+    }
+
+    async function doPdfUnlock() {
+      const file = document.getElementById('f-unlock').files[0];
+      const pass = document.getElementById('unlock-pass').value;
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-unlock', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('password', pass);
+      try {
+        const data = await postForm('/api/pdf/unlock', fd);
+        if (data.success) {
+          showResult('res-unlock', 'success', 'PDF Unlocked', 'Password removed successfully.',
+            `/download/${data.file}`, data.file);
+        } else showResult('res-unlock', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-unlock', 'error', 'Error', e.message); }
+      spin('sp-unlock', false);
+    }
+
+    async function doPdfInfo() {
+      const file = document.getElementById('f-info').files[0];
+      if (!file) { alert('Please select a PDF'); return; }
+      spin('sp-info', true);
+      const fd = new FormData();
+      fd.append('file', file);
+      try {
+        const data = await postForm('/api/pdf/info', fd);
+        if (data.success) {
+          const sizes = data.page_sizes.map(p =>
+            `<div style="font-size:12px">Page ${p.page}: ${p.width_mm} × ${p.height_mm} mm</div>`).join('');
+          const meta = [
+            data.title && `<b>Title:</b> ${data.title}`,
+            data.author && `<b>Author:</b> ${data.author}`,
+            data.creator && `<b>Creator:</b> ${data.creator}`,
+          ].filter(Boolean).join('<br>');
+          showResult('res-info', 'success', 'PDF Information',
+            `<b>Pages:</b> ${data.pages} &nbsp; <b>Size:</b> ${data.size_kb} KB &nbsp; <b>Encrypted:</b> ${data.encrypted ? 'Yes 🔒' : 'No'}<br><br>
+         ${meta ? meta + '<br><br>' : ''}
+         <b>First pages:</b><br>${sizes}`);
+        } else showResult('res-info', 'error', 'Error', data.error || 'Unknown error');
+      } catch (e) { showResult('res-info', 'error', 'Error', e.message); }
+      spin('sp-info', false);
+    }
+
+    // ─── DRAG & DROP ──────────────────────────────────────────────────────────────
+    document.querySelectorAll('.dropzone').forEach(dz => {
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.classList.remove('drag-over');
+        const input = dz.querySelector('input[type=file]');
+        if (input && e.dataTransfer.files.length) {
+          const dt = new DataTransfer();
+          for (const f of e.dataTransfer.files) dt.items.add(f);
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

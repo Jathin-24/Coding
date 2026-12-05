@@ -1,0 +1,169 @@
+{
+    "name": "tut-extension",
+    "displayName": "TUT Dashboard",
+    "description": "View and open your project tutorials directly in VS Code.",
+    "version": "1.0.0",
+    "publisher": "Jathin-24",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Jathin-24/tut-manager/tree/main/tut-extension"
+    },
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "tut-sidebar",
+                    "title": "TUT Dashboard",
+                    "icon": "resources/book.svg"
+                }
+            ]
+        },
+        "views": {
+            "tut-sidebar": [
+                {
+                    "id": "tutListView",
+                    "name": "Current Project Tutorials",
+                    "icon": "resources/book.svg"
+                },
+                {
+                    "id": "tutGlobalView",
+                    "name": "Global Tutorial Registry",
+                    "icon": "resources/book.svg"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "tut.openTutorial",
+                "title": "Open Tutorial",
+                "icon": "$(link-external)"
+            },
+            {
+                "command": "tut.addTutorial",
+                "title": "Add New Tutorial",
+                "icon": "$(add)"
+            },
+            {
+                "command": "tut.toggleComplete",
+                "title": "Toggle Progress",
+                "icon": "$(check)"
+            },
+            {
+                "command": "tut.refresh",
+                "title": "Refresh Dashboard",
+                "icon": "$(refresh)"
+            },
+            {
+                "command": "tut.addFromSelection",
+                "title": "TUT: Link as Project Tutorial"
+            },
+            {
+                "command": "tut.editTutorial",
+                "title": "Edit Tutorial",
+                "icon": "$(edit)"
+            },
+            {
+                "command": "tut.editNoteInFile",
+                "title": "Open Note in Editor",
+                "icon": "$(edit)"
+            },
+            {
+                "command": "tut.fetchContent",
+                "title": "Fetch Transcript/Content",
+                "icon": "$(cloud-download)"
+            },
+            {
+                "command": "tut.viewContent",
+                "title": "View Transcript/Content",
+                "icon": "$(file-text)"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "tut.addTutorial",
+                    "when": "view == tutListView",
+                    "group": "navigation"
+                },
+                {
+                    "command": "tut.refresh",
+                    "when": "view == tutListView || view == tutGlobalView",
+                    "group": "navigation"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "tut.openTutorial",
+                    "when": "view == tutListView || view == tutGlobalView",
+                    "group": "inline"
+                },
+                {
+                    "command": "tut.toggleComplete",
+                    "when": "view == tutListView && (viewItem == tutorial || viewItem == tutorial-completed)",
+                    "group": "inline"
+                },
+                {
+                    "command": "tut.editNoteInFile",
+                    "when": "view == tutListView && (viewItem == tutorial || viewItem == tutorial-completed || viewItem == note)",
+                    "group": "inline"
+                },
+                {
+                    "command": "tut.viewContent",
+                    "when": "view == tutListView && (viewItem == tutorial || viewItem == tutorial-completed)",
+                    "group": "ctx"
+                },
+                {
+                    "command": "tut.fetchContent",
+                    "when": "view == tutListView && (viewItem == tutorial || viewItem == tutorial-completed)",
+                    "group": "ctx"
+                },
+                {
+                    "command": "tut.editTutorial",
+                    "when": "view == tutListView && (viewItem == tutorial || viewItem == tutorial-completed)",
+                    "group": "ctx"
+                }
+            ],
+            "editor/context": [
+                {
+                    "command": "tut.addFromSelection",
+                    "group": "navigation",
+                    "when": "editorHasSelection"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/glob": "^8.0.0",
+        "@types/mocha": "^10.0.1",
+        "@types/node": "16.x",
+        "@types/vscode": "^1.75.0",
+        "@typescript-eslint/eslint-plugin": "^5.45.0",
+        "@typescript-eslint/parser": "^5.45.0",
+        "@vscode/test-electron": "^2.2.0",
+        "eslint": "^8.28.0",
+        "glob": "^8.0.3",
+        "mocha": "^10.1.0",
+        "typescript": "^4.9.3"
+    },
+    "dependencies": {
+        "@types/node-fetch": "^2.6.13",
+        "cheerio": "^1.2.0",
+        "node-fetch": "^2.7.0",
+        "youtube-transcript": "^1.2.1"
+    }
+}

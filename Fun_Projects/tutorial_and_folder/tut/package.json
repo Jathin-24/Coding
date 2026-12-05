@@ -1,0 +1,37 @@
+{
+  "name": "tut-manager",
+  "version": "1.0.4",
+  "description": "Link project folders to their tutorial sources and open them in browser",
+  "main": "dist/index.js",
+  "bin": {
+    "tut": "dist/index.js"
+  },
+  "scripts": {
+    "build": "node node_modules/typescript/bin/tsc",
+    "dev": "node node_modules/typescript/bin/tsc -w",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "tutorial",
+    "learning",
+    "cli",
+    "developer-tools"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "inquirer": "^9.2.12",
+    "open": "^10.0.3"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/node": "^20.11.5",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "type": "module"
+}

@@ -1,0 +1,46 @@
+nav{
+   background: blanchedalmond; 
+   height: 100px;
+}
+nav ul{
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+    align-items: center;
+    list-style-type: none;
+}
+li{
+    margin-top: 40px;
+}
+li a{
+    text-decoration: none;
+    color: red;
+    font-size: larger;
+}
+
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.container div{
+    background: yellow;
+    width: 100px;
+    margin-top: 50px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container div:hover{
+    transform: scale(0.5);
+}
+.container div img{
+    background: pink;
+    height: 40px;
+    width: 40px;
+}

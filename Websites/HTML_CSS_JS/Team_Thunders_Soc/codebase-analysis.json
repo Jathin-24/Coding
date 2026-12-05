@@ -1,0 +1,397 @@
+{
+  "structure": {
+    "name": "Team_Thunders_Soc",
+    "path": ".",
+    "type": "directory",
+    "children": [
+      {
+        "name": "Images",
+        "path": "Images",
+        "type": "directory",
+        "children": [],
+        "files": [
+          {
+            "name": "logo.jpeg",
+            "path": "Images\\logo.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 16498,
+            "modified": "2024-11-10T18:22:23.854Z"
+          },
+          {
+            "name": "logo1.jpeg",
+            "path": "Images\\logo1.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 2120,
+            "modified": "2024-11-10T18:24:08.898Z"
+          },
+          {
+            "name": "profile_itachi.jpeg",
+            "path": "Images\\profile_itachi.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 9739,
+            "modified": "2024-11-10T18:19:00.296Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.41.18 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.41.18 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 81228,
+            "modified": "2024-11-15T09:19:34.259Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.43.52 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.43.52 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 31186,
+            "modified": "2024-11-15T09:20:19.477Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.44.17 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.44.17 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 87722,
+            "modified": "2024-11-15T09:19:44.072Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.45.04 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.45.04 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 18136,
+            "modified": "2024-11-15T09:20:32.984Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.47.01 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.47.01 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 32582,
+            "modified": "2024-11-15T09:19:54.858Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.51.48 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.51.48 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 26517,
+            "modified": "2024-11-15T09:25:26.551Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.51.56 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.51.56 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 21016,
+            "modified": "2024-11-15T09:25:15.507Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.57.22 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.57.22 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 22932,
+            "modified": "2024-11-15T09:27:28.146Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 2.58.47 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 2.58.47 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 20423,
+            "modified": "2024-11-15T09:31:55.214Z"
+          },
+          {
+            "name": "WhatsApp Image 2024-11-15 at 3.03.08 PM.jpeg",
+            "path": "Images\\WhatsApp Image 2024-11-15 at 3.03.08 PM.jpeg",
+            "extension": ".jpeg",
+            "type": "other",
+            "size": 20719,
+            "modified": "2024-11-15T09:33:13.904Z"
+          }
+        ],
+        "stats": {
+          "totalFiles": 13,
+          "totalDirs": 0,
+          "filesByType": {
+            "other": 13
+          }
+        }
+      }
+    ],
+    "files": [
+      {
+        "name": "dashboard_afterlogin.css",
+        "path": "dashboard_afterlogin.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 16810,
+        "modified": "2024-11-15T01:47:29.770Z"
+      },
+      {
+        "name": "dashboard_afterlogin.html",
+        "path": "dashboard_afterlogin.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 11220,
+        "modified": "2024-11-15T07:13:45.699Z"
+      },
+      {
+        "name": "dashboard_afterlogin.js",
+        "path": "dashboard_afterlogin.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 3304,
+        "modified": "2024-11-14T23:58:29.214Z"
+      },
+      {
+        "name": "ideapost.css",
+        "path": "ideapost.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 16141,
+        "modified": "2024-11-22T14:57:57.007Z"
+      },
+      {
+        "name": "ideapost.html",
+        "path": "ideapost.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 8447,
+        "modified": "2024-11-15T08:58:05.739Z"
+      },
+      {
+        "name": "index.html",
+        "path": "index.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 6362,
+        "modified": "2024-11-22T14:46:49.471Z"
+      },
+      {
+        "name": "investors.css",
+        "path": "investors.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 11351,
+        "modified": "2024-11-15T08:32:19.878Z"
+      },
+      {
+        "name": "investors.html",
+        "path": "investors.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 10964,
+        "modified": "2024-11-15T09:34:59.842Z"
+      },
+      {
+        "name": "investors.js",
+        "path": "investors.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 0,
+        "modified": "2024-11-15T04:27:29.808Z"
+      },
+      {
+        "name": "login.css",
+        "path": "login.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 4243,
+        "modified": "2024-11-13T17:41:06.373Z"
+      },
+      {
+        "name": "login.html",
+        "path": "login.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 5351,
+        "modified": "2024-11-13T22:21:50.031Z"
+      },
+      {
+        "name": "login.js",
+        "path": "login.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 10088,
+        "modified": "2024-11-15T07:40:01.262Z"
+      },
+      {
+        "name": "my_ideas.css",
+        "path": "my_ideas.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 10376,
+        "modified": "2024-11-15T07:18:07.679Z"
+      },
+      {
+        "name": "my_ideas.html",
+        "path": "my_ideas.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 7138,
+        "modified": "2024-11-15T07:25:50.622Z"
+      },
+      {
+        "name": "my_ideas.js",
+        "path": "my_ideas.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 4402,
+        "modified": "2024-11-15T07:18:55.837Z"
+      },
+      {
+        "name": "my_investments.css",
+        "path": "my_investments.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 10376,
+        "modified": "2024-11-15T07:05:50.445Z"
+      },
+      {
+        "name": "my_investments.html",
+        "path": "my_investments.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 4938,
+        "modified": "2024-11-15T07:23:42.327Z"
+      },
+      {
+        "name": "my_investments.js",
+        "path": "my_investments.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 4402,
+        "modified": "2024-11-15T07:07:18.490Z"
+      },
+      {
+        "name": "script.js",
+        "path": "script.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 0,
+        "modified": "2024-11-10T07:01:56.822Z"
+      },
+      {
+        "name": "styles.css",
+        "path": "styles.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 15069,
+        "modified": "2024-11-22T14:49:34.551Z"
+      },
+      {
+        "name": "user_profile.css",
+        "path": "user_profile.css",
+        "extension": ".css",
+        "type": "web",
+        "size": 16852,
+        "modified": "2024-11-15T08:13:49.575Z"
+      },
+      {
+        "name": "user_profile.html",
+        "path": "user_profile.html",
+        "extension": ".html",
+        "type": "web",
+        "size": 11993,
+        "modified": "2024-11-15T08:17:26.799Z"
+      },
+      {
+        "name": "user_profile.js",
+        "path": "user_profile.js",
+        "extension": ".js",
+        "type": "code",
+        "size": 3304,
+        "modified": "2024-11-15T01:32:43.959Z"
+      }
+    ],
+    "stats": {
+      "totalFiles": 36,
+      "totalDirs": 1,
+      "filesByType": {
+        "web": 16,
+        "code": 7,
+        "other": 13
+      }
+    }
+  },
+  "fileAnalyses": [
+    {
+      "file": "dashboard_afterlogin.js",
+      "name": "dashboard_afterlogin.js",
+      "type": "code",
+      "size": 3304,
+      "analysis": "This JavaScript file manages interactive elements for a user dashboard after login. It handles modal windows for displaying startup details, toggles dropdown menus for notifications and settings, and implements a profile dropdown with a hover delay. Additionally, it controls the opening and closing of a popup for viewing profile information, including closing it when clicking outside its content.",
+      "linesOfCode": 94
+    },
+    {
+      "file": "investors.js",
+      "name": "investors.js",
+      "type": "code",
+      "size": 0,
+      "analysis": "The provided \"investors.js\" file is empty, meaning it currently contains no code. Therefore, it's impossible to analyze its functionality or purpose. It's likely a placeholder or a file that has not yet been implemented.",
+      "linesOfCode": 1
+    },
+    {
+      "file": "login.js",
+      "name": "login.js",
+      "type": "code",
+      "size": 10088,
+      "analysis": "This `login.js` file contains JavaScript code for a login and signup system. It defines placeholder credentials for email and social logins (Google, Facebook, LinkedIn) for \"investor\" and \"creator\" roles. The script also includes functions to manage the display of different form elements (login, signup, social media specific forms) and simulate social media signups and email form submissions, ultimately leading to a role selection and profile setup process.",
+      "linesOfCode": 267
+    },
+    {
+      "file": "my_ideas.js",
+      "name": "my_ideas.js",
+      "type": "code",
+      "size": 4402,
+      "analysis": "This JavaScript file handles various UI interactions for a web page. It manages the display and hiding of modals and dropdowns, including opening them via button clicks or hover, and closing them by clicking outside or on a close button. The code also implements a delayed show/hide effect for a profile dropdown on mouseenter/mouseleave events.",
+      "linesOfCode": 132
+    },
+    {
+      "file": "my_investments.js",
+      "name": "my_investments.js",
+      "type": "code",
+      "size": 4402,
+      "analysis": "This JavaScript file handles interactive UI elements for a web page, likely related to managing investments or startups. It implements functionality for modals and dropdowns, including opening, closing, and toggling their visibility based on user actions like clicks and hovers. The code also includes logic for closing these elements when the user clicks outside of their content to improve user experience.",
+      "linesOfCode": 132
+    },
+    {
+      "file": "script.js",
+      "name": "script.js",
+      "type": "code",
+      "size": 0,
+      "analysis": "The provided file, `script.js`, is completely empty. It contains no code, functions, or comments, indicating it's either a placeholder for future JavaScript development or it was unintentionally uploaded in this state.",
+      "linesOfCode": 1
+    },
+    {
+      "file": "user_profile.js",
+      "name": "user_profile.js",
+      "type": "code",
+      "size": 3304,
+      "analysis": "This JavaScript file manages interactive UI elements on a user profile page, primarily focusing on modal and dropdown functionalities. It handles showing and hiding a startup idea modal triggered by call-to-action buttons, and also controls the visibility of notification and settings dropdowns, including closing them when clicking outside. Additionally, it implements a profile dropdown with a hover delay and a popup for viewing profile details.",
+      "linesOfCode": 94
+    }
+  ],
+  "projectOverview": "This project consists of 36 files, organized within a single directory. The files are predominantly web-related, with 16 files dedicated to this category. The remaining files are split between 7 code files and 13 files of other types.",
+  "workflow": "This project likely involves a web application with user authentication and personalized content. The `login.js` handles user authentication, leading to `dashboard_afterlogin.js`. From the dashboard, users can navigate to sections like `investors.js`, `my_ideas.js`, `my_investments.js`, and `user_profile.js` for managing their profile and investments. `script.js` probably contains common utility functions and DOM manipulation logic used across these modules.",
+  "dependencies": {
+    "internal": [],
+    "external": [],
+    "graph": {
+      "dashboard_afterlogin.js": [],
+      "investors.js": [],
+      "login.js": [],
+      "my_ideas.js": [],
+      "my_investments.js": [],
+      "script.js": [],
+      "user_profile.js": []
+    }
+  },
+  "timestamp": "2025-12-12T09:30:04.335Z"
+}

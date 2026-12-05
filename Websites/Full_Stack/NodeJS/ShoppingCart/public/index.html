@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>ToDo App</title>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ITEMS IN THE MARKET</h2>
+        <ul class="Items"></ul>
+        <h1>ADD ITEMS IN MARKET</h1>
+        <input type="text" id="taskInput" placeholder="Enter the task....">
+        <button onclick="addTask()">Add to Market</button>
+
+        <table id="itemsList">
+            <tr>
+                <th>S.no</th>
+                <th>Items</th>
+                <th>Quantity</th>
+                <th>Prize</th>
+            </tr>
+            <tr class="cart"></tr>
+            <tr>
+                <th></th>
+                <th></th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </table>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

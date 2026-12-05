@@ -1,0 +1,4 @@
+Project 1
+
+uvicorn app:app --reload
+
